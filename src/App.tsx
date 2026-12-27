@@ -1,3 +1,220 @@
-export default function App() {
-  return <div className="min-h-screen flex items-center justify-center"></div>
+import { useEffect, useRef, useState } from 'react'
+
+const projects = [
+  { name: 'Pulseboard', type: 'FULL-STACK WEB APP', theme: 'peach', description: 'A real-time analytics dashboard that turns noisy event streams into clear, actionable insights.', stack: ['React', 'TypeScript', 'PostgreSQL'], challenge: 'Make a high-volume event feed easy to understand without burying the most useful signals.', approach: 'A typed API separates event ingestion from the dashboard. Aggregated queries power the charts, while the interface keeps time ranges and metrics in sync.' },
+  { name: 'Merge Queue', type: 'DEVELOPER TOOL', theme: 'green', description: 'A command-line tool for organizing pull requests and keeping busy release workflows predictable.', stack: ['Node.js', 'TypeScript', 'GitHub API'], challenge: 'Give developers a quick way to see which changes are ready without switching between multiple pull requests.', approach: 'The CLI groups pull requests by review and check status and presents the next action in a compact terminal view.' },
+  { name: 'Daymark', type: 'PRODUCTIVITY APP', theme: 'lilac', description: 'A lightweight workspace for planning projects, tracking tasks, and making progress visible.', stack: ['Next.js', 'Tailwind CSS', 'Prisma'], challenge: 'Keep the simplicity of a personal to-do list while making the status of a whole project clear.', approach: 'A board groups tasks by stage. Shared components keep the experience consistent between the project overview and task details.' },
+]
+
+const skills = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'CI/CD']
+const navigation = [['Work', 'work'], ['About', 'about'], ['Experience', 'experience'], ['Contact', 'contact']]
+const email = 'alex.morgan@example.com'
+const resume = `Alex Morgan — Sample Résumé
+Software Engineer | Brooklyn, NY
+${email}
+
+PROFILE
+Full-stack engineer focused on accessible interfaces, reliable APIs, and developer tooling.
+
+EXPERIENCE (EXAMPLE)
+Software Engineer · Studio North
+Built internal tools and customer-facing features with React, TypeScript, and PostgreSQL.
+
+SELECTED PROJECTS (EXAMPLES)
+${projects.map((project) => `${project.name}: ${project.description}`).join('\n')}
+
+SKILLS
+${skills.join(', ')}
+`
+
+function Icon({ name, size = 18 }: { name: 'arrow' | 'up' | 'download' | 'pin' | 'close' | 'mail'; size?: number }) {
+  const paths = {
+    arrow: 'M4 12h15m-6-6 6 6-6 6',
+    up: 'M6 18 18 6M8 6h10v10',
+    download: 'M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4',
+    pin: 'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+    close: 'm6 6 12 12M18 6 6 18',
+    mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+  }
+  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
 }
+
+const primary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-ink bg-orange px-5 text-sm font-bold text-ink shadow-[3px_3px_0_var(--color-ink)] transition hover:-translate-y-0.5 hover:shadow-[4px_5px_0_var(--color-ink)]'
+const secondary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-line bg-paper px-5 text-sm font-bold transition hover:border-ink hover:bg-white'
+
+function CodeWindow() {
+  return <div className="relative mx-auto w-full max-w-[488px] lg:ml-auto lg:mr-1">
+    <div aria-hidden="true" className="absolute -inset-x-3 -inset-y-9 hidden bg-[radial-gradient(#d9d2c6_1px,transparent_1px)] [mask-image:linear-gradient(to_right,transparent,black_20%,black_85%,transparent)] [background-size:15px_15px] sm:block" />
+    <div className="relative overflow-hidden rounded-xl border border-[#35322f] bg-[#221f1e] font-mono text-[#f9eee4] shadow-[7px_8px_0_#e4d9ca]">
+      <div className="flex h-11 items-center gap-2 border-b border-[#514843] bg-[#302a27] px-4 text-xs">
+        {['#ff835f', '#ffd17c', '#a9c495'].map((color) => <span key={color} className="size-2.5 rounded-full" style={{ background: color }} />)}
+        <span className="ml-auto text-[#ddd0c7]">alex.ts</span>
+      </div>
+      <div className="overflow-x-auto py-5 text-xs leading-[2] sm:text-sm sm:leading-[1.95]">
+        {[
+          <><span className="text-[#f5a182]">const</span> developer = {'{'}</>,
+          <>  name: <span className="text-[#c4dbad]">'Alex Morgan'</span>,</>,
+          <>  role: <span className="text-[#c4dbad]">'Software Engineer'</span>,</>,
+          <>  location: <span className="text-[#c4dbad]">'Brooklyn, NY'</span>,</>,
+          <>  interests: [</>,
+          <>    <span className="text-[#c4dbad]">'full-stack development'</span>,</>,
+          <>    <span className="text-[#c4dbad]">'developer tools'</span>,</>,
+          <>    <span className="text-[#c4dbad]">'a good cup of coffee'</span></>,
+          <>  ],</>,
+          <>  available: <span className="text-[#f5a182]">true</span></>,
+          <>{'}'};</>,
+        ].map((line, i) => <div key={i} className="flex whitespace-pre px-3 sm:px-4"><span aria-hidden="true" className="mr-3 w-5 shrink-0 select-none text-right text-[#b6a69c] sm:mr-5">{i + 1}</span><code>{line}</code></div>)}
+      </div>
+      <div className="flex h-8 items-center justify-between border-t border-[#514843] bg-[#302a27] px-4 text-xs text-[#ddd0c7]"><span>⌘ &nbsp; portfolio / main</span><span>TypeScript</span></div>
+    </div>
+  </div>
+}
+
+function ProjectArt({ theme }: { theme: string }) {
+  const colors = theme === 'peach' ? ['#f3d3c2', '#fff7f0', '#e97851'] : theme === 'green' ? ['#dce7d2', '#242924', '#a5cc9a'] : ['#e5dff5', '#fffcff', '#a48adb']
+  return <svg viewBox="0 0 360 174" aria-hidden="true" className="block h-auto w-full" fill="none">
+    <rect width="360" height="174" fill={colors[0]} />
+    <svg x="48" y="22" width="264" height="164" viewBox="0 0 264 164">
+      <rect x="4" y="5" width="259" height="157" rx="9" fill="#28211e" opacity=".13" />
+      <rect x=".5" y=".5" width="258" height="155" rx="8" fill={colors[1]} stroke="#28211e" />
+      <path d="M1 25h257" stroke={theme === 'green' ? '#515e50' : '#d7c9c2'} />
+      {[13, 22, 31].map((x) => <circle key={x} cx={x} cy="13" r="2.5" fill={colors[2]} />)}
+      {theme === 'green' ? <>
+        <g fontFamily="monospace" fontSize="10" fill="#e7eedf">
+          <text x="16" y="46" fill={colors[2]}>$ merge-queue status</text>
+          <text x="16" y="67">Pull requests on main</text>
+          <text x="16" y="89" fill={colors[2]}>✓ #142  Add search filters</text>
+          <text x="16" y="108" fill="#f2d397">◐ #143  Update cache keys</text>
+          <text x="16" y="127">○ #144  Refresh docs</text>
+        </g>
+      </> : theme === 'peach' ? <>
+        <path d="M49 26v129" stroke="#e3d4cc" />
+        {[43, 57, 71, 85].map((y) => <rect key={y} x="11" y={y} width="27" height="4" rx="2" fill="#dbcec6" />)}
+        <text x="62" y="44" fontFamily="sans-serif" fontWeight="700" fontSize="10" fill="#342723">Overview</text>
+        {[62, 125, 188].map((x, i) => <g key={x}><rect x={x} y="52" width="54" height="28" rx="4" fill="#fffdfb" stroke="#ead8ce" /><text x={x + 6} y="70" fontFamily="monospace" fontSize="10" fill="#673e30">{['24.8k', '98.2%', '142ms'][i]}</text></g>)}
+        <path d="M64 96h177M64 114h177M64 132h177" stroke="#ecdcd4" />
+        <path d="m65 132 23-9 18 3 18-15 20 4 19-13 18 5 25-19 19 7 17-12v57H65Z" fill="#f6c8b7" />
+        <path d="m65 132 23-9 18 3 18-15 20 4 19-13 18 5 25-19 19 7 17-12" stroke={colors[2]} strokeWidth="2" />
+      </> : <>
+        <text x="13" y="45" fontFamily="sans-serif" fontWeight="700" fontSize="11" fill="#352948">Project board</text>
+        {['To do', 'In progress', 'Done'].map((label, i) => <g key={label} transform={`translate(${12 + i * 81} 55)`}>
+          <rect width="73" height="91" rx="5" fill="#f0eaf8" />
+          <text x="6" y="13" fontFamily="sans-serif" fontWeight="700" fontSize="8" fill="#413651">{label}</text>
+          {[21, 54].slice(0, i === 2 ? 1 : 2).map((y) => <g key={y}><rect x="5" y={y} width="63" height="27" rx="4" fill="white" stroke="#ded3ed" /><rect x="11" y={y + 6} width="39" height="3" rx="1.5" fill="#a48abb" /><rect x="11" y={y + 14} width="22" height="5" rx="2.5" fill="#e3d8f4" /></g>)}
+        </g>)}
+      </>}
+    </svg>
+  </svg>
+}
+
+function App() {
+  const [selected, setSelected] = useState<number | null>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    if (selected !== null && !dialog.current?.open) dialog.current?.showModal()
+  }, [selected])
+  const activeProject = selected === null ? null : projects[selected]
+
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
+      <header className="border-b border-line">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-10 lg:px-[60px]">
+          <a href="#main" className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-[#ffae91]">{'>_'}</span> Alex Morgan</a>
+          <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between gap-x-3 sm:order-none sm:w-auto sm:gap-7">
+            {navigation.map(([label, target]) => <a key={target} href={`#${target}`} className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">{label}</a>)}
+          </nav>
+          <a href={`data:text/plain;charset=utf-8,${encodeURIComponent(resume)}`} download="alex-morgan-sample-resume.txt" className={`${secondary} min-h-11 px-3.5`} aria-label="Download sample résumé">Résumé <Icon name="download" size={16} /></a>
+        </div>
+      </header>
+
+      <main id="main">
+        <section aria-labelledby="intro" className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 pt-12 pb-14 sm:px-10 sm:pt-16 sm:pb-[76px] lg:grid-cols-[1.14fr_1fr] lg:gap-12 lg:px-[60px] lg:pt-[82px] lg:pb-[88px]">
+          <div>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#c9d8b9] bg-[#e8efdf] px-3 py-1.5 font-mono text-xs font-medium text-[#304a2b]"><span aria-hidden="true" className="size-2 rounded-full bg-[#4f7844]" /> Open to opportunities</div>
+            <p className="mb-2 font-mono text-sm font-semibold tracking-[.14em] text-muted uppercase">Hi, I’m Alex Morgan</p>
+            <h1 id="intro" className="text-[clamp(3rem,7vw,6.3rem)] leading-[.93] font-extrabold tracking-[-.085em]">Software<br /><span className="text-accent">Engineer<span className="text-ink">.</span></span></h1>
+            <p className="mt-6 max-w-[450px] text-base leading-[1.65] text-muted sm:text-lg">I build thoughtful web apps, reliable backends, and tools that make developers’ lives easier.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#work" className={primary}>View my work <Icon name="arrow" /></a>
+              <a href="#contact" className={secondary}>Get in touch <Icon name="up" size={16} /></a>
+            </div>
+            <p className="mt-6 flex items-center gap-2 font-mono text-sm text-muted"><Icon name="pin" size={16} /> Brooklyn, NY <span aria-hidden="true">·</span> Open to remote</p>
+          </div>
+          <CodeWindow />
+        </section>
+
+        <section id="work" aria-labelledby="work-title" className="border-y border-line bg-[#f4efe7]">
+          <div className="mx-auto max-w-[1280px] px-5 pt-11 pb-14 sm:px-10 sm:pt-12 sm:pb-16 lg:px-[60px]">
+            <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">01 / PORTFOLIO</p>
+            <h2 id="work-title" className="mt-2 text-4xl font-extrabold tracking-[-.06em] sm:text-5xl">Selected Work<span className="text-accent">.</span></h2>
+            <p className="mt-3 text-base text-muted">A few projects across full-stack development, tooling, and product design.</p>
+            <div className="mt-7 grid gap-5 md:grid-cols-3">
+              {projects.map((project, i) => <article key={project.name} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
+                <div className="overflow-hidden border-b border-line"><ProjectArt theme={project.theme} /></div>
+                <div className="flex flex-1 flex-col px-5 pt-5 pb-4">
+                  <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
+                  <h3 className="mt-1.5 text-2xl font-bold tracking-tight">{project.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
+                  <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-1.5 pt-4">{project.stack.map((item) => <li key={item} className="rounded border border-line bg-[#f4efe7] px-2 py-1 font-mono text-xs text-muted">{item}</li>)}</ul>
+                  <button type="button" onClick={() => setSelected(i)} className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start font-semibold hover:text-accent" aria-label={`View project: ${project.name}`}>View project <Icon name="up" size={16} /></button>
+                </div>
+              </article>)}
+            </div>
+          </div>
+        </section>
+
+        <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-14 sm:px-10 sm:py-16 lg:grid-cols-2 lg:gap-20 lg:px-[60px]">
+          <section id="about" aria-labelledby="about-title">
+            <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">02 / ABOUT</p>
+            <h2 id="about-title" className="mt-2 text-4xl font-extrabold tracking-[-.06em]">A little about me<span className="text-accent">.</span></h2>
+            <p className="mt-4 max-w-[55ch] leading-relaxed text-muted">I’m a full-stack engineer who enjoys taking a messy problem and making it easier to solve. I work across the stack, from accessible interfaces to the APIs and databases that support them.</p>
+            <ul aria-label="Technical skills" className="mt-5 flex flex-wrap gap-2">{skills.map((skill) => <li key={skill} className="rounded-md border border-line bg-white px-3 py-1.5 font-mono text-sm text-muted">{skill}</li>)}</ul>
+          </section>
+          <section id="experience" aria-labelledby="experience-title">
+            <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">03 / EXPERIENCE</p>
+            <h2 id="experience-title" className="mt-2 text-4xl font-extrabold tracking-[-.06em]">Where I’ve worked<span className="text-accent">.</span></h2>
+            <div className="mt-5 rounded-xl border border-line bg-white p-5">
+              <p className="font-mono text-xs font-semibold tracking-wider text-accent">EXAMPLE ROLE</p>
+              <h3 className="mt-2 text-xl font-bold">Software Engineer · Studio North</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">Built internal tools and customer-facing features with React, TypeScript, and PostgreSQL.</p>
+            </div>
+          </section>
+        </div>
+
+        <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-[#f5dfd2]">
+          <div className="mx-auto flex max-w-[1280px] flex-wrap items-end justify-between gap-6 px-5 py-12 sm:px-10 lg:px-[60px]">
+            <div>
+              <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">04 / CONTACT</p>
+              <h2 id="contact-title" className="mt-2 text-4xl font-extrabold tracking-[-.06em] sm:text-5xl">Let’s talk<span className="text-accent">.</span></h2>
+              <p className="mt-3 text-muted">I’m open to software engineering roles and would love to hear about your team.</p>
+              <p className="mt-2 text-sm text-muted">Sample email: {email}</p>
+            </div>
+            <a href={`mailto:${email}`} className={primary}><Icon name="mail" /> Email me <Icon name="up" size={16} /></a>
+          </div>
+        </section>
+      </main>
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-4 text-sm text-muted sm:px-10 lg:px-[60px]"><span>© {new Date().getFullYear()} Alex Morgan · Sample portfolio</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent">Back to top <Icon name="up" size={16} /></a></div>
+      </footer>
+
+      <dialog ref={dialog} onClose={() => setSelected(null)} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+        {activeProject && <>
+          <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7">
+            <div><p className="font-mono text-xs font-semibold tracking-wider text-accent">{activeProject.type} / SAMPLE PROJECT</p><h2 id="project-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">{activeProject.name}</h2></div>
+            <button type="button" autoFocus onClick={() => dialog.current?.close()} aria-label="Close project details" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line hover:bg-white"><Icon name="close" /></button>
+          </div>
+          <ProjectArt theme={activeProject.theme} />
+          <div className="space-y-4 px-5 py-5 text-sm leading-relaxed text-muted sm:px-7">
+            <p>{activeProject.description}</p>
+            <div><h3 className="font-bold text-ink">The challenge</h3><p>{activeProject.challenge}</p></div>
+            <div><h3 className="font-bold text-ink">The approach</h3><p>{activeProject.approach}</p></div>
+            <p><strong className="text-ink">Stack:</strong> {activeProject.stack.join(' · ')}</p>
+          </div>
+        </>}
+      </dialog>
+    </>
+  )
+}
+
+export default App
