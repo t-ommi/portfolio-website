@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
+import natWestLogo from './assets/natwest-group.png'
+import endeavourLogo from './assets/endeavour-rockets.png'
 
 type Project = {
   placeholder?: false
@@ -73,6 +75,7 @@ const profile = 'I’m studying Computer Science with Artificial Intelligence at
 const experience = [{
   projectSlug: 'natwest-compliance',
   logoInitials: 'NW',
+  logo: natWestLogo,
   title: 'Engineering Intern',
   company: 'NatWest Group',
   period: 'Jun–Aug 2026',
@@ -85,6 +88,7 @@ const experience = [{
 }, {
   projectSlug: 'endeavour-rockets',
   logoInitials: 'ER',
+  logo: endeavourLogo,
   title: 'Developer & Scrum Master',
   company: 'Endeavour Rockets Society',
   period: '2026–Present · Society role',
@@ -118,7 +122,7 @@ ${skills.join(', ')}
 const profileLinks = [
   { label: 'GitHub', url: 'https://github.com/t-ommi' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/tommy-cheung-b95464243cha' },
-]
+] as const
 const cvUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(cv)}`
 const cvFile = 'tommy-cheung-cv.txt'
 
@@ -137,10 +141,22 @@ function Icon({ name, size = 18 }: { name: 'arrow' | 'up' | 'download' | 'pin' |
 const primary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-ink bg-orange px-5 text-sm font-bold text-ink shadow-[3px_3px_0_var(--color-ink)] transition hover:-translate-y-0.5 hover:shadow-[4px_5px_0_var(--color-ink)]'
 const secondary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-line bg-paper px-5 text-sm font-bold transition hover:border-ink hover:bg-white'
 
+function ProfileLogo({ brand }: { brand: (typeof profileLinks)[number]['label'] }) {
+  return brand === 'GitHub' ? (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" className="shrink-0">
+      <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+    </svg>
+  ) : (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
+      <path fillRule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm5.1 20V9H3.7v11h3.4ZM5.4 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM20.4 20v-6c0-3.3-.7-5.2-4.1-5.2-1.6 0-2.6.8-3.1 1.6h-.1V9H9.9v11h3.4v-5.4c0-1.4.3-2.8 2-2.8s1.7 1.6 1.7 2.9V20h3.4Z"/>
+    </svg>
+  )
+}
+
 function ProfileLinks() {
   return profileLinks.map(({ label, url }) => (
     <a key={label} href={url} target="_blank" rel="noopener noreferrer" className={`${secondary} px-3`}>
-      {label} <Icon name="up" size={16} /><span className="sr-only"> profile (opens in a new tab)</span>
+      <ProfileLogo brand={label} /> {label} <Icon name="up" size={16} /><span className="sr-only"> profile (opens in a new tab)</span>
     </a>
   ))
 }
@@ -331,10 +347,12 @@ function experienceAnchor(projectSlug: string) {
   return `experience-${projectSlug}`
 }
 
-function ExperienceLogoPlaceholder({ initials }: { initials: string }) {
+function ExperienceLogo({ role }: { role: (typeof experience)[number] }) {
+  const [failed, setFailed] = useState(false)
+
   return (
-    <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-lg border border-dashed border-[#aa998a] bg-paper font-mono text-sm font-bold tracking-wider text-accent">
-      {initials}
+    <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-paper font-mono text-sm font-bold tracking-wider text-accent">
+      {failed ? role.logoInitials : <img src={role.logo} alt="" width={48} height={48} className="size-full object-contain" onError={() => setFailed(true)} />}
     </span>
   )
 }
@@ -425,7 +443,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <ol className="ml-1.5 space-y-5 border-l border-[#c7a995] pl-5">
               {experience.map((role) => <li key={role.company} id={experienceAnchor(role.projectSlug)} tabIndex={-1} className="relative scroll-mt-32 rounded-md target:bg-[#f5dfd2] before:absolute before:top-1.5 before:-left-[25px] before:size-2.5 before:rounded-full before:bg-accent sm:scroll-mt-[85px]">
                 <div className="flex items-start gap-3">
-                  <ExperienceLogoPlaceholder initials={role.logoInitials} />
+                  <ExperienceLogo role={role} />
                   <div className="min-w-0">
                     <p className="font-mono text-xs font-medium tracking-wider text-accent">{role.period}</p>
                     <h3 className="mt-1 text-lg font-extrabold">{role.title}</h3>
@@ -485,7 +503,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <section key={role.company} aria-labelledby={`experience-role-${roleIndex}`} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
               <div className="p-5 pb-2 sm:p-8">
                 <div className="flex items-start gap-3">
-                  <ExperienceLogoPlaceholder initials={role.logoInitials} />
+                  <ExperienceLogo role={role} />
                   <div className="min-w-0">
                     <p className="font-mono text-sm text-accent">{role.company} · {role.period}</p>
                     <h3 id={`experience-role-${roleIndex}`} className="mt-2 font-editorial text-3xl leading-none">{role.title}</h3>
