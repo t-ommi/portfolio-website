@@ -157,6 +157,21 @@ function ProjectArt({ theme }: { theme: string }) {
   </svg>
 }
 
+function ProjectActions({ project, onView, className = '' }: { project: Project; onView: () => void; className?: string }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-x-4 ${className}`}>
+      <button type="button" onClick={onView} className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold hover:text-accent hover:underline" aria-label={`View project: ${project.name}`}>
+        View project <Icon name="up" size={16} />
+      </button>
+      {project.repositoryUrl && (
+        <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">
+          GitHub repo <Icon name="up" size={16} /><span className="sr-only"> for {project.name} (opens in a new tab)</span>
+        </a>
+      )}
+    </div>
+  )
+}
+
 function Portfolio({ onProject }: { onProject: (index: number) => void }) {
   const experienceDialog = useRef<HTMLDialogElement>(null)
   return (
@@ -203,7 +218,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                   <h3 className="mt-1.5 text-2xl font-bold tracking-tight">{project.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
                   <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-1.5 pt-3">{project.stack.map((item) => <li key={item} className="rounded border border-line bg-[#f4efe7] px-2 py-1 font-mono text-xs text-muted">{item}</li>)}</ul>
-                  <button type="button" onClick={() => onProject(i)} className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start font-semibold hover:text-accent" aria-label={`View project: ${project.name}`}>View project <Icon name="up" size={16} /></button>
+                  <ProjectActions project={project} onView={() => onProject(i)} className="mt-2" />
                 </div>
               </article>)}
               <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-6">
@@ -320,7 +335,7 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
               <p className="mt-1 text-sm leading-relaxed text-muted">{project.description}</p>
               <p className="mt-2 font-mono text-sm text-muted">{project.stack.join(' · ')}</p>
             </div>
-            <button type="button" onClick={() => onProject(i)} className="inline-flex min-h-11 cursor-pointer items-center gap-2 justify-self-start text-sm font-bold text-accent hover:underline" aria-label={`View project: ${project.name}`}>View project <Icon name="up" size={16} /></button>
+            <ProjectActions project={project} onView={() => onProject(i)} className="justify-self-start text-sm text-accent" />
           </li>
         ))}
       </ul>
