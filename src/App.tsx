@@ -194,10 +194,21 @@ function ProjectArt({ theme, slide }: { theme: string; slide?: ProjectSlide }) {
 
 function ProjectCarousel({ project, compact = false }: { project: Project; compact?: boolean }) {
   const [position, setPosition] = useState(0)
+  const [recentlyChanged, setRecentlyChanged] = useState(false)
+  const dotsTimer = useRef<number | undefined>(undefined)
   const slides = projectSlides[project.slug]
   const slide = slides[position]
-  const move = (direction: number) => setPosition((index) => (index + direction + slides.length) % slides.length)
-  const control = `grid size-11 shrink-0 cursor-pointer place-items-center text-ink ${compact ? 'pointer-events-auto rounded-full bg-paper/75 hover:bg-paper' : 'rounded-md border border-line bg-paper hover:border-ink hover:bg-white'}`
+  useEffect(() => () => window.clearTimeout(dotsTimer.current), [])
+  const selectSlide = (index: number) => {
+    if (index === position) return
+    setPosition(index)
+    if (!compact) return
+    setRecentlyChanged(true)
+    window.clearTimeout(dotsTimer.current)
+    dotsTimer.current = window.setTimeout(() => setRecentlyChanged(false), 2500)
+  }
+  const move = (direction: number) => selectSlide((position + direction + slides.length) % slides.length)
+  const control = `grid size-11 shrink-0 cursor-pointer place-items-center text-ink ${compact ? 'pointer-events-auto relative rounded-full bg-paper/75 transition-opacity hover:bg-paper hover:opacity-100 focus-visible:opacity-100 after:absolute after:-inset-2 [@media(hover:hover)]:opacity-0' : 'rounded-md border border-line bg-paper hover:border-ink hover:bg-white'}`
 
   return (
     <figure aria-label={`${project.name} walkthrough`} className={`min-w-0 overflow-hidden border-line bg-[#f9f2e8] ${compact ? 'relative border-b' : 'rounded-xl border'}`}>
@@ -210,9 +221,9 @@ function ProjectCarousel({ project, compact = false }: { project: Project; compa
         </div>
         <div className={`flex items-center justify-between ${compact ? 'pointer-events-none absolute inset-1' : 'gap-2'}`}>
           <button type="button" className={control} onClick={() => move(-1)} aria-label="Previous screenshot"><span className="rotate-180"><Icon name="arrow" size={16} /></span></button>
-          <div role="group" aria-label="Select screenshot" className={`flex items-center justify-center ${compact ? 'relative isolate self-end before:absolute before:inset-x-3 before:top-1/2 before:-z-10 before:h-5 before:-translate-y-1/2 before:rounded-full before:bg-paper/80' : 'gap-1'}`}>
+          <div role="group" aria-label="Select screenshot" className={`flex items-center justify-center ${compact ? 'relative isolate self-end transition-opacity before:absolute before:inset-x-3 before:top-1/2 before:-z-10 before:h-5 before:-translate-y-1/2 before:rounded-full before:bg-paper/80' : 'gap-1'} ${compact && !recentlyChanged ? 'opacity-0 has-[:focus-visible]:opacity-100 [&:not(:has(:focus-visible))_button]:pointer-events-none' : ''}`}>
             {slides.map((item, index) => (
-              <button key={item.title} type="button" onClick={() => setPosition(index)} aria-label={`Screenshot ${index + 1}: ${item.title}`} aria-current={index === position ? 'step' : undefined} className="pointer-events-auto grid size-11 shrink-0 cursor-pointer place-items-center rounded-md">
+              <button key={item.title} type="button" onClick={() => selectSlide(index)} aria-label={`Screenshot ${index + 1}: ${item.title}`} aria-current={index === position ? 'step' : undefined} className="pointer-events-auto grid size-11 shrink-0 cursor-pointer place-items-center rounded-md">
                 <span aria-hidden="true" className={`h-2 rounded-full transition-[width,background-color] ${index === position ? 'w-5 bg-accent' : 'w-2 bg-muted'}`} />
               </button>
             ))}
