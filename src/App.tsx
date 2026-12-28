@@ -464,9 +464,9 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
               </li>)}
             </ol>
             <div className="border-t border-line pt-5 md:max-lg:border-t-0 md:max-lg:border-l md:max-lg:pt-0 md:max-lg:pl-6">
-              <h3 className="text-sm font-extrabold">Technical skills</h3>
+              <button type="button" aria-haspopup="dialog" onClick={() => experienceDialog.current?.showModal()} className={`${secondary} cursor-pointer px-3.5`}>View full experience <Icon name="up" size={16} /></button>
+              <h3 className="mt-5 text-sm font-extrabold">Technical skills</h3>
               <ul className="mt-3 flex flex-wrap gap-2">{skills.map((skill) => <li key={skill} className="rounded-md border border-line bg-paper px-2.5 py-1 font-mono text-sm text-muted">{skill}</li>)}</ul>
-              <button type="button" aria-haspopup="dialog" onClick={() => experienceDialog.current?.showModal()} className={`${secondary} mt-4 cursor-pointer px-3.5`}>View full experience <Icon name="up" size={16} /></button>
             </div>
             </section>
           </div>
