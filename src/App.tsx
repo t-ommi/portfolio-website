@@ -171,7 +171,6 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <p className="mt-5 max-w-[490px] text-base leading-[1.65] text-muted sm:text-lg">I build accessible web apps, reliable backends, and tools that make developers’ lives easier. As a full-stack engineer, I enjoy taking messy problems and making them easier to solve.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={resumeUrl} download={resumeFile} className={primary} aria-label="Download sample résumé">Download résumé <Icon name="download" /></a>
-              <a href="#work" className={secondary}>View my work <Icon name="arrow" size={16} /></a>
               {profileLinks.map(({ label, url }) => (
                 <a key={label} href={url} target="_blank" rel="noopener noreferrer" className={`${secondary} px-3`}>
                   {label} <Icon name="up" size={16} /><span className="sr-only"> profile (opens in a new tab)</span>
