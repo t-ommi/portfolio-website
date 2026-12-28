@@ -150,8 +150,8 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
             <p className="mt-3 text-base text-muted">A few projects across full-stack development, tooling, and product design.</p>
-            <div className="mt-7 grid gap-5 md:grid-cols-3">
-              {projects.map((project, i) => <article key={project.name} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
+            <div className="mt-7 grid gap-5 sm:grid-cols-2">
+              {projects.slice(0, 3).map((project, i) => <article key={project.name} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 <div className="overflow-hidden border-b border-line"><ProjectArt theme={project.theme} /></div>
                 <div className="flex flex-1 flex-col px-5 pt-5 pb-4">
                   <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
@@ -161,6 +161,14 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                   <button type="button" onClick={() => onProject(i)} className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start font-semibold hover:text-accent" aria-label={`View project: ${project.name}`}>View project <Icon name="up" size={16} /></button>
                 </div>
               </article>)}
+              <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-10">
+                <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(#c9a394_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_62%)]" />
+                <span aria-hidden="true" className="absolute top-6 right-6 grid size-12 place-items-center rounded-full border border-[#ccad9d] bg-paper text-accent transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:top-8 sm:right-8"><Icon name="up" size={22} /></span>
+                <span className="font-mono text-xs font-medium tracking-wider text-accent">PROJECT ARCHIVE · {projects.length} PROJECTS</span>
+                <span className="mt-2 font-editorial text-5xl leading-none tracking-tight">All projects<span className="text-accent">.</span></span>
+                <span className="mt-3 max-w-[34ch] text-sm leading-relaxed text-muted">Browse the full list of projects and the technologies behind them.</span>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold">Browse projects <Icon name="arrow" size={16} /></span>
+              </a>
             </div>
           </div>
         </section>
@@ -205,18 +213,49 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
   )
 }
 
+function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
+  return (
+    <main id="main" className="mx-auto min-h-screen max-w-[1120px] px-5 py-8 sm:px-10 sm:py-12">
+      <a href="?#work" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-accent hover:underline"><span aria-hidden="true" className="rotate-180"><Icon name="arrow" size={16} /></span> Back to selected work</a>
+      <header className="mt-6 border-b border-line pb-7">
+        <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">PROJECT ARCHIVE</p>
+        <h1 className="mt-3 font-editorial text-6xl leading-none tracking-tight sm:text-7xl">All projects<span className="text-accent">.</span></h1>
+        <p className="mt-3 text-base text-muted">{projects.length} sample projects across full-stack development, developer tooling, and product design.</p>
+      </header>
+      <ul aria-label="All projects" className="divide-y divide-line border-b border-line">
+        {projects.map((project, i) => (
+          <li key={project.name} className="grid gap-4 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5">
+            <div className="w-full max-w-60 overflow-hidden rounded-md border border-line"><ProjectArt theme={project.theme} /></div>
+            <div>
+              <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
+              <h2 className="mt-1 text-xl font-bold tracking-tight">{project.name}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{project.description}</p>
+              <p className="mt-2 font-mono text-sm text-muted">{project.stack.join(' · ')}</p>
+            </div>
+            <button type="button" onClick={() => onProject(i)} className="inline-flex min-h-11 cursor-pointer items-center gap-2 justify-self-start text-sm font-bold text-accent hover:underline" aria-label={`View project: ${project.name}`}>View project <Icon name="up" size={16} /></button>
+          </li>
+        ))}
+      </ul>
+    </main>
+  )
+}
+
 function App() {
   const [selected, setSelected] = useState<number | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
+  const viewingProjects = new URLSearchParams(window.location.search).get('view') === 'projects'
   useEffect(() => {
     if (selected !== null && !dialog.current?.open) dialog.current?.showModal()
   }, [selected])
+  useEffect(() => {
+    if (viewingProjects) document.title = 'All projects — Alex Morgan'
+  }, [viewingProjects])
   const activeProject = selected === null ? null : projects[selected]
 
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
-      <Portfolio onProject={setSelected} />
+      {viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} />}
       <dialog ref={dialog} onClose={() => setSelected(null)} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         {activeProject && <>
           <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7">
