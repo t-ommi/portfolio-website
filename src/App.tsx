@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 const projects = [
-  { name: 'Pulseboard', type: 'FULL-STACK WEB APP', theme: 'yellow', description: 'A real-time analytics dashboard that turns noisy event streams into clear, actionable insights.', stack: ['React', 'TypeScript', 'PostgreSQL'], challenge: 'Make a high-volume event feed easy to understand without burying the most useful signals.', approach: 'A typed API separates event ingestion from the dashboard. Aggregated queries power the charts, while the interface keeps time ranges and metrics in sync.' },
+  { name: 'Pulseboard', type: 'FULL-STACK WEB APP', theme: 'peach', description: 'A real-time analytics dashboard that turns noisy event streams into clear, actionable insights.', stack: ['React', 'TypeScript', 'PostgreSQL'], challenge: 'Make a high-volume event feed easy to understand without burying the most useful signals.', approach: 'A typed API separates event ingestion from the dashboard. Aggregated queries power the charts, while the interface keeps time ranges and metrics in sync.' },
   { name: 'Merge Queue', type: 'DEVELOPER TOOL', theme: 'green', description: 'A command-line tool for organizing pull requests and keeping busy release workflows predictable.', stack: ['Node.js', 'TypeScript', 'GitHub API'], challenge: 'Give developers a quick way to see which changes are ready without switching between multiple pull requests.', approach: 'The CLI groups pull requests by review and check status and presents the next action in a compact terminal view.' },
   { name: 'Daymark', type: 'PRODUCTIVITY APP', theme: 'lilac', description: 'A lightweight workspace for planning projects, tracking tasks, and making progress visible.', stack: ['Next.js', 'Tailwind CSS', 'Prisma'], challenge: 'Keep the simplicity of a personal to-do list while making the status of a whole project clear.', approach: 'A board groups tasks by stage. Shared components keep the experience consistent between the project overview and task details.' },
 ]
@@ -46,7 +46,7 @@ function Icon({ name, size = 18 }: { name: 'arrow' | 'up' | 'download' | 'pin' |
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
 }
 
-const primary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-ink bg-butter px-5 text-sm font-bold text-ink shadow-[3px_3px_0_var(--color-ink)] transition hover:-translate-y-0.5 hover:shadow-[4px_5px_0_var(--color-ink)]'
+const primary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-ink bg-orange px-5 text-sm font-bold text-ink shadow-[3px_3px_0_var(--color-ink)] transition hover:-translate-y-0.5 hover:shadow-[4px_5px_0_var(--color-ink)]'
 const secondary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-line bg-paper px-5 text-sm font-bold transition hover:border-ink hover:bg-white'
 
 function CodeWindow() {
@@ -54,12 +54,12 @@ function CodeWindow() {
     <div aria-hidden="true" className="absolute -inset-x-3 -inset-y-9 hidden bg-[radial-gradient(#d9d2c6_1px,transparent_1px)] [mask-image:linear-gradient(to_right,transparent,black_20%,black_85%,transparent)] [background-size:15px_15px] sm:block" />
     <div className="relative overflow-hidden rounded-xl border border-[#35322f] bg-[#221f1e] font-mono text-[#f9eee4] shadow-[7px_8px_0_#e4d9ca]">
       <div className="flex h-11 items-center gap-2 border-b border-[#514843] bg-[#302a27] px-4 text-xs">
-        {['var(--color-butter)', '#c9b8e7', '#a9c495'].map((color) => <span key={color} className="size-2.5 rounded-full" style={{ background: color }} />)}
+        {['#ff835f', '#ffd17c', '#a9c495'].map((color) => <span key={color} className="size-2.5 rounded-full" style={{ background: color }} />)}
         <span className="ml-auto text-[#ddd0c7]">alex.ts</span>
       </div>
       <div className="overflow-x-auto py-5 text-xs leading-[2] sm:text-sm sm:leading-[1.95]">
         {[
-          <><span className="text-butter">const</span> developer = {'{'}</>,
+          <><span className="text-[#f5a182]">const</span> developer = {'{'}</>,
           <>  name: <span className="text-[#c4dbad]">'Alex Morgan'</span>,</>,
           <>  role: <span className="text-[#c4dbad]">'Software Engineer'</span>,</>,
           <>  location: <span className="text-[#c4dbad]">'Brooklyn, NY'</span>,</>,
@@ -68,7 +68,7 @@ function CodeWindow() {
           <>    <span className="text-[#c4dbad]">'developer tools'</span>,</>,
           <>    <span className="text-[#c4dbad]">'a good cup of coffee'</span></>,
           <>  ],</>,
-          <>  available: <span className="text-butter">true</span></>,
+          <>  available: <span className="text-[#f5a182]">true</span></>,
           <>{'}'};</>,
         ].map((line, i) => <div key={i} className="flex whitespace-pre px-3 sm:px-4"><span aria-hidden="true" className="mr-3 w-5 shrink-0 select-none text-right text-[#b6a69c] sm:mr-5">{i + 1}</span><code>{line}</code></div>)}
       </div>
@@ -78,7 +78,7 @@ function CodeWindow() {
 }
 
 function ProjectArt({ theme }: { theme: string }) {
-  const colors = theme === 'yellow' ? ['var(--color-butter-hover)', '#fffaf0', '#a68024'] : theme === 'green' ? ['#dce7d2', '#242924', '#a5cc9a'] : ['#e5dff5', '#fffcff', '#a48adb']
+  const colors = theme === 'peach' ? ['#f3d3c2', '#fff7f0', '#e97851'] : theme === 'green' ? ['#dce7d2', '#242924', '#a5cc9a'] : ['#e5dff5', '#fffcff', '#a48adb']
   return <svg viewBox="0 0 360 174" aria-hidden="true" className="block h-auto w-full" fill="none">
     <rect width="360" height="174" fill={colors[0]} />
     <svg x="48" y="22" width="264" height="164" viewBox="0 0 264 164">
@@ -94,13 +94,13 @@ function ProjectArt({ theme }: { theme: string }) {
           <text x="16" y="108" fill="#f2d397">◐ #143  Update cache keys</text>
           <text x="16" y="127">○ #144  Refresh docs</text>
         </g>
-      </> : theme === 'yellow' ? <>
+      </> : theme === 'peach' ? <>
         <path d="M49 26v129" stroke="#e3d4cc" />
         {[43, 57, 71, 85].map((y) => <rect key={y} x="11" y={y} width="27" height="4" rx="2" fill="#dbcec6" />)}
         <text x="62" y="44" fontFamily="sans-serif" fontWeight="700" fontSize="10" fill="#342723">Overview</text>
         {[62, 125, 188].map((x, i) => <g key={x}><rect x={x} y="52" width="54" height="28" rx="4" fill="#fffdfb" stroke="#ead8ce" /><text x={x + 6} y="70" fontFamily="monospace" fontSize="10" fill="#673e30">{['24.8k', '98.2%', '142ms'][i]}</text></g>)}
         <path d="M64 96h177M64 114h177M64 132h177" stroke="#ecdcd4" />
-        <path d="m65 132 23-9 18 3 18-15 20 4 19-13 18 5 25-19 19 7 17-12v57H65Z" fill="var(--color-butter)" />
+        <path d="m65 132 23-9 18 3 18-15 20 4 19-13 18 5 25-19 19 7 17-12v57H65Z" fill="#f6c8b7" />
         <path d="m65 132 23-9 18 3 18-15 20 4 19-13 18 5 25-19 19 7 17-12" stroke={colors[2]} strokeWidth="2" />
       </> : <>
         <text x="13" y="45" fontFamily="sans-serif" fontWeight="700" fontSize="11" fill="#352948">Project board</text>
@@ -119,7 +119,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
     <>
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-10 lg:px-[60px]">
-          <a href="#main" className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-butter">{'>_'}</span> Alex Morgan</a>
+          <a href="#main" className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-[#ffae91]">{'>_'}</span> Alex Morgan</a>
           <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between gap-x-3 sm:order-none sm:w-auto sm:gap-7">
             {navigation.map(([label, target]) => <a key={target} href={`#${target}`} className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">{label}</a>)}
           </nav>
@@ -162,9 +162,9 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                   <button type="button" onClick={() => onProject(i)} className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start font-semibold hover:text-accent" aria-label={`View project: ${project.name}`}>View project <Icon name="up" size={16} /></button>
                 </div>
               </article>)}
-              <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-butter-line bg-butter-soft p-6 transition hover:border-accent hover:bg-butter-hover sm:p-8 lg:p-6">
-                <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(var(--color-butter-line)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_62%)]" />
-                <span aria-hidden="true" className="absolute top-6 right-6 grid size-12 place-items-center rounded-full border border-butter-line bg-paper text-accent transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:top-8 sm:right-8 lg:top-6 lg:right-6"><Icon name="up" size={22} /></span>
+              <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-6">
+                <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(#c9a394_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_62%)]" />
+                <span aria-hidden="true" className="absolute top-6 right-6 grid size-12 place-items-center rounded-full border border-[#ccad9d] bg-paper text-accent transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:top-8 sm:right-8 lg:top-6 lg:right-6"><Icon name="up" size={22} /></span>
                 <span className="font-mono text-xs font-medium tracking-wider text-accent">PROJECT ARCHIVE · {projects.length} PROJECTS</span>
                 <span className="mt-2 font-editorial text-5xl leading-none tracking-tight lg:text-4xl xl:text-5xl">All projects<span className="text-accent">.</span></span>
                 <span className="mt-3 max-w-[34ch] text-sm leading-relaxed text-muted">Browse the full list of projects and the technologies behind them.</span>
@@ -178,7 +178,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
               <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">02 / CAREER</p>
               <h2 id="experience-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight">Experience<span className="text-accent">.</span></h2>
             </div>
-            <ol className="ml-1.5 border-l border-butter-line pl-5">
+            <ol className="ml-1.5 border-l border-[#c7a995] pl-5">
               <li className="relative before:absolute before:top-1.5 before:-left-[25px] before:size-2.5 before:rounded-full before:bg-accent">
                 <p className="font-mono text-xs font-medium tracking-wider text-accent">EXAMPLE ROLE</p>
                 <h3 className="mt-1 text-lg font-extrabold">{experience.title}</h3>
@@ -194,7 +194,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
           </div>
         </div>
 
-        <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-butter-soft">
+        <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-[#f5dfd2]">
           <div className="mx-auto flex max-w-[1280px] flex-wrap items-end justify-between gap-6 px-5 py-12 sm:px-10 lg:px-[60px]">
             <div>
               <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">03 / CONTACT</p>
