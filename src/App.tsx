@@ -21,6 +21,9 @@ const projects: Project[] = [
   { slug: 'endeavour-rockets', name: 'Endeavour Rockets Website', type: 'SOCIETY PROJECT · 2026–PRESENT', theme: 'lilac', description: 'A replacement full-stack website for Endeavour Rockets Society, currently in development.', stack: ['Next.js', 'Node.js', 'TypeScript', 'Sanity', 'Vercel'], challenge: 'Build a replacement site from scratch and incorporate feedback from society stakeholders before launch.', approach: 'Own backend and API development, Sanity content management integration, and production deployment preparation.', details: { focus: 'Lead a three-person team as Scrum Master, setting sprint priorities, assigning technical ownership, and running stakeholder demos.', next: 'The site is in development. Stakeholder feedback from demos informs each sprint ahead of launch.' } },
 ]
 
+const archivePlaceholders = ['DYWIDAG', 'HacktheBurgh']
+const archiveCount = projects.length + archivePlaceholders.length
+
 const skills = ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS', 'React', 'Next.js', 'Node.js', 'Scikit-learn', 'NumPy', 'MongoDB', 'AWS', 'Git/GitHub', 'Docker', 'GNU/Linux', 'Jira', 'Vercel']
 const navigation = [['Work', 'work'], ['Experience', 'experience'], ['Contact', 'contact']]
 const name = 'Tommy Cheung'
@@ -322,7 +325,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
               <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-6">
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(#c9a394_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_62%)]" />
                 <span aria-hidden="true" className="absolute top-6 right-6 grid size-12 place-items-center rounded-full border border-[#ccad9d] bg-paper text-accent transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:top-8 sm:right-8 lg:top-6 lg:right-6"><Icon name="up" size={22} /></span>
-                <span className="font-mono text-xs font-medium tracking-wider text-accent">PROJECT ARCHIVE · {projects.length} PROJECTS</span>
+                <span className="font-mono text-xs font-medium tracking-wider text-accent">PROJECT ARCHIVE · {archiveCount} PROJECTS</span>
                 <span className="mt-2 font-editorial text-5xl leading-none tracking-tight lg:text-4xl xl:text-5xl">All projects<span className="text-accent">.</span></span>
                 <span className="mt-3 max-w-[34ch] text-sm leading-relaxed text-muted">Browse the full list of projects and the technologies behind them.</span>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold">Browse projects <Icon name="arrow" size={16} /></span>
@@ -421,7 +424,7 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
       <header className="mt-6 border-b border-line pb-7">
         <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">PROJECT ARCHIVE</p>
         <h1 className="mt-3 font-editorial text-6xl leading-none tracking-tight sm:text-7xl">All projects<span className="text-accent">.</span></h1>
-        <p className="mt-3 text-base text-muted">{projects.length} projects in EV routing, computer vision, and full-stack web development.</p>
+        <p className="mt-3 text-base text-muted">{archiveCount} projects, including EV routing, computer vision, and full-stack web development.</p>
       </header>
       <ul aria-label="All projects" className="divide-y divide-line border-b border-line">
         {projects.map((project, i) => (
@@ -434,6 +437,18 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
               <p className="mt-2 font-mono text-sm text-muted">{project.stack.join(' · ')}</p>
             </div>
             <ProjectActions project={project} onView={() => onProject(i)} className="justify-self-start text-sm text-accent" />
+          </li>
+        ))}
+        {archivePlaceholders.map((projectName) => (
+          <li key={projectName} className="grid gap-4 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-center sm:gap-5">
+            <div aria-hidden="true" className="grid aspect-[360/174] w-full max-w-60 place-items-center rounded-md border border-dashed border-line bg-[#f9f2e8] text-accent">
+              <span className="font-mono text-sm">{'{ … }'}</span>
+            </div>
+            <div>
+              <p className="font-mono text-xs font-semibold tracking-wider text-accent">COMING SOON</p>
+              <h2 className="mt-1 text-xl font-bold tracking-tight">{projectName}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-muted">Project details coming soon.</p>
+            </div>
           </li>
         ))}
       </ul>
