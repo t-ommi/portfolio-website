@@ -28,7 +28,7 @@ const portfolioProject: Project = {
   name: 'Software Engineering Portfolio',
   type: 'PERSONAL WEBSITE',
   theme: 'peach',
-  description: 'This website brings together my software projects, engineering experience, résumé, and contact links.',
+  description: 'This website brings together my software projects, engineering experience, CV, and contact links.',
   stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
   challenge: 'Help recruiters quickly find the most relevant work while giving them a way to explore individual projects in more detail.',
   approach: 'Pair a featured project grid with an archive, quick previews, and shareable project pages.',
@@ -80,7 +80,7 @@ const experience = [{
     'Run stakeholder demonstrations and incorporate feedback into subsequent iterations.',
   ],
 }]
-const resume = `${name} — Résumé
+const cv = `${name} — CV
 ${email}
 
 PROFILE
@@ -104,8 +104,8 @@ const profileLinks = [
   { label: 'GitHub', url: 'https://github.com/t-ommi' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/tommy-cheung-b95464243cha' },
 ]
-const resumeUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(resume)}`
-const resumeFile = 'tommy-cheung-resume.txt'
+const cvUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(cv)}`
+const cvFile = 'tommy-cheung-cv.txt'
 
 function Icon({ name, size = 18 }: { name: 'arrow' | 'up' | 'download' | 'pin' | 'close' | 'mail'; size?: number }) {
   const paths = {
@@ -183,7 +183,7 @@ const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
   'portfolio-website': [
     { title: 'Browse selected work', caption: 'The homepage pairs featured project cards with experience and technical skills.', rows: [['Projects', 'Featured grid'], ['Experience', 'Role details'], ['Navigation', 'Sticky header']] },
     { title: 'Explore a project', caption: 'Open a quick preview or go to a dedicated page for more context and an illustrated walkthrough.', rows: [['Preview', 'Further information'], ['Full page', 'View project'], ['Walkthrough', 'Image carousel']] },
-    { title: 'Find contact details', caption: 'Download the résumé or get in touch through the links on the homepage.', rows: [['Résumé', 'Download'], ['Profiles', 'GitHub and LinkedIn'], ['Contact', 'Email']] },
+    { title: 'Find contact details', caption: 'Download the CV or get in touch through the links on the homepage.', rows: [['CV', 'Download'], ['Profiles', 'GitHub and LinkedIn'], ['Contact', 'Email']] },
   ],
 }
 
@@ -317,7 +317,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
           <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between gap-x-3 sm:order-none sm:w-auto sm:gap-7">
             {navigation.map(([label, target]) => <a key={target} href={`#${target}`} className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">{label}</a>)}
           </nav>
-          <a href={resumeUrl} download={resumeFile} className={`${secondary} min-h-11 px-3.5`} aria-label="Download résumé">Résumé <Icon name="download" size={16} /></a>
+          <a href={cvUrl} download={cvFile} className={`${secondary} min-h-11 px-3.5`} aria-label="Download CV">CV <Icon name="download" size={16} /></a>
         </div>
       </header>
 
@@ -328,7 +328,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <h1 id="intro" className="font-editorial text-[clamp(3.6rem,7.45vw,7.25rem)] leading-[.86] font-medium tracking-[-.055em]">{name}<span className="text-accent">.</span></h1>
             <p className="mt-5 max-w-[490px] text-base leading-[1.65] text-muted sm:text-lg">{profile}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href={resumeUrl} download={resumeFile} className={primary} aria-label="Download résumé">Download résumé <Icon name="download" /></a>
+              <a href={cvUrl} download={cvFile} className={primary} aria-label="Download CV">Download CV <Icon name="download" /></a>
               <ProfileLinks />
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
