@@ -197,23 +197,23 @@ function ProjectCarousel({ project, compact = false }: { project: Project; compa
   const slides = projectSlides[project.slug]
   const slide = slides[position]
   const move = (direction: number) => setPosition((index) => (index + direction + slides.length) % slides.length)
-  const control = 'grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-paper text-ink hover:border-ink hover:bg-white'
+  const control = `grid size-11 shrink-0 cursor-pointer place-items-center text-ink ${compact ? 'pointer-events-auto rounded-full bg-paper/75 hover:bg-paper' : 'rounded-md border border-line bg-paper hover:border-ink hover:bg-white'}`
 
   return (
-    <figure aria-label={`${project.name} walkthrough`} className={`min-w-0 overflow-hidden border-line bg-[#f9f2e8] ${compact ? 'border-b' : 'rounded-xl border'}`}>
+    <figure aria-label={`${project.name} walkthrough`} className={`min-w-0 overflow-hidden border-line bg-[#f9f2e8] ${compact ? 'relative border-b' : 'rounded-xl border'}`}>
       <ProjectArt theme={project.theme} slide={slide} />
-      <figcaption className={`border-t border-line ${compact ? 'px-2 py-1' : 'px-4 py-3'}`}>
+      <figcaption className={compact ? undefined : 'border-t border-line px-4 py-3'}>
         <div aria-live="polite" aria-atomic="true" className={compact ? 'sr-only' : 'min-h-24'}>
           <p className="font-mono text-xs font-medium tracking-wide text-accent">ILLUSTRATED WALKTHROUGH · {position + 1} / {slides.length}</p>
           <p className="mt-1 text-base font-extrabold">{slide.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-muted">{slide.caption}</p>
         </div>
-        <div className="flex items-center justify-between gap-2">
+        <div className={`flex items-center justify-between ${compact ? 'pointer-events-none absolute inset-1' : 'gap-2'}`}>
           <button type="button" className={control} onClick={() => move(-1)} aria-label="Previous screenshot"><span className="rotate-180"><Icon name="arrow" size={16} /></span></button>
-          <div role="group" aria-label="Select screenshot" className="flex items-center justify-center gap-1">
+          <div role="group" aria-label="Select screenshot" className={`flex items-center justify-center ${compact ? 'relative isolate self-end before:absolute before:inset-x-3 before:top-1/2 before:-z-10 before:h-5 before:-translate-y-1/2 before:rounded-full before:bg-paper/80' : 'gap-1'}`}>
             {slides.map((item, index) => (
-              <button key={item.title} type="button" onClick={() => setPosition(index)} aria-label={`Screenshot ${index + 1}: ${item.title}`} aria-current={index === position ? 'step' : undefined} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md">
-                <span aria-hidden="true" className={`h-2 rounded-full transition-[width,background-color] ${index === position ? 'w-5 bg-accent' : 'w-2 bg-[#a89a8d]'}`} />
+              <button key={item.title} type="button" onClick={() => setPosition(index)} aria-label={`Screenshot ${index + 1}: ${item.title}`} aria-current={index === position ? 'step' : undefined} className="pointer-events-auto grid size-11 shrink-0 cursor-pointer place-items-center rounded-md">
+                <span aria-hidden="true" className={`h-2 rounded-full transition-[width,background-color] ${index === position ? 'w-5 bg-accent' : 'w-2 bg-muted'}`} />
               </button>
             ))}
           </div>
