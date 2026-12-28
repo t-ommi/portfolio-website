@@ -13,6 +13,8 @@ const experience = {
   title: 'Software Engineer',
   company: 'Studio North',
   summary: 'Built internal tools and customer-facing features with React, TypeScript, and PostgreSQL.',
+  scope: 'Worked across the interface, API, and database, partnering with designers and support staff to turn recurring workflow problems into product improvements.',
+  stack: ['React', 'TypeScript', 'PostgreSQL'],
   highlights: [
     'Replaced a spreadsheet-based support workflow with a searchable dashboard.',
     'Built typed API endpoints and PostgreSQL queries for reporting and filtering.',
@@ -120,6 +122,7 @@ function ProjectArt({ theme }: { theme: string }) {
 }
 
 function Portfolio({ onProject }: { onProject: (index: number) => void }) {
+  const experienceDialog = useRef<HTMLDialogElement>(null)
   return (
     <>
       <header className="border-b border-line">
@@ -203,6 +206,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <div className="border-t border-line pt-5 md:max-lg:border-t-0 md:max-lg:border-l md:max-lg:pt-0 md:max-lg:pl-6">
               <h3 className="text-sm font-extrabold">Technical skills</h3>
               <ul className="mt-3 flex flex-wrap gap-2">{skills.map((skill) => <li key={skill} className="rounded-md border border-line bg-paper px-2.5 py-1 font-mono text-sm text-muted">{skill}</li>)}</ul>
+              <button type="button" aria-haspopup="dialog" onClick={() => experienceDialog.current?.showModal()} className={`${secondary} mt-4 cursor-pointer px-3.5`}>View full experience <Icon name="up" size={16} /></button>
             </div>
             </section>
           </div>
@@ -223,6 +227,33 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-4 text-sm text-muted sm:px-10 lg:px-[60px]"><span>© {new Date().getFullYear()} Alex Morgan · Sample portfolio</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent">Back to top <Icon name="up" size={16} /></a></div>
       </footer>
+      <dialog ref={experienceDialog} aria-labelledby="experience-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+        <div className="flex items-start justify-between gap-4 border-b border-line bg-[#f9f2e8] px-5 py-5 sm:px-8">
+          <div>
+            <p className="font-mono text-xs font-semibold tracking-wider text-accent">02 / CAREER · EXAMPLE ROLE</p>
+            <h2 id="experience-dialog-title" className="mt-2 font-editorial text-4xl leading-none tracking-tight sm:text-5xl">{experience.title}<span className="text-accent">.</span></h2>
+            <p className="mt-1 text-sm font-semibold text-muted">{experience.company}</p>
+          </div>
+          <button type="button" autoFocus onClick={() => experienceDialog.current?.close()} aria-label="Close full experience" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-paper hover:bg-white"><Icon name="close" /></button>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+          <section aria-labelledby="role-overview-title" className="p-5 sm:p-8">
+            <h3 id="role-overview-title" className="font-editorial text-3xl leading-none">Role overview</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{experience.scope}</p>
+            <h4 className="mt-5 text-sm font-extrabold">Tools used in this role</h4>
+            <ul className="mt-2 flex flex-wrap gap-2">{experience.stack.map((tool) => <li key={tool} className="rounded-md border border-line bg-[#f9f2e8] px-2.5 py-1 font-mono text-sm text-muted">{tool}</li>)}</ul>
+          </section>
+          <section aria-labelledby="role-contributions-title" className="border-t border-line p-5 sm:border-t-0 sm:border-l sm:p-8">
+            <h3 id="role-contributions-title" className="font-editorial text-3xl leading-none">Key contributions</h3>
+            <ol className="mt-3 divide-y divide-line">
+              {experience.highlights.map((highlight, index) => <li key={highlight} className="flex items-baseline gap-3 py-3 first:pt-0">
+                <span aria-hidden="true" className="font-mono text-xs font-medium text-accent">{String(index + 1).padStart(2, '0')}</span>
+                <p className="text-sm leading-relaxed text-muted">{highlight}</p>
+              </li>)}
+            </ol>
+          </section>
+        </div>
+      </dialog>
     </>
   )
 }
