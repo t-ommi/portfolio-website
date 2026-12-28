@@ -18,6 +18,8 @@ type Project = {
   exampleRepositoryUrl?: string
   links?: { label: string; url: string }[]
   details: { focus: string; next: string }
+  // Optional long-form project page content; replaces the four default summary cards.
+  sections?: { heading: string; intro?: string; items?: { title?: string; text: string }[]; wide?: boolean }[]
 }
 
 const projects: Project[] = [
@@ -45,17 +47,71 @@ const portfolioProject: Project = {
 const researchRadar: Project = {
   slug: 'hacktheburgh',
   name: 'ResearchRadar',
-  type: 'HACKTHEBURGH · TEAM PROJECT',
+  type: 'HACKTHEBURGH · 4-PERSON TEAM',
   theme: 'lilac',
-  description: 'An interactive map of quantitative finance research that shows how topics connect and how interest in them changes over time.',
-  stack: ['Python', 'OpenAlex', 'SPECTER2', 'scikit-learn'],
-  challenge: 'Turn thousands of research papers into topics people can browse, even when related papers use different terminology.',
-  approach: 'I worked on the pipeline that fetched papers from OpenAlex and used SPECTER2 to turn each title and abstract into a vector. We reduced the vectors’ dimensionality with PCA and grouped them using a Gaussian mixture model.',
+  description: 'A map of quantitative finance research that shows which topics are growing, which are fading, and how they connect.',
+  stack: ['Python', 'OpenAlex', 'SPECTER2', 'scikit-learn', 'Gemini', 'D3.js'],
+  challenge: 'We took on two sponsor challenges: HRT’s Best Use of Data for Predictions and Decision Making, and G-Research’s Make the Invisible Visible. We wanted to show which areas of quantitative finance research are growing and how they connect.',
+  approach: 'Three of us built the models and backend, and our fourth teammate built the frontend and presentation. I fetched papers from OpenAlex, turned each title and abstract into a vector, grouped the vectors into topics, and built the system that labelled each group.',
   repositoryUrl: 'https://github.com/haziqrm/ResearchRadar',
+  links: [{ label: 'Try the demo', url: 'https://researchradar.t-cheung.com/' }],
   details: {
-    focus: 'I also built a class-based TF-IDF system that suggested names for each group by finding words and phrases common within that group but less common across the others.',
-    next: 'The team built a working demo using 10,232 OpenAlex papers grouped into 25 topics. The interactive map shows the eight largest topics and lets visitors explore the papers and subtopics within them.',
+    focus: 'I reduced 768-dimensional SPECTER2 vectors to 50 dimensions with PCA, grouped them with a Gaussian mixture model, and used class-based TF-IDF to label each group.',
+    next: 'All features were working by the end of the hackathon and were demonstrated to the judging panel. I answered most of the panel’s technical questions.',
   },
+  sections: [
+    {
+      heading: 'The challenge',
+      intro: 'We built ResearchRadar for two sponsor challenges:',
+      items: [
+        { title: 'HRT', text: 'Best Use of Data for Predictions and Decision Making.' },
+        { title: 'G-Research', text: 'Make the Invisible Visible.' },
+        { title: 'Why quant research', text: 'We wanted to show which areas of quantitative finance research are growing and how they connect. We thought this could help quantitative trading firms such as HRT and G-Research.' },
+      ],
+    },
+    {
+      heading: 'The team',
+      intro: 'Four people built ResearchRadar during the hackathon.',
+      items: [
+        { title: 'Models and backend', text: 'Three of us, including me, built the data pipeline, models, and backend.' },
+        { title: 'Frontend and presentation', text: 'Our fourth teammate built the frontend and led the presentation.' },
+        { title: 'Status', text: 'All features were working by the end of the hackathon and were demonstrated to the judging panel.' },
+      ],
+    },
+    {
+      heading: 'What we built',
+      wide: true,
+      intro: 'ResearchRadar uses 10,232 papers from OpenAlex, published from 2000 to 2026, plus recent papers from arXiv’s quantitative finance feed.',
+      items: [
+        { title: 'Topic map', text: 'Each circle is a research topic sized by its number of papers. Lines connect topics whose papers cite the same earlier work, and a timeline shows topics growing and shrinking by year or month.' },
+        { title: 'Inside a topic', text: 'Selecting a topic opens its subtopics as clusters of papers, with citations between them and suggested reading.' },
+        { title: 'Growth forecast', text: 'A ridge regression ranks topics by how much their share of papers is likely to grow over the next three years. In walk-forward tests from 2010 to 2022, its rank correlation with actual growth was 0.30. Because that was not a statistically significant improvement over past growth alone, the site presents the forecast as exploratory.' },
+        { title: 'Fad check', text: 'A chart of each topic’s share of papers over time makes booms and fades easy to spot.' },
+        { title: 'Live arXiv tagging', text: 'Gemini assigns new arXiv papers to existing topics. In a hand-checked sample, it tagged 46 of 50 papers correctly.' },
+        { title: 'Research briefing', text: 'A short written and audio summary highlights which topics are changing.' },
+      ],
+    },
+    {
+      heading: 'My contribution',
+      wide: true,
+      intro: 'I built the part of the pipeline that turned papers into topics:',
+      items: [
+        { title: '01 · Collect', text: 'Fetched papers and their metadata from OpenAlex.' },
+        { title: '02 · Embed', text: 'Used SPECTER2, a model pre-trained on scientific papers, to turn each title and abstract into a 768-dimensional vector.' },
+        { title: '03 · Group', text: 'Reduced the vectors to 50 dimensions with PCA, then used a Gaussian mixture model to group papers into 25 topics.' },
+        { title: '04 · Label', text: 'Used class-based TF-IDF to pick the top four words that were common within each group but distinctive compared with the other groups.' },
+      ],
+    },
+    {
+      heading: 'Presenting to the panel',
+      wide: true,
+      intro: 'At the end of the hackathon, we presented ResearchRadar to a judging panel, explained the reasoning behind our approach, demonstrated the working site, and answered questions. I answered most of the technical questions.',
+      items: [
+        { title: 'Question', text: 'How did you group the papers, and how did you name each group?' },
+        { title: 'My answer', text: 'Once each paper had a vector, we used PCA to reduce it from 768 to 50 dimensions and grouped the reduced vectors with a Gaussian mixture model. We then used class-based TF-IDF to pick the top four words that were common in each group but distinctive compared with the other groups.' },
+      ],
+    },
+  ],
 }
 
 type PlaceholderProject = Pick<Project, 'name' | 'type' | 'description'> & { slug: string; placeholder: true; note?: string }
@@ -201,8 +257,8 @@ const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
   ],
   'hacktheburgh': [
     { title: 'From papers to topics', caption: 'Fetch quantitative finance papers from OpenAlex and turn their titles and abstracts into SPECTER2 embeddings.', rows: [['Data source', 'OpenAlex'], ['Papers', '10,232'], ['Embedding model', 'SPECTER2']] },
-    { title: 'Group related papers', caption: 'Use PCA to reduce the dimensionality of the embeddings and fit a Gaussian mixture model to group papers into topics.', rows: [['Dimensionality reduction', 'PCA'], ['Clustering', 'Gaussian mixture model'], ['Topics', '25']] },
-    { title: 'Suggest topic names', caption: 'Rank terms and phrases that distinguish each topic from the others to suggest readable labels.', rows: [['Method', 'Class-based TF-IDF'], ['Terms', 'Words and phrases'], ['Largest topics on map', '8']] },
+    { title: 'Group related papers', caption: 'Reduce the embeddings from 768 to 50 dimensions with PCA, then group papers into topics with a Gaussian mixture model.', rows: [['PCA', '768 → 50 dimensions'], ['Clustering', 'Gaussian mixture model'], ['Topics', '25']] },
+    { title: 'Label each topic', caption: 'Pick the top four words that are common within each group but distinctive compared with the other groups.', rows: [['Method', 'Class-based TF-IDF'], ['Terms per label', '4'], ['Largest topics on map', '8']] },
   ],
 }
 
@@ -561,8 +617,8 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
 function ProjectLinks({ project }: { project: Project }) {
   const repository = getRepositoryLink(project)
   const links = [
-    ...(repository ? [repository] : []),
     ...(project.links ?? []),
+    ...(repository ? [repository] : []),
   ]
   return links.map(({ label, url }) => (
     <a key={url} href={url} className={secondary} target="_blank" rel="noopener noreferrer">
@@ -604,7 +660,20 @@ function ProjectPage({ project }: { project?: Project | PlaceholderProject }) {
             {details ? <ProjectCarousel key={details.slug} project={details} /> : <PlaceholderArt />}
           </header>
           <div className="grid gap-4 py-7 sm:grid-cols-2 sm:gap-5">
-            {(details ? [
+            {details?.sections ? details.sections.map((section) => (
+              <section key={section.heading} className={`rounded-xl border border-line bg-[#f9f2e8] p-5 sm:p-6 ${section.wide ? 'sm:col-span-2' : ''}`}>
+                <h2 className="font-editorial text-3xl leading-none">{section.heading}</h2>
+                {section.intro && <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-muted">{section.intro}</p>}
+                {section.items && <dl className={`mt-4 grid gap-x-6 gap-y-4 ${section.wide && section.items.length > 2 ? 'md:grid-cols-2' : ''}`}>
+                  {section.items.map((item) => (
+                    <div key={item.title ?? item.text} className="border-t border-line pt-3">
+                      {item.title && <dt className="font-mono text-xs font-semibold tracking-wider text-accent uppercase">{item.title}</dt>}
+                      <dd className="mt-1 max-w-[65ch] text-sm leading-relaxed text-muted">{item.text}</dd>
+                    </div>
+                  ))}
+                </dl>}
+              </section>
+            )) : (details ? [
               ['The challenge', details.challenge],
               ['The approach', details.approach],
               ['Implementation detail', details.details.focus],
