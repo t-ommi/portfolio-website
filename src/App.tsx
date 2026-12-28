@@ -161,7 +161,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
   const experienceDialog = useRef<HTMLDialogElement>(null)
   return (
     <>
-      <header className="border-b border-line">
+      <header className="sticky top-0 z-30 border-b border-line bg-paper">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-10 lg:px-[60px]">
           <a href="#main" className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-[#ffae91]">{'>_'}</span> Alex Morgan</a>
           <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between gap-x-3 sm:order-none sm:w-auto sm:gap-7">
@@ -171,7 +171,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
         </div>
       </header>
 
-      <main id="main">
+      <main id="main" className="scroll-mt-28 sm:scroll-mt-[69px]">
         <section aria-labelledby="intro" className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-[minmax(0,1.14fr)_minmax(0,1fr)] lg:gap-12 lg:px-[60px] lg:py-[68px]">
           <div>
             <p className="mb-5 font-mono text-sm font-medium tracking-[.14em] text-accent uppercase">Software Engineer</p>
@@ -191,7 +191,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
 
         <div className="border-t border-line bg-[#f4efe7]">
           <div className="mx-auto max-w-[1280px] lg:grid lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-[60px] lg:py-12 xl:gap-10">
-            <section id="work" aria-labelledby="work-title" className="min-w-0 px-5 pt-11 pb-14 sm:px-10 sm:pt-12 sm:pb-16 lg:p-0">
+            <section id="work" aria-labelledby="work-title" className="min-w-0 scroll-mt-28 px-5 pt-11 pb-14 sm:scroll-mt-[85px] sm:px-10 sm:pt-12 sm:pb-16 lg:p-0">
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
             <p className="mt-3 text-base text-muted">A few projects across full-stack development, tooling, and product design.</p>
@@ -217,7 +217,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             </div>
             </section>
 
-            <section id="experience" aria-labelledby="experience-title" className="grid min-w-0 gap-6 border-t border-line bg-[#f9f2e8] px-5 py-9 sm:px-10 md:grid-cols-[minmax(0,.75fr)_minmax(0,1.15fr)_minmax(0,1fr)] md:gap-7 lg:grid-cols-1 lg:rounded-xl lg:border lg:px-6 lg:py-6">
+            <section id="experience" aria-labelledby="experience-title" className="grid min-w-0 scroll-mt-28 gap-6 border-t border-line bg-[#f9f2e8] px-5 py-9 sm:scroll-mt-[85px] sm:px-10 md:grid-cols-[minmax(0,.75fr)_minmax(0,1.15fr)_minmax(0,1fr)] md:gap-7 lg:grid-cols-1 lg:rounded-xl lg:border lg:px-6 lg:py-6">
             <div>
               <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">02 / CAREER</p>
               <h2 id="experience-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight">Experience<span className="text-accent">.</span></h2>
@@ -248,7 +248,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
           </div>
         </div>
 
-        <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-[#f5dfd2]">
+        <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28 border-t border-line bg-[#f5dfd2] sm:scroll-mt-[85px]">
           <div className="mx-auto flex max-w-[1280px] flex-wrap items-end justify-between gap-6 px-5 py-12 sm:px-10 lg:px-[60px]">
             <div>
               <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">03 / CONTACT</p>
