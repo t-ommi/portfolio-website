@@ -6,7 +6,7 @@ import cvUrl from './assets/tommy-cheung-cv.pdf'
 
 type Project = {
   placeholder?: false
-  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets' | 'portfolio-website' | 'natwest-compliance'
+  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets' | 'portfolio-website'
   name: string
   type: string
   theme: string
@@ -21,7 +21,7 @@ type Project = {
 }
 
 const projects: Project[] = [
-  { slug: 'ev-charging-recommender', name: 'EV Charging Recommender', type: 'INDIVIDUAL PROJECT · 2025–2026', theme: 'peach', description: 'A conversational system for planning UK electric vehicle routes around charging constraints and driver preferences.', stack: ['Python', 'OSRM', 'OpenChargeMap', 'OpenStreetMap'], challenge: 'Find feasible charging stops without sacrificing user priorities like cost, charging time, or route deviation.', approach: 'Built a depth-first search routing algorithm in Python that detects critical battery states and queries up to 50 candidate charging locations per search.', details: { focus: 'Applied constraints on charge, plug type, speed, price, amenities, and deviation, then retained Pareto-efficient routes across distance, cost, stop time, and number of stops.', next: 'Across 100 simulated runs, the preference model reached an RMSE of 0.1231, about 7.2% lower than the OEPE benchmark of 0.1327.' } },
+  { slug: 'ev-charging-recommender', name: 'EV Charging Recommender System', type: 'INDIVIDUAL PROJECT · 2025–2026', theme: 'peach', description: 'A conversational system for planning UK electric vehicle routes around charging constraints and driver preferences.', stack: ['Python', 'OSRM', 'OpenChargeMap', 'OpenStreetMap'], challenge: 'Find feasible charging stops without sacrificing user priorities like cost, charging time, or route deviation.', approach: 'Built a depth-first search routing algorithm in Python that detects critical battery states and queries up to 50 candidate charging locations per search.', details: { focus: 'Applied constraints on charge, plug type, speed, price, amenities, and deviation, then retained Pareto-efficient routes across distance, cost, stop time, and number of stops.', next: 'Across 100 simulated runs, the preference model reached an RMSE of 0.1231, about 7.2% lower than the OEPE benchmark of 0.1327.' } },
   { slug: 'scene-recognition', name: 'Scene & Image Recognition', type: 'GROUP COURSEWORK · 2025', theme: 'green', description: 'A computer vision project comparing classical image classifiers and transfer learning across 15 scene classes.', stack: ['Python', 'k-NN', 'ViT-B/16'], challenge: 'Classify scenes consistently and measure how much richer image representations improve results over simple baselines.', approach: 'Implemented a tiny-image k-nearest neighbour classifier using normalised 16×16 images and cosine similarity. With k = 5, it achieved 22.1% mean accuracy under five-fold cross-validation.', details: { focus: 'Built a preprocessing and feature-extraction pipeline using centre cropping, resizing, mean-intensity normalisation, and L2-normalised feature vectors.', next: 'The final ViT-B/16 model achieved 90.0% validation accuracy, 25.3 percentage points above the Bag-of-Visual-Words baseline.' } },
   { slug: 'endeavour-rockets', name: 'Endeavour Rockets Website', type: 'SOCIETY PROJECT · 2026–PRESENT', theme: 'lilac', description: 'A replacement full-stack website for Endeavour Rockets Society, currently in development.', stack: ['Next.js', 'Node.js', 'TypeScript', 'Sanity', 'Vercel'], challenge: 'Build a replacement site from scratch and incorporate feedback from society stakeholders before launch.', approach: 'Own backend and API development, Sanity content management integration, and production deployment preparation.', details: { focus: 'Lead a three-person team as Scrum Master, setting sprint priorities, assigning technical ownership, and running stakeholder demos.', next: 'The site is in development. Stakeholder feedback from demos informs each sprint ahead of launch.' } },
 ]
@@ -42,36 +42,26 @@ const portfolioProject: Project = {
   links: [{ label: 'Visit portfolio', url: './' }],
 }
 
-type PlaceholderProject = Pick<Project, 'name' | 'type' | 'description'> & { slug: string; placeholder: true }
-const pinpoint: PlaceholderProject = { slug: 'pinpoint', name: 'Pinpoint', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true }
+type PlaceholderProject = Pick<Project, 'name' | 'type' | 'description'> & { slug: string; placeholder: true; note?: string }
+const privateProjectNote = 'Implementation details and source code aren’t available publicly.'
+const pinpoint: PlaceholderProject = { slug: 'pinpoint', name: 'Pinpoint', type: 'FULL-STACK WEB PROJECT', description: 'A full-stack website where users can give feedback on a website’s interface and user experience.', placeholder: true }
+const hackTheBurgh: PlaceholderProject = { slug: 'hacktheburgh', name: 'HackTheBurgh', type: 'HACKATHON PROJECT', description: 'A project built for the HackTheBurgh hackathon. More details coming soon.', placeholder: true }
 const archivePlaceholders: PlaceholderProject[] = [
   pinpoint,
-  { slug: 'dywidag', name: 'DYWIDAG', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
-  { slug: 'hacktheburgh', name: 'HacktheBurgh', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
+  hackTheBurgh,
+  { slug: 'natwest-compliance', name: 'NatWest Compliance Automation', type: 'ENGINEERING INTERNSHIP · 2026', description: 'Worked on automating part of a cloud compliance review process during my engineering internship at NatWest Group.', placeholder: true, note: privateProjectNote },
+  { slug: 'dywidag', name: 'DYWIDAG', type: 'PRIVATE PROJECT', description: privateProjectNote, placeholder: true, note: privateProjectNote },
   { slug: 'mable', name: 'MABLE', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
 ]
-const natWestProject: Project = {
-  slug: 'natwest-compliance',
-  name: 'NatWest Compliance Automation',
-  type: 'ENGINEERING INTERNSHIP · 2026',
-  theme: 'lilac',
-  description: 'A full-stack platform built at NatWest Group to cross-check cloud architecture designs, Terraform infrastructure, and compliance control sheets.',
-  stack: ['React', 'Node.js', 'Python', 'AWS Lambda', 'API Gateway', 'S3', 'Terraform'],
-  challenge: 'Automate a manual compliance review that required finding infrastructure files and comparing them with architecture designs and control sheets.',
-  approach: 'Built a serverless Node.js backend that issued pre-signed upload URLs and ran the Python analysis asynchronously. The analysis scanned over 100 files to locate and parse Terraform configurations.',
-  details: {
-    focus: 'Built a React dashboard that grouped discrepancies by severity and generated downloadable PDF reports for audit and technical review.',
-    next: 'The previous manual review cycle took roughly three months of elapsed time. An automated run took under one minute.',
-  },
-}
-const completedArchive = [...projects, portfolioProject, natWestProject]
+const selectedWork = [projects[0], pinpoint, hackTheBurgh]
+const completedArchive = [...projects, portfolioProject]
 const archiveProjects: (Project | PlaceholderProject)[] = [...completedArchive, ...archivePlaceholders]
 const archiveCount = archiveProjects.length
 
 const skills = ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS', 'React', 'Next.js', 'Node.js', 'Scikit-learn', 'NumPy', 'MongoDB', 'AWS', 'Git/GitHub', 'Docker', 'GNU/Linux', 'Jira', 'Vercel']
 const name = 'Tommy Cheung'
 const email = 'important+application@t-cheung.com'
-const profile = 'I’m studying Computer Science with Artificial Intelligence at the University of Southampton. I’ve built full-stack tools for cloud compliance and worked on projects in EV routing and computer vision.'
+const profile = 'I’m studying MEng Computer Science with AI at the University of Southampton. My work spans full-stack development, social computing, and cloud tools like AWS.'
 const experience = [{
   projectSlug: 'natwest-compliance',
   logoInitials: 'NW',
@@ -80,7 +70,7 @@ const experience = [{
   company: 'NatWest Group',
   period: 'Jun–Aug 2026',
   summary: 'Helped make cloud compliance reviews faster and easier to follow.',
-  scope: 'During my internship in Edinburgh, I worked on a compliance review process that had previously taken about three months.',
+  scope: 'During my engineering internship in Edinburgh, I worked on cloud compliance automation.',
   highlights: [
     'Reduced the amount of manual checking involved in a review.',
     'Made it easier for reviewers to see which findings needed attention first and share them for follow-up.',
@@ -194,11 +184,6 @@ const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
     { title: 'Browse selected work', caption: 'The homepage pairs featured project cards with experience and technical skills.', rows: [['Projects', 'Featured grid'], ['Experience', 'Role details'], ['Navigation', 'Sticky header']] },
     { title: 'Explore a project', caption: 'Open a quick preview or go to a dedicated page for more context and an illustrated walkthrough.', rows: [['Preview', 'Further information'], ['Full page', 'View project'], ['Walkthrough', 'Image carousel']] },
     { title: 'Find contact details', caption: 'Download the CV or get in touch through the links on the homepage.', rows: [['CV', 'Download'], ['Profiles', 'GitHub and LinkedIn'], ['Contact', 'Email']] },
-  ],
-  'natwest-compliance': [
-    { title: 'Submit materials', caption: 'Submit architecture designs and control sheets for comparison with Terraform infrastructure.', rows: [['Architecture', 'Design documents'], ['Infrastructure', 'Terraform'], ['Requirements', 'Control sheets']] },
-    { title: 'Run automated checks', caption: 'The serverless backend starts the Python analysis, which finds and parses Terraform files automatically.', rows: [['Files scanned', '100+'], ['Analysis', 'Python'], ['Run time', 'Under one minute']] },
-    { title: 'Review findings', caption: 'The React dashboard groups discrepancies by severity and provides a downloadable PDF report.', rows: [['Dashboard', 'React'], ['Findings', 'By severity'], ['Export', 'PDF report']] },
   ],
 }
 
@@ -337,7 +322,7 @@ function ExperienceLogo({ role }: { role: (typeof experience)[number] }) {
 }
 
 function RelatedProjectLink({ projectSlug }: { projectSlug: string }) {
-  const project = completedArchive.find((item) => item.slug === projectSlug)
+  const project = archiveProjects.find((item) => item.slug === projectSlug)
   if (!project) return null
 
   return (
@@ -371,11 +356,11 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <p className="mt-5 max-w-[490px] text-base leading-[1.65] text-muted sm:text-lg">{profile}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={cvUrl} download={cvFile} className={primary} aria-label="Download CV">Download CV <Icon name="download" /></a>
-              <ProfileLinks />
+              <a href="#contact" className={secondary}><Icon name="mail" /> Get in touch</a>
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#c9d8b9] bg-[#e8efdf] px-3 py-1.5 font-mono text-xs font-medium text-[#304a2b]"><span aria-hidden="true" className="size-2 rounded-full bg-[#4f7844]" /> Open to opportunities</span>
-              <span className="inline-flex items-center gap-1.5 text-sm text-muted"><Icon name="pin" size={16} /> Southampton, UK</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#c9d8b9] bg-[#e8efdf] px-3 py-1.5 font-mono text-xs font-medium text-[#304a2b]"><span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#4f7844]" /> Open to software and ML engineering roles</span>
+              <span className="inline-flex items-center gap-1.5 text-sm text-muted"><Icon name="pin" size={16} /> Southampton during term · Glasgow, Scotland outside term</span>
             </div>
           </div>
           <CodeWindow />
@@ -386,25 +371,22 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <section id="work" aria-labelledby="work-title" className="min-w-0 scroll-mt-28 px-5 pt-11 pb-14 sm:scroll-mt-[85px] sm:px-10 sm:pt-12 sm:pb-16 lg:p-0">
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
-            <p className="mt-3 text-base text-muted">Featured projects in EV route planning and full-stack web development.</p>
+            <p className="mt-3 text-base text-muted">EV route planning, a full-stack feedback tool, and a hackathon project.</p>
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
-              {projects.map((project, i) => project.slug === 'scene-recognition' ? (
-                <article key={pinpoint.slug} onClick={openShowcasePreview} className="flex min-h-64 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#aa998a] bg-paper p-6 text-center transition hover:border-accent">
-                  <p className="font-mono text-xs font-medium tracking-wider text-accent">FEATURED PROJECT</p>
-                  <h3 className="mt-2 font-editorial text-3xl leading-none tracking-tight">{pinpoint.name}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{pinpoint.description}</p>
-                  <ProjectActions project={pinpoint} onView={() => onProject(archiveProjects.indexOf(pinpoint))} className="mt-3 justify-center text-sm text-accent" />
-                </article>
-              ) : <article key={project.slug} onClick={openShowcasePreview} className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
-                <ProjectCarousel project={project} compact />
+              {selectedWork.map((project) => (
+                <article key={project.slug} onClick={openShowcasePreview} className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
+                {project.placeholder ? <div className="border-b border-line"><PlaceholderArt /></div> : <ProjectCarousel project={project} compact />}
                 <div className="flex flex-1 flex-col px-5 pt-4 pb-3">
                   <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
                   <h3 className="mt-1.5 text-2xl font-bold tracking-tight">{project.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
-                  <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-1.5 pt-3">{project.stack.map((item) => <li key={item} className="rounded border border-line bg-[#f4efe7] px-2 py-1 font-mono text-xs text-muted">{item}</li>)}</ul>
-                  <ProjectActions project={project} onView={() => onProject(i)} className="mt-2" />
+                  <div className="mt-auto pt-3">
+                    {!project.placeholder && <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">{project.stack.map((item) => <li key={item} className="rounded border border-line bg-[#f4efe7] px-2 py-1 font-mono text-xs text-muted">{item}</li>)}</ul>}
+                    <ProjectActions project={project} onView={() => onProject(archiveProjects.indexOf(project))} className="mt-2" />
+                  </div>
                 </div>
-              </article>)}
+                </article>
+              ))}
               <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-6">
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(#c9a394_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_62%)]" />
                 <span aria-hidden="true" className="absolute top-6 right-6 grid size-12 place-items-center rounded-full border border-[#ccad9d] bg-paper text-accent transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:top-8 sm:right-8 lg:top-6 lg:right-6"><Icon name="up" size={22} /></span>
@@ -458,11 +440,12 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <div>
               <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">03 / CONTACT</p>
               <h2 id="contact-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Let’s talk<span className="text-accent">.</span></h2>
-              <p className="mt-3 text-muted">I’m open to software engineering roles and would love to hear about your team.</p>
+              <p className="mt-3 text-muted">I’m open to software engineering and machine learning engineering roles. Get in touch if you think I might be a fit for your team.</p>
               <p className="mt-2 break-all text-sm text-muted">Email: {email}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a href={`mailto:${email}`} className={primary}><Icon name="mail" /> Email me <Icon name="up" size={16} /></a>
+              <a href={cvUrl} download={cvFile} className={secondary}>Download CV <Icon name="download" /></a>
               <ProfileLinks />
             </div>
           </div>
@@ -594,9 +577,9 @@ function ProjectPage({ project }: { project?: Project | PlaceholderProject }) {
               <h1 className="mt-3 font-editorial text-6xl leading-none tracking-tight sm:text-7xl">{project.name}<span className="text-accent">.</span></h1>
               <p className="mt-3 max-w-[45ch] text-base leading-relaxed text-muted">{project.description}</p>
               {details && <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">{details.stack.map((item) => <li key={item} className="rounded-md border border-line bg-[#f4efe7] px-2.5 py-1 font-mono text-sm text-muted">{item}</li>)}</ul>}
-              {details && (role || getRepositoryLink(details) || !!details.links?.length) && <div className="mt-5 flex flex-wrap gap-3">
+              {(role || (details && (getRepositoryLink(details) || !!details.links?.length))) && <div className="mt-5 flex flex-wrap gap-3">
                 {role && <RelatedExperienceLink role={role} />}
-                <ProjectLinks project={details} />
+                {details && <ProjectLinks project={details} />}
               </div>}
             </div>
             {details ? <ProjectCarousel key={details.slug} project={details} /> : <PlaceholderArt />}
@@ -607,7 +590,9 @@ function ProjectPage({ project }: { project?: Project | PlaceholderProject }) {
               ['The approach', details.approach],
               ['Implementation detail', details.details.focus],
               ['Results & status', details.details.next],
-            ] : [['Project overview', 'The project background, my contributions, and results will be added here.']]).map(([heading, copy]) => (
+            ] : project.placeholder && project.note
+              ? project.note === project.description ? [] : [['What I can share', project.note]]
+              : [['Project overview', 'More about the project and my contributions will be added here.']]).map(([heading, copy]) => (
               <section key={heading} className="rounded-xl border border-line bg-[#f9f2e8] p-5 sm:p-6">
                 <h2 className="font-editorial text-3xl leading-none">{heading}</h2>
                 <p className="mt-2 max-w-[55ch] text-sm leading-relaxed text-muted">{copy}</p>
