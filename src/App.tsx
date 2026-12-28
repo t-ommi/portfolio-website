@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 type Project = {
+  placeholder?: false
   slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets'
   name: string
   type: string
@@ -21,8 +22,13 @@ const projects: Project[] = [
   { slug: 'endeavour-rockets', name: 'Endeavour Rockets Website', type: 'SOCIETY PROJECT · 2026–PRESENT', theme: 'lilac', description: 'A replacement full-stack website for Endeavour Rockets Society, currently in development.', stack: ['Next.js', 'Node.js', 'TypeScript', 'Sanity', 'Vercel'], challenge: 'Build a replacement site from scratch and incorporate feedback from society stakeholders before launch.', approach: 'Own backend and API development, Sanity content management integration, and production deployment preparation.', details: { focus: 'Lead a three-person team as Scrum Master, setting sprint priorities, assigning technical ownership, and running stakeholder demos.', next: 'The site is in development. Stakeholder feedback from demos informs each sprint ahead of launch.' } },
 ]
 
-const archivePlaceholders = ['DYWIDAG', 'HacktheBurgh']
-const archiveCount = projects.length + archivePlaceholders.length
+type PlaceholderProject = Pick<Project, 'name' | 'type' | 'description'> & { slug: string; placeholder: true }
+const archivePlaceholders: PlaceholderProject[] = [
+  { slug: 'dywidag', name: 'DYWIDAG', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
+  { slug: 'hacktheburgh', name: 'HacktheBurgh', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
+]
+const archiveProjects: (Project | PlaceholderProject)[] = [...projects, ...archivePlaceholders]
+const archiveCount = archiveProjects.length
 
 const skills = ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS', 'React', 'Next.js', 'Node.js', 'Scikit-learn', 'NumPy', 'MongoDB', 'AWS', 'Git/GitHub', 'Docker', 'GNU/Linux', 'Jira', 'Vercel']
 const navigation = [['Work', 'work'], ['Experience', 'experience'], ['Contact', 'contact']]
@@ -245,14 +251,14 @@ function ProjectCarousel({ project, compact = false }: { project: Project; compa
   )
 }
 
-function getRepositoryLink(project: Project) {
+function getRepositoryLink(project: Pick<Project, 'repositoryUrl' | 'exampleRepositoryUrl'>) {
   if (project.repositoryUrl) return { label: 'GitHub repo', url: project.repositoryUrl }
   if (project.exampleRepositoryUrl) return { label: 'Example GitHub repo', url: project.exampleRepositoryUrl }
   return null
 }
 
-function ProjectActions({ project, onView, className = '' }: { project: Project; onView: () => void; className?: string }) {
-  const repository = getRepositoryLink(project)
+function ProjectActions({ project, onView, className = '' }: { project: Project | PlaceholderProject; onView: () => void; className?: string }) {
+  const repository = project.placeholder ? null : getRepositoryLink(project)
   return (
     <div className={`flex flex-wrap items-center gap-x-4 ${className}`}>
       <button type="button" onClick={onView} className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold hover:text-accent hover:underline" aria-label={`View project: ${project.name}`}>
@@ -417,6 +423,14 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
   )
 }
 
+function PlaceholderArt() {
+  return (
+    <div aria-hidden="true" className="grid aspect-[360/174] w-full place-items-center rounded-md border border-dashed border-line bg-[#f9f2e8] text-accent">
+      <span className="font-mono text-sm">{'{ … }'}</span>
+    </div>
+  )
+}
+
 function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
   return (
     <main id="main" className="mx-auto min-h-screen max-w-[1120px] px-5 py-8 sm:px-10 sm:py-12">
@@ -439,16 +453,15 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
             <ProjectActions project={project} onView={() => onProject(i)} className="justify-self-start text-sm text-accent" />
           </li>
         ))}
-        {archivePlaceholders.map((projectName) => (
-          <li key={projectName} className="grid gap-4 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-center sm:gap-5">
-            <div aria-hidden="true" className="grid aspect-[360/174] w-full max-w-60 place-items-center rounded-md border border-dashed border-line bg-[#f9f2e8] text-accent">
-              <span className="font-mono text-sm">{'{ … }'}</span>
-            </div>
+        {archivePlaceholders.map((project, i) => (
+          <li key={project.slug} className="grid gap-4 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5">
+            <div className="w-full max-w-60"><PlaceholderArt /></div>
             <div>
-              <p className="font-mono text-xs font-semibold tracking-wider text-accent">COMING SOON</p>
-              <h2 className="mt-1 text-xl font-bold tracking-tight">{projectName}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-muted">Project details coming soon.</p>
+              <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
+              <h2 className="mt-1 text-xl font-bold tracking-tight">{project.name}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{project.description}</p>
             </div>
+            <ProjectActions project={project} onView={() => onProject(projects.length + i)} className="justify-self-start text-sm text-accent" />
           </li>
         ))}
       </ul>
@@ -469,7 +482,8 @@ function ProjectLinks({ project }: { project: Project }) {
   ))
 }
 
-function ProjectPage({ project }: { project?: Project }) {
+function ProjectPage({ project }: { project?: Project | PlaceholderProject }) {
+  const details = project && !project.placeholder ? project : null
   return (
     <main id="main" className="mx-auto min-h-screen max-w-[1120px] px-5 py-8 sm:px-10 sm:py-12">
       <nav aria-label="Project navigation" className="flex flex-wrap items-center gap-x-6 border-b border-line pb-3 text-sm font-bold">
@@ -483,18 +497,18 @@ function ProjectPage({ project }: { project?: Project }) {
               <p className="font-mono text-sm font-medium tracking-[.1em] text-accent">{project.type}</p>
               <h1 className="mt-3 font-editorial text-6xl leading-none tracking-tight sm:text-7xl">{project.name}<span className="text-accent">.</span></h1>
               <p className="mt-3 max-w-[45ch] text-base leading-relaxed text-muted">{project.description}</p>
-              <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">{project.stack.map((item) => <li key={item} className="rounded-md border border-line bg-[#f4efe7] px-2.5 py-1 font-mono text-sm text-muted">{item}</li>)}</ul>
-              {(getRepositoryLink(project) || !!project.links?.length) && <div className="mt-5 flex flex-wrap gap-3"><ProjectLinks project={project} /></div>}
+              {details && <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">{details.stack.map((item) => <li key={item} className="rounded-md border border-line bg-[#f4efe7] px-2.5 py-1 font-mono text-sm text-muted">{item}</li>)}</ul>}
+              {details && (getRepositoryLink(details) || !!details.links?.length) && <div className="mt-5 flex flex-wrap gap-3"><ProjectLinks project={details} /></div>}
             </div>
-            <ProjectCarousel key={project.slug} project={project} />
+            {details ? <ProjectCarousel key={details.slug} project={details} /> : <PlaceholderArt />}
           </header>
           <div className="grid gap-4 py-7 sm:grid-cols-2 sm:gap-5">
-            {[
-              ['The challenge', project.challenge],
-              ['The approach', project.approach],
-              ['Implementation detail', project.details.focus],
-              ['Results & status', project.details.next],
-            ].map(([heading, copy]) => (
+            {(details ? [
+              ['The challenge', details.challenge],
+              ['The approach', details.approach],
+              ['Implementation detail', details.details.focus],
+              ['Results & status', details.details.next],
+            ] : [['Project overview', 'The project background, my contributions, and results will be added here.']]).map(([heading, copy]) => (
               <section key={heading} className="rounded-xl border border-line bg-[#f9f2e8] p-5 sm:p-6">
                 <h2 className="font-editorial text-3xl leading-none">{heading}</h2>
                 <p className="mt-2 max-w-[55ch] text-sm leading-relaxed text-muted">{copy}</p>
@@ -518,7 +532,7 @@ function App() {
   const params = new URLSearchParams(window.location.search)
   const viewingProjects = params.get('view') === 'projects'
   const projectSlug = params.get('project')
-  const projectPage = projects.find((project) => project.slug === projectSlug)
+  const projectPage = archiveProjects.find((project) => project.slug === projectSlug)
   useEffect(() => {
     if (selected !== null && !dialog.current?.open) dialog.current?.showModal()
   }, [selected])
@@ -526,7 +540,8 @@ function App() {
     if (projectSlug !== null) document.title = `${projectPage?.name ?? 'Project not found'} — ${name}`
     else if (viewingProjects) document.title = `All projects — ${name}`
   }, [projectPage, projectSlug, viewingProjects])
-  const activeProject = selected === null ? null : projects[selected]
+  const activeProject = selected === null ? null : archiveProjects[selected]
+  const activeDetails = activeProject && !activeProject.placeholder ? activeProject : null
 
   return (
     <>
@@ -538,15 +553,17 @@ function App() {
             <div><p className="font-mono text-xs font-semibold tracking-wider text-accent">{activeProject.type}</p><h2 id="project-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">{activeProject.name}</h2></div>
             <button type="button" autoFocus onClick={() => dialog.current?.close()} aria-label="Close project details" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line hover:bg-white"><Icon name="close" /></button>
           </div>
-          <div className="px-5 sm:px-7"><ProjectCarousel key={activeProject.slug} project={activeProject} /></div>
+          <div className="px-5 sm:px-7">{activeDetails ? <ProjectCarousel key={activeDetails.slug} project={activeDetails} /> : <PlaceholderArt />}</div>
           <div className="space-y-4 px-5 py-5 text-sm leading-relaxed text-muted sm:px-7">
             <p>{activeProject.description}</p>
-            <div><h3 className="font-bold text-ink">The challenge</h3><p>{activeProject.challenge}</p></div>
-            <div><h3 className="font-bold text-ink">The approach</h3><p>{activeProject.approach}</p></div>
-            <p><strong className="text-ink">Stack:</strong> {activeProject.stack.join(' · ')}</p>
+            {activeDetails && <>
+              <div><h3 className="font-bold text-ink">The challenge</h3><p>{activeDetails.challenge}</p></div>
+              <div><h3 className="font-bold text-ink">The approach</h3><p>{activeDetails.approach}</p></div>
+              <p><strong className="text-ink">Stack:</strong> {activeDetails.stack.join(' · ')}</p>
+            </>}
             <div className="flex flex-wrap gap-3 border-t border-line pt-4 text-ink">
               <a href={`?project=${encodeURIComponent(activeProject.slug)}`} className={primary}>Further information <Icon name="arrow" size={16} /></a>
-              <ProjectLinks project={activeProject} />
+              {activeDetails && <ProjectLinks project={activeDetails} />}
             </div>
           </div>
         </>}
