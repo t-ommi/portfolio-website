@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import natWestLogo from './assets/natwest-group.png'
 import endeavourLogo from './assets/endeavour-rockets.png'
+import cvUrl from './assets/tommy-cheung-cv.pdf'
 
 type Project = {
   placeholder?: false
@@ -98,32 +99,11 @@ const experience = [{
     'Lead demos for society stakeholders and bring their feedback into the next sprint.',
   ],
 }]
-const cv = `${name} — CV
-${email}
-
-PROFILE
-${profile}
-
-EDUCATION
-University of Southampton — MEng Computer Science with Artificial Intelligence
-Sep 2023 – Jun 2027 | 72.5% average (First Class)
-Turnbull High School — Advanced Highers: Mathematics (A), Physics (A), Computer Science (A)
-
-EXPERIENCE
-${experience.map((role) => `${role.title} · ${role.company} · ${role.period}\n${role.scope}\n${role.highlights.map((item) => `- ${item}`).join('\n')}`).join('\n\n')}
-
-SELECTED PROJECTS
-${projects.map((project) => `${project.name}: ${project.description}`).join('\n')}
-
-SKILLS
-${skills.join(', ')}
-`
 const profileLinks = [
   { label: 'GitHub', url: 'https://github.com/t-ommi' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/tommy-cheung-b95464243cha' },
 ] as const
-const cvUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(cv)}`
-const cvFile = 'tommy-cheung-cv.txt'
+const cvFile = 'tommy-cheung-cv.pdf'
 
 function Icon({ name, size = 18 }: { name: 'arrow' | 'up' | 'download' | 'pin' | 'close' | 'mail'; size?: number }) {
   const paths = {
