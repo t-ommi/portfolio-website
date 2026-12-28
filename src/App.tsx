@@ -68,7 +68,6 @@ const archiveProjects: (Project | PlaceholderProject)[] = [...completedArchive, 
 const archiveCount = archiveProjects.length
 
 const skills = ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS', 'React', 'Next.js', 'Node.js', 'Scikit-learn', 'NumPy', 'MongoDB', 'AWS', 'Git/GitHub', 'Docker', 'GNU/Linux', 'Jira', 'Vercel']
-const navigation = [['Projects', 'work'], ['Experience', 'experience'], ['Contact', 'contact']]
 const name = 'Tommy Cheung'
 const email = 'important+application@t-cheung.com'
 const profile = 'I’m studying Computer Science with Artificial Intelligence at the University of Southampton. I’ve built full-stack tools for cloud compliance and worked on projects in EV routing and computer vision.'
@@ -376,7 +375,9 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-10 lg:px-[60px]">
           <a href="#main" className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-[#ffae91]">{'>_'}</span> {name}</a>
           <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between gap-x-3 sm:order-none sm:w-auto sm:gap-7">
-            {navigation.map(([label, target]) => <a key={target} href={`#${target}`} className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">{label}</a>)}
+            <a href="?view=projects" className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">Projects</a>
+            <button type="button" aria-haspopup="dialog" onClick={() => experienceDialog.current?.showModal()} className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-muted transition hover:text-ink">Experience</button>
+            <a href="#contact" className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">Contact</a>
           </nav>
           <a href={cvUrl} download={cvFile} className={`${secondary} min-h-11 px-3.5`} aria-label="Download CV">CV <Icon name="download" size={16} /></a>
         </div>
