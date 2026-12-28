@@ -26,6 +26,7 @@ type PlaceholderProject = Pick<Project, 'name' | 'type' | 'description'> & { slu
 const archivePlaceholders: PlaceholderProject[] = [
   { slug: 'dywidag', name: 'DYWIDAG', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
   { slug: 'hacktheburgh', name: 'HacktheBurgh', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
+  { slug: 'mable', name: 'MABLE', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
 ]
 const archiveProjects: (Project | PlaceholderProject)[] = [...projects, ...archivePlaceholders]
 const archiveCount = archiveProjects.length
