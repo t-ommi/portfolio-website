@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 type Project = {
-  slug: 'pulseboard' | 'merge-queue' | 'daymark'
+  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets'
   name: string
   type: string
   theme: string
@@ -16,48 +16,55 @@ type Project = {
 }
 
 const projects: Project[] = [
-  { slug: 'pulseboard', name: 'Pulseboard', type: 'FULL-STACK WEB APP', theme: 'peach', description: 'A real-time analytics dashboard that turns noisy event streams into clear, actionable insights.', stack: ['React', 'TypeScript', 'PostgreSQL'], challenge: 'Make a high-volume event feed easy to understand without burying the most useful signals.', approach: 'A typed API separates event ingestion from the dashboard. Aggregated queries power the charts, while the interface keeps time ranges and metrics in sync.', exampleRepositoryUrl: 'https://github.com/metabase/metabase', details: { focus: 'Charts and summary cards use the same time boundaries so a change in date range keeps their totals consistent.', next: 'Add a comparison with the previous period and label the time when data was last refreshed.' } },
-  { slug: 'merge-queue', name: 'Merge Queue', type: 'DEVELOPER TOOL', theme: 'green', description: 'A command-line tool for organizing pull requests and keeping busy release workflows predictable.', stack: ['Node.js', 'TypeScript', 'GitHub API'], challenge: 'Give developers a quick way to see which changes are ready without switching between multiple pull requests.', approach: 'The CLI groups pull requests by review and check status and presents the next action in a compact terminal view.', exampleRepositoryUrl: 'https://github.com/cli/cli', details: { focus: 'The CLI distinguishes missing checks from pending checks so an incomplete status is never shown as ready.', next: 'Add a JSON output mode so teams can use the same status summary in their own scripts.' } },
-  { slug: 'daymark', name: 'Daymark', type: 'PRODUCTIVITY APP', theme: 'lilac', description: 'A lightweight workspace for planning projects, tracking tasks, and making progress visible.', stack: ['Next.js', 'Tailwind CSS', 'Prisma'], challenge: 'Keep the simplicity of a personal to-do list while making the status of a whole project clear.', approach: 'A board groups tasks by stage. Shared components keep the experience consistent between the project overview and task details.', exampleRepositoryUrl: 'https://github.com/kanboard/kanboard', details: { focus: 'The task editor and board use the same stage values, so a moved task always appears in a valid column.', next: 'Add a list view for longer projects and a keyboard shortcut for creating tasks.' } },
+  { slug: 'ev-charging-recommender', name: 'EV Charging Recommender', type: 'INDIVIDUAL PROJECT · 2025–2026', theme: 'peach', description: 'A conversational system for planning UK electric vehicle routes around charging constraints and driver preferences.', stack: ['Python', 'OSRM', 'OpenChargeMap', 'OpenStreetMap'], challenge: 'Find feasible charging stops without sacrificing user priorities like cost, charging time, or route deviation.', approach: 'Built a depth-first search routing algorithm in Python that detects critical battery states and queries up to 50 candidate charging locations per search.', details: { focus: 'Applied constraints on charge, plug type, speed, price, amenities, and deviation, then retained Pareto-efficient routes across distance, cost, stop time, and number of stops.', next: 'Across 100 simulated runs, the preference model reached an RMSE of 0.1231, about 7.2% lower than the OEPE benchmark of 0.1327.' } },
+  { slug: 'scene-recognition', name: 'Scene & Image Recognition', type: 'GROUP COURSEWORK · 2025', theme: 'green', description: 'A computer vision project comparing classical image classifiers and transfer learning across 15 scene classes.', stack: ['Python', 'k-NN', 'ViT-B/16'], challenge: 'Classify scenes consistently and measure how much richer image representations improve results over simple baselines.', approach: 'Implemented a tiny-image k-nearest neighbour classifier using normalised 16×16 images and cosine similarity. With k = 5, it achieved 22.1% mean accuracy under five-fold cross-validation.', details: { focus: 'Built a preprocessing and feature-extraction pipeline using centre cropping, resizing, mean-intensity normalisation, and L2-normalised feature vectors.', next: 'The final ViT-B/16 model achieved 90.0% validation accuracy, 25.3 percentage points above the Bag-of-Visual-Words baseline.' } },
+  { slug: 'endeavour-rockets', name: 'Endeavour Rockets Website', type: 'SOCIETY PROJECT · 2026–PRESENT', theme: 'lilac', description: 'A replacement full-stack website for Endeavour Rockets Society, currently in development.', stack: ['Next.js', 'Node.js', 'TypeScript', 'Sanity', 'Vercel'], challenge: 'Build a replacement site from scratch and incorporate feedback from society stakeholders before launch.', approach: 'Own backend and API development, Sanity content management integration, and production deployment preparation.', details: { focus: 'Lead a three-person team as Scrum Master, setting sprint priorities, assigning technical ownership, and running stakeholder demos.', next: 'The site is in development. Stakeholder feedback from demos informs each sprint ahead of launch.' } },
 ]
 
-const skills = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'CI/CD']
+const skills = ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS', 'React', 'Next.js', 'Node.js', 'Scikit-learn', 'NumPy', 'MongoDB', 'AWS', 'Git/GitHub', 'Docker', 'GNU/Linux', 'Jira', 'Vercel']
 const navigation = [['Work', 'work'], ['Experience', 'experience'], ['Contact', 'contact']]
-const email = 'alex.morgan@example.com'
+const name = 'Tommy Cheung'
+const email = 'important+application@t-cheung.com'
+const profile = 'I’m studying Computer Science with Artificial Intelligence at the University of Southampton. I’ve built full-stack tools for cloud compliance and worked on projects in EV routing and computer vision.'
 const experience = [{
-  title: 'Software Engineer',
-  company: 'Studio North',
-  summary: 'Built internal tools and customer-facing features with React, TypeScript, and PostgreSQL.',
-  scope: 'Worked across the interface, API, and database, partnering with designers and support staff to turn recurring workflow problems into product improvements.',
-  stack: ['React', 'TypeScript', 'PostgreSQL'],
+  title: 'Engineering Intern',
+  company: 'NatWest Group',
+  period: 'Jun–Aug 2026',
+  summary: 'Built a cloud compliance platform that automated checks previously handled in a roughly three-month manual review cycle.',
+  scope: 'Built a full-stack platform in Edinburgh to cross-check cloud architecture designs, Terraform infrastructure, and control sheets in under one minute per automated run.',
+  stack: ['React', 'Node.js', 'Python', 'AWS Lambda', 'API Gateway', 'S3', 'Terraform'],
   highlights: [
-    'Replaced a spreadsheet-based support workflow with a searchable dashboard.',
-    'Built typed API endpoints and PostgreSQL queries for reporting and filtering.',
-    'Worked with designers to test keyboard navigation and document reusable UI components.',
+    'Scanned over 100 project files to find and parse Terraform configurations automatically.',
+    'Built a React dashboard that ranked findings by severity and generated downloadable PDF reports.',
+    'Designed a serverless Node.js backend that issued pre-signed upload URLs and orchestrated asynchronous Python analysis.',
   ],
 }, {
-  title: 'Frontend Developer',
-  company: 'Fieldwork Digital',
-  summary: 'Built responsive web pages and maintained reusable components for client sites.',
-  scope: 'Worked with designers to turn mockups into responsive pages, then tested and refined the implementation across browsers and screen sizes.',
-  stack: ['JavaScript', 'React', 'CSS'],
+  title: 'Developer & Scrum Master',
+  company: 'Endeavour Rockets Society',
+  period: '2026–Present · Society role',
+  summary: 'Lead a three-person team building the society’s replacement website.',
+  scope: 'Own backend and API functionality, content-management integration, and production deployment preparation ahead of launch.',
+  stack: ['Next.js', 'Node.js', 'TypeScript', 'Sanity', 'Vercel'],
   highlights: [
-    'Built reusable components for navigation, forms, and content sections.',
-    'Improved form accessibility with clearer error messages and visible keyboard focus.',
-    'Optimized image sizes and loading behavior on content-heavy pages.',
+    'Define sprint priorities and assign technical ownership across the team.',
+    'Run stakeholder demonstrations and incorporate feedback into subsequent iterations.',
   ],
 }]
-const resume = `Alex Morgan — Sample Résumé
-Software Engineer | Brooklyn, NY
+const resume = `${name} — Résumé
 ${email}
 
 PROFILE
-Full-stack engineer focused on accessible interfaces, reliable APIs, and developer tooling.
+${profile}
 
-EXPERIENCE (EXAMPLES)
-${experience.map((role) => `${role.title} · ${role.company}\n${role.summary}`).join('\n\n')}
+EDUCATION
+University of Southampton — MEng Computer Science with Artificial Intelligence
+Sep 2023 – Jun 2027 | 72.5% average (First Class)
+Turnbull High School — Advanced Highers: Mathematics (A), Physics (A), Computer Science (A)
 
-SELECTED PROJECTS (EXAMPLES)
+EXPERIENCE
+${experience.map((role) => `${role.title} · ${role.company} · ${role.period}\n${role.scope}\n${role.highlights.map((item) => `- ${item}`).join('\n')}`).join('\n\n')}
+
+SELECTED PROJECTS
 ${projects.map((project) => `${project.name}: ${project.description}`).join('\n')}
 
 SKILLS
@@ -68,7 +75,7 @@ const profileLinks = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/tommy-cheung-b95464243cha' },
 ]
 const resumeUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(resume)}`
-const resumeFile = 'alex-morgan-sample-resume.txt'
+const resumeFile = 'tommy-cheung-resume.txt'
 
 function Icon({ name, size = 18 }: { name: 'arrow' | 'up' | 'download' | 'pin' | 'close' | 'mail'; size?: number }) {
   const paths = {
@@ -99,18 +106,18 @@ function CodeWindow() {
     <div className="relative overflow-hidden rounded-xl border border-[#35322f] bg-[#221f1e] font-mono text-[#f9eee4] shadow-[7px_8px_0_#e4d9ca]">
       <div className="flex h-11 items-center gap-2 border-b border-[#514843] bg-[#302a27] px-4 text-xs">
         {['#ff835f', '#ffd17c', '#a9c495'].map((color) => <span key={color} className="size-2.5 rounded-full" style={{ background: color }} />)}
-        <span className="ml-auto text-[#ddd0c7]">alex.ts</span>
+        <span className="ml-auto text-[#ddd0c7]">tommy.ts</span>
       </div>
       <div className="overflow-x-auto py-5 text-xs leading-[2] sm:text-sm sm:leading-[1.95]">
         {[
           <><span className="text-[#f5a182]">const</span> developer = {'{'}</>,
-          <>  name: <span className="text-[#c4dbad]">'Alex Morgan'</span>,</>,
-          <>  role: <span className="text-[#c4dbad]">'Software Engineer'</span>,</>,
-          <>  location: <span className="text-[#c4dbad]">'Brooklyn, NY'</span>,</>,
+          <>  name: <span className="text-[#c4dbad]">'{name}'</span>,</>,
+          <>  degree: <span className="text-[#c4dbad]">'MEng Computer Science with AI'</span>,</>,
+          <>  university: <span className="text-[#c4dbad]">'Southampton'</span>,</>,
           <>  interests: [</>,
-          <>    <span className="text-[#c4dbad]">'full-stack development'</span>,</>,
-          <>    <span className="text-[#c4dbad]">'developer tools'</span>,</>,
-          <>    <span className="text-[#c4dbad]">'a good cup of coffee'</span></>,
+          <>    <span className="text-[#c4dbad]">'Formula 1'</span>,</>,
+          <>    <span className="text-[#c4dbad]">'table tennis'</span>,</>,
+          <>    <span className="text-[#c4dbad]">'hiking and photography'</span></>,
           <>  ],</>,
           <>  available: <span className="text-[#f5a182]">true</span></>,
           <>{'}'};</>,
@@ -128,20 +135,20 @@ type ProjectSlide = {
 }
 
 const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
-  pulseboard: [
-    { title: 'Analytics overview', caption: 'Scan event volume, success rate, and latency, then check how activity changed over time.' },
-    { title: 'Filter by time range', caption: 'Select a date range so the chart and summary metrics show the same window.', rows: [['Time range', 'Last 7 days'], ['Event source', 'All sources'], ['Bucket size', 'Daily']] },
-    { title: 'Inspect recent events', caption: 'Review individual events to see what contributed to changes in the dashboard.', rows: [['checkout.completed', 'Success'], ['search.performed', 'Success'], ['payment.retry', 'Retry']] },
+  'ev-charging-recommender': [
+    { title: 'Find charging stops', caption: 'Identify critical battery states and search for candidate charging stations along a UK route.', rows: [['Routing', 'OSRM'], ['Search', 'Depth-first'], ['Candidates', 'Up to 50 per search']] },
+    { title: 'Check route constraints', caption: 'Filter charging options by plug compatibility, speed, price, amenities, battery charge, and detour distance.', rows: [['Battery', 'State of charge'], ['Connector', 'Plug compatibility'], ['Detour', 'Route deviation']] },
+    { title: 'Learn driver preferences', caption: 'Compare the preference model against the OEPE benchmark across 100 simulated runs.', rows: [['Simulated runs', '100'], ['Model RMSE', '0.1231'], ['OEPE RMSE', '0.1327']] },
   ],
-  'merge-queue': [
-    { title: 'Queue overview', caption: 'Scan pull request statuses directly in the terminal without opening each request.' },
-    { title: 'Inspect checks', caption: 'See which checks passed and which are still pending before deciding what to merge.', rows: [['$ merge-queue checks 143', 'main'], ['Type check', 'Passed'], ['Integration tests', 'Pending']] },
-    { title: 'Find the next merge', caption: 'Identify the next ready pull request while keeping blocked items visible.', rows: [['#142 Add search filters', 'Ready'], ['#143 Update cache keys', 'Waiting'], ['#144 Refresh docs', 'In review']] },
+  'scene-recognition': [
+    { title: 'Prepare scene images', caption: 'Centre-crop and resize images, then normalise intensity and feature vectors for classification.', rows: [['Scene classes', '15'], ['Tiny image size', '16 × 16'], ['Vectors', 'L2-normalised']] },
+    { title: 'Test the tiny-image baseline', caption: 'Evaluate the nearest-neighbour classifier with cosine similarity and five-fold cross-validation.', rows: [['Neighbours', '5'], ['Validation folds', '5'], ['Mean accuracy', '22.1%']] },
+    { title: 'Compare models', caption: 'The final vision transformer outperformed the Bag-of-Visual-Words baseline.', rows: [['Bag of Visual Words', '64.67%'], ['ViT-B/16', '90.0%'], ['Difference', '25.3 pp']] },
   ],
-  daymark: [
-    { title: 'Project board', caption: 'See work at a glance as tasks move from To do to In progress to Done.' },
-    { title: 'Open a task', caption: 'Open a card to review what needs to happen, who owns it, and where it is in the workflow.', rows: [['Task', 'Write launch notes'], ['Owner', 'Product team'], ['Stage', 'In progress']] },
-    { title: 'Review progress', caption: 'Review what’s finished and what still needs attention before the next milestone.', rows: [['To do', '2 tasks'], ['In progress', '2 tasks'], ['Done', '1 task']] },
+  'endeavour-rockets': [
+    { title: 'Build the replacement site', caption: 'Develop the society’s website from scratch with Next.js, Node.js, and TypeScript.', rows: [['Frontend', 'Next.js'], ['Backend', 'Node.js'], ['Language', 'TypeScript']] },
+    { title: 'Connect content and deployment', caption: 'Integrate Sanity for content management and prepare the site for deployment on Vercel.', rows: [['Content management', 'Sanity'], ['Deployment', 'Vercel'], ['Status', 'In development']] },
+    { title: 'Run the sprint cycle', caption: 'Set priorities for the three-person team and take feedback from stakeholder demos into the next sprint.', rows: [['Team', '3 developers'], ['Role', 'Scrum Master'], ['Feedback', 'Stakeholder demos']] },
   ],
 }
 
@@ -263,27 +270,27 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
     <>
       <header className="sticky top-0 z-30 border-b border-line bg-paper">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-10 lg:px-[60px]">
-          <a href="#main" className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-[#ffae91]">{'>_'}</span> Alex Morgan</a>
+          <a href="#main" className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-[#ffae91]">{'>_'}</span> {name}</a>
           <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between gap-x-3 sm:order-none sm:w-auto sm:gap-7">
             {navigation.map(([label, target]) => <a key={target} href={`#${target}`} className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">{label}</a>)}
           </nav>
-          <a href={resumeUrl} download={resumeFile} className={`${secondary} min-h-11 px-3.5`} aria-label="Download sample résumé">Résumé <Icon name="download" size={16} /></a>
+          <a href={resumeUrl} download={resumeFile} className={`${secondary} min-h-11 px-3.5`} aria-label="Download résumé">Résumé <Icon name="download" size={16} /></a>
         </div>
       </header>
 
       <main id="main" className="scroll-mt-28 sm:scroll-mt-[69px]">
         <section aria-labelledby="intro" className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-[minmax(0,1.14fr)_minmax(0,1fr)] lg:gap-12 lg:px-[60px] lg:py-[68px]">
           <div>
-            <p className="mb-5 font-mono text-sm font-medium tracking-[.14em] text-accent uppercase">Software Engineer</p>
-            <h1 id="intro" className="font-editorial text-[clamp(3.6rem,7.45vw,7.25rem)] leading-[.86] font-medium tracking-[-.055em]">Alex Morgan<span className="text-accent">.</span></h1>
-            <p className="mt-5 max-w-[490px] text-base leading-[1.65] text-muted sm:text-lg">I build accessible web apps, reliable backends, and tools that make developers’ lives easier. As a full-stack engineer, I enjoy taking messy problems and making them easier to solve.</p>
+            <p className="mb-5 font-mono text-sm font-medium tracking-[.14em] text-accent uppercase">Computer Science & AI Student</p>
+            <h1 id="intro" className="font-editorial text-[clamp(3.6rem,7.45vw,7.25rem)] leading-[.86] font-medium tracking-[-.055em]">{name}<span className="text-accent">.</span></h1>
+            <p className="mt-5 max-w-[490px] text-base leading-[1.65] text-muted sm:text-lg">{profile}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href={resumeUrl} download={resumeFile} className={primary} aria-label="Download sample résumé">Download résumé <Icon name="download" /></a>
+              <a href={resumeUrl} download={resumeFile} className={primary} aria-label="Download résumé">Download résumé <Icon name="download" /></a>
               <ProfileLinks />
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#c9d8b9] bg-[#e8efdf] px-3 py-1.5 font-mono text-xs font-medium text-[#304a2b]"><span aria-hidden="true" className="size-2 rounded-full bg-[#4f7844]" /> Open to opportunities</span>
-              <span className="inline-flex items-center gap-1.5 text-sm text-muted"><Icon name="pin" size={16} /> Brooklyn, NY · Open to remote</span>
+              <span className="inline-flex items-center gap-1.5 text-sm text-muted"><Icon name="pin" size={16} /> Southampton, UK · MEng 2027</span>
             </div>
           </div>
           <CodeWindow />
@@ -294,7 +301,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <section id="work" aria-labelledby="work-title" className="min-w-0 scroll-mt-28 px-5 pt-11 pb-14 sm:scroll-mt-[85px] sm:px-10 sm:pt-12 sm:pb-16 lg:p-0">
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
-            <p className="mt-3 text-base text-muted">A few projects across full-stack development, tooling, and product design.</p>
+            <p className="mt-3 text-base text-muted">Projects in EV route planning, computer vision, and full-stack web development.</p>
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
               {projects.slice(0, 3).map((project, i) => <article key={project.name} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 <ProjectCarousel project={project} compact />
@@ -324,7 +331,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             </div>
             <ol className="ml-1.5 space-y-5 border-l border-[#c7a995] pl-5">
               {experience.map((role) => <li key={role.company} className="relative before:absolute before:top-1.5 before:-left-[25px] before:size-2.5 before:rounded-full before:bg-accent">
-                <p className="font-mono text-xs font-medium tracking-wider text-accent">EXAMPLE ROLE</p>
+                <p className="font-mono text-xs font-medium tracking-wider text-accent">{role.period}</p>
                 <h3 className="mt-1 text-lg font-extrabold">{role.title}</h3>
                 <p className="text-sm font-semibold text-muted">{role.company}</p>
                 <p className="mt-2 max-w-[40ch] text-sm leading-relaxed text-muted">{role.summary}</p>
@@ -333,7 +340,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                     Role details
                     <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m4 6 4 4 4-4" /></svg>
                   </summary>
-                  <ul aria-label="Sample role contributions" className="mb-1 max-w-[45ch] list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted marker:text-accent">
+                  <ul aria-label="Role contributions" className="mb-1 max-w-[45ch] list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted marker:text-accent">
                     {role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                   </ul>
                 </details>
@@ -354,7 +361,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
               <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">03 / CONTACT</p>
               <h2 id="contact-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Let’s talk<span className="text-accent">.</span></h2>
               <p className="mt-3 text-muted">I’m open to software engineering roles and would love to hear about your team.</p>
-              <p className="mt-2 text-sm text-muted">Sample email: {email}</p>
+              <p className="mt-2 break-all text-sm text-muted">Email: {email}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a href={`mailto:${email}`} className={primary}><Icon name="mail" /> Email me <Icon name="up" size={16} /></a>
@@ -364,12 +371,12 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
         </section>
       </main>
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-4 text-sm text-muted sm:px-10 lg:px-[60px]"><span>© {new Date().getFullYear()} Alex Morgan · Sample portfolio</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent">Back to top <Icon name="up" size={16} /></a></div>
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-4 text-sm text-muted sm:px-10 lg:px-[60px]"><span>© {new Date().getFullYear()} {name}</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent">Back to top <Icon name="up" size={16} /></a></div>
       </footer>
       <dialog ref={experienceDialog} aria-labelledby="experience-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         <div className="flex items-start justify-between gap-4 border-b border-line bg-[#f9f2e8] px-5 py-5 sm:px-8">
           <div>
-            <p className="font-mono text-xs font-semibold tracking-wider text-accent">02 / CAREER · SAMPLE WORK HISTORY</p>
+            <p className="font-mono text-xs font-semibold tracking-wider text-accent">02 / CAREER · WORK AND SOCIETY EXPERIENCE</p>
             <h2 id="experience-dialog-title" className="mt-2 font-editorial text-4xl leading-none tracking-tight sm:text-5xl">Full experience<span className="text-accent">.</span></h2>
           </div>
           <button type="button" autoFocus onClick={() => experienceDialog.current?.close()} aria-label="Close full experience" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-paper hover:bg-white"><Icon name="close" /></button>
@@ -378,7 +385,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
           {experience.map((role, roleIndex) => (
             <section key={role.company} aria-labelledby={`experience-role-${roleIndex}`} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
               <div className="p-5 pb-2 sm:p-8">
-                <p className="font-mono text-sm text-accent">{role.company}</p>
+                <p className="font-mono text-sm text-accent">{role.company} · {role.period}</p>
                 <h3 id={`experience-role-${roleIndex}`} className="mt-2 font-editorial text-3xl leading-none">{role.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{role.scope}</p>
                 <h4 className="mt-5 text-sm font-extrabold">Tools used in this role</h4>
@@ -408,12 +415,12 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
       <header className="mt-6 border-b border-line pb-7">
         <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">PROJECT ARCHIVE</p>
         <h1 className="mt-3 font-editorial text-6xl leading-none tracking-tight sm:text-7xl">All projects<span className="text-accent">.</span></h1>
-        <p className="mt-3 text-base text-muted">{projects.length} sample projects across full-stack development, developer tooling, and product design.</p>
+        <p className="mt-3 text-base text-muted">{projects.length} projects in EV routing, computer vision, and full-stack web development.</p>
       </header>
       <ul aria-label="All projects" className="divide-y divide-line border-b border-line">
         {projects.map((project, i) => (
           <li key={project.name} className="grid gap-4 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5">
-            <div className="w-full max-w-60 overflow-hidden rounded-md border border-line"><ProjectArt theme={project.theme} /></div>
+            <div className="w-full max-w-60 overflow-hidden rounded-md border border-line"><ProjectArt theme={project.theme} slide={projectSlides[project.slug][0]} /></div>
             <div>
               <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
               <h2 className="mt-1 text-xl font-bold tracking-tight">{project.name}</h2>
@@ -452,7 +459,7 @@ function ProjectPage({ project }: { project?: Project }) {
         <>
           <header className="grid items-center gap-6 border-b border-line py-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-10 md:py-11">
             <div>
-              <p className="font-mono text-sm font-medium tracking-[.1em] text-accent">{project.type} / SAMPLE PROJECT</p>
+              <p className="font-mono text-sm font-medium tracking-[.1em] text-accent">{project.type}</p>
               <h1 className="mt-3 font-editorial text-6xl leading-none tracking-tight sm:text-7xl">{project.name}<span className="text-accent">.</span></h1>
               <p className="mt-3 max-w-[45ch] text-base leading-relaxed text-muted">{project.description}</p>
               <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">{project.stack.map((item) => <li key={item} className="rounded-md border border-line bg-[#f4efe7] px-2.5 py-1 font-mono text-sm text-muted">{item}</li>)}</ul>
@@ -465,7 +472,7 @@ function ProjectPage({ project }: { project?: Project }) {
               ['The challenge', project.challenge],
               ['The approach', project.approach],
               ['Implementation detail', project.details.focus],
-              ['What I’d build next', project.details.next],
+              ['Results & status', project.details.next],
             ].map(([heading, copy]) => (
               <section key={heading} className="rounded-xl border border-line bg-[#f9f2e8] p-5 sm:p-6">
                 <h2 className="font-editorial text-3xl leading-none">{heading}</h2>
@@ -495,8 +502,8 @@ function App() {
     if (selected !== null && !dialog.current?.open) dialog.current?.showModal()
   }, [selected])
   useEffect(() => {
-    if (projectSlug !== null) document.title = `${projectPage?.name ?? 'Project not found'} — Alex Morgan`
-    else if (viewingProjects) document.title = 'All projects — Alex Morgan'
+    if (projectSlug !== null) document.title = `${projectPage?.name ?? 'Project not found'} — ${name}`
+    else if (viewingProjects) document.title = `All projects — ${name}`
   }, [projectPage, projectSlug, viewingProjects])
   const activeProject = selected === null ? null : projects[selected]
 
@@ -507,7 +514,7 @@ function App() {
       <dialog ref={dialog} onClose={() => setSelected(null)} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         {activeProject && <>
           <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7">
-            <div><p className="font-mono text-xs font-semibold tracking-wider text-accent">{activeProject.type} / SAMPLE PROJECT</p><h2 id="project-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">{activeProject.name}</h2></div>
+            <div><p className="font-mono text-xs font-semibold tracking-wider text-accent">{activeProject.type}</p><h2 id="project-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">{activeProject.name}</h2></div>
             <button type="button" autoFocus onClick={() => dialog.current?.close()} aria-label="Close project details" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line hover:bg-white"><Icon name="close" /></button>
           </div>
           <div className="px-5 sm:px-7"><ProjectCarousel key={activeProject.slug} project={activeProject} /></div>
