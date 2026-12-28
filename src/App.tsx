@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 type Project = {
+  slug: string
   name: string
   type: string
   theme: string
@@ -9,13 +10,14 @@ type Project = {
   challenge: string
   approach: string
   repositoryUrl?: string
+  links?: { label: string; url: string }[]
   details: { focus: string; next: string }
 }
 
 const projects: Project[] = [
-  { name: 'Pulseboard', type: 'FULL-STACK WEB APP', theme: 'peach', description: 'A real-time analytics dashboard that turns noisy event streams into clear, actionable insights.', stack: ['React', 'TypeScript', 'PostgreSQL'], challenge: 'Make a high-volume event feed easy to understand without burying the most useful signals.', approach: 'A typed API separates event ingestion from the dashboard. Aggregated queries power the charts, while the interface keeps time ranges and metrics in sync.', details: { focus: 'Charts and summary cards use the same time boundaries so a change in date range keeps their totals consistent.', next: 'Add a comparison with the previous period and label the time when data was last refreshed.' } },
-  { name: 'Merge Queue', type: 'DEVELOPER TOOL', theme: 'green', description: 'A command-line tool for organizing pull requests and keeping busy release workflows predictable.', stack: ['Node.js', 'TypeScript', 'GitHub API'], challenge: 'Give developers a quick way to see which changes are ready without switching between multiple pull requests.', approach: 'The CLI groups pull requests by review and check status and presents the next action in a compact terminal view.', details: { focus: 'The CLI distinguishes missing checks from pending checks so an incomplete status is never shown as ready.', next: 'Add a JSON output mode so teams can use the same status summary in their own scripts.' } },
-  { name: 'Daymark', type: 'PRODUCTIVITY APP', theme: 'lilac', description: 'A lightweight workspace for planning projects, tracking tasks, and making progress visible.', stack: ['Next.js', 'Tailwind CSS', 'Prisma'], challenge: 'Keep the simplicity of a personal to-do list while making the status of a whole project clear.', approach: 'A board groups tasks by stage. Shared components keep the experience consistent between the project overview and task details.', details: { focus: 'The task editor and board use the same stage values, so a moved task always appears in a valid column.', next: 'Add a list view for longer projects and a keyboard shortcut for creating tasks.' } },
+  { slug: 'pulseboard', name: 'Pulseboard', type: 'FULL-STACK WEB APP', theme: 'peach', description: 'A real-time analytics dashboard that turns noisy event streams into clear, actionable insights.', stack: ['React', 'TypeScript', 'PostgreSQL'], challenge: 'Make a high-volume event feed easy to understand without burying the most useful signals.', approach: 'A typed API separates event ingestion from the dashboard. Aggregated queries power the charts, while the interface keeps time ranges and metrics in sync.', details: { focus: 'Charts and summary cards use the same time boundaries so a change in date range keeps their totals consistent.', next: 'Add a comparison with the previous period and label the time when data was last refreshed.' } },
+  { slug: 'merge-queue', name: 'Merge Queue', type: 'DEVELOPER TOOL', theme: 'green', description: 'A command-line tool for organizing pull requests and keeping busy release workflows predictable.', stack: ['Node.js', 'TypeScript', 'GitHub API'], challenge: 'Give developers a quick way to see which changes are ready without switching between multiple pull requests.', approach: 'The CLI groups pull requests by review and check status and presents the next action in a compact terminal view.', details: { focus: 'The CLI distinguishes missing checks from pending checks so an incomplete status is never shown as ready.', next: 'Add a JSON output mode so teams can use the same status summary in their own scripts.' } },
+  { slug: 'daymark', name: 'Daymark', type: 'PRODUCTIVITY APP', theme: 'lilac', description: 'A lightweight workspace for planning projects, tracking tasks, and making progress visible.', stack: ['Next.js', 'Tailwind CSS', 'Prisma'], challenge: 'Keep the simplicity of a personal to-do list while making the status of a whole project clear.', approach: 'A board groups tasks by stage. Shared components keep the experience consistent between the project overview and task details.', details: { focus: 'The task editor and board use the same stage values, so a moved task always appears in a valid column.', next: 'Add a list view for longer projects and a keyboard shortcut for creating tasks.' } },
 ]
 
 const skills = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'CI/CD']
@@ -311,24 +313,82 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
   )
 }
 
+function ProjectLinks({ project }: { project: Project }) {
+  const links = [
+    ...(project.repositoryUrl ? [{ label: 'GitHub repository', url: project.repositoryUrl }] : []),
+    ...(project.links ?? []),
+  ]
+  return links.map(({ label, url }) => (
+    <a key={url} href={url} className={secondary} target="_blank" rel="noopener noreferrer">
+      {label} <Icon name="up" size={16} /><span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  ))
+}
+
+function ProjectPage({ project }: { project?: Project }) {
+  return (
+    <main id="main" className="mx-auto min-h-screen max-w-[1120px] px-5 py-8 sm:px-10 sm:py-12">
+      <nav aria-label="Project navigation" className="flex flex-wrap items-center gap-x-6 border-b border-line pb-3 text-sm font-bold">
+        <a href="?view=projects" className="inline-flex min-h-11 items-center gap-2 text-accent hover:underline"><span aria-hidden="true" className="rotate-180"><Icon name="arrow" size={16} /></span> All projects</a>
+        <a href="?#work" className="inline-flex min-h-11 items-center gap-2 text-muted hover:underline">Selected work</a>
+      </nav>
+      {project ? (
+        <>
+          <header className="grid items-center gap-6 border-b border-line py-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-10 md:py-11">
+            <div>
+              <p className="font-mono text-sm font-medium tracking-[.1em] text-accent">{project.type} / SAMPLE PROJECT</p>
+              <h1 className="mt-3 font-editorial text-6xl leading-none tracking-tight sm:text-7xl">{project.name}<span className="text-accent">.</span></h1>
+              <p className="mt-3 max-w-[45ch] text-base leading-relaxed text-muted">{project.description}</p>
+              <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">{project.stack.map((item) => <li key={item} className="rounded-md border border-line bg-[#f4efe7] px-2.5 py-1 font-mono text-sm text-muted">{item}</li>)}</ul>
+              {(project.repositoryUrl || !!project.links?.length) && <div className="mt-5 flex flex-wrap gap-3"><ProjectLinks project={project} /></div>}
+            </div>
+            <div className="overflow-hidden rounded-xl border border-line"><ProjectArt theme={project.theme} /></div>
+          </header>
+          <div className="grid gap-4 py-7 sm:grid-cols-2 sm:gap-5">
+            {[
+              ['The challenge', project.challenge],
+              ['The approach', project.approach],
+              ['Implementation detail', project.details.focus],
+              ['What I’d build next', project.details.next],
+            ].map(([heading, copy]) => (
+              <section key={heading} className="rounded-xl border border-line bg-[#f9f2e8] p-5 sm:p-6">
+                <h2 className="font-editorial text-3xl leading-none">{heading}</h2>
+                <p className="mt-2 max-w-[55ch] text-sm leading-relaxed text-muted">{copy}</p>
+              </section>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="py-12">
+          <h1 className="font-editorial text-5xl leading-none">Project not found.</h1>
+          <p className="mt-3 text-muted">This project isn’t in the archive. You can use the links above to browse the available projects.</p>
+        </div>
+      )}
+    </main>
+  )
+}
+
 function App() {
   const [selected, setSelected] = useState<number | null>(null)
-  const [showFurtherInfo, setShowFurtherInfo] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
-  const viewingProjects = new URLSearchParams(window.location.search).get('view') === 'projects'
+  const params = new URLSearchParams(window.location.search)
+  const viewingProjects = params.get('view') === 'projects'
+  const projectSlug = params.get('project')
+  const projectPage = projects.find((project) => project.slug === projectSlug)
   useEffect(() => {
     if (selected !== null && !dialog.current?.open) dialog.current?.showModal()
   }, [selected])
   useEffect(() => {
-    if (viewingProjects) document.title = 'All projects — Alex Morgan'
-  }, [viewingProjects])
+    if (projectSlug !== null) document.title = `${projectPage?.name ?? 'Project not found'} — Alex Morgan`
+    else if (viewingProjects) document.title = 'All projects — Alex Morgan'
+  }, [projectPage, projectSlug, viewingProjects])
   const activeProject = selected === null ? null : projects[selected]
 
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
-      {viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} />}
-      <dialog ref={dialog} onClose={() => { setSelected(null); setShowFurtherInfo(false) }} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+      {projectSlug !== null ? <ProjectPage project={projectPage} /> : viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} />}
+      <dialog ref={dialog} onClose={() => setSelected(null)} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         {activeProject && <>
           <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7">
             <div><p className="font-mono text-xs font-semibold tracking-wider text-accent">{activeProject.type} / SAMPLE PROJECT</p><h2 id="project-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">{activeProject.name}</h2></div>
@@ -341,18 +401,9 @@ function App() {
             <div><h3 className="font-bold text-ink">The approach</h3><p>{activeProject.approach}</p></div>
             <p><strong className="text-ink">Stack:</strong> {activeProject.stack.join(' · ')}</p>
             <div className="flex flex-wrap gap-3 border-t border-line pt-4 text-ink">
-              <a href={activeProject.repositoryUrl ?? `https://github.com/search?type=repositories&q=${encodeURIComponent(activeProject.name)}`} className={secondary} target="_blank" rel="noopener noreferrer">
-                {activeProject.repositoryUrl ? 'GitHub repository' : 'Search GitHub'} <Icon name="up" size={16} /><span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              <button type="button" className={`${primary} cursor-pointer`} aria-expanded={showFurtherInfo} aria-controls="project-further-information" onClick={() => setShowFurtherInfo((visible) => !visible)}>
-                {showFurtherInfo ? 'Hide further information' : 'Further information'}
-              </button>
+              <a href={`?project=${encodeURIComponent(activeProject.slug)}`} className={primary}>Further information <Icon name="arrow" size={16} /></a>
+              <ProjectLinks project={activeProject} />
             </div>
-            {!activeProject.repositoryUrl && <p className="text-sm">No repository is linked for this sample project.</p>}
-            <section id="project-further-information" hidden={!showFurtherInfo} aria-label="Further project information" className="space-y-3 rounded-md border border-line bg-[#f9f2e8] p-4">
-              <div><h3 className="font-bold text-ink">Implementation detail</h3><p className="mt-1">{activeProject.details.focus}</p></div>
-              <div><h3 className="font-bold text-ink">What I’d build next</h3><p className="mt-1">{activeProject.details.next}</p></div>
-            </section>
           </div>
         </>}
       </dialog>
