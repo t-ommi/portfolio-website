@@ -55,7 +55,7 @@ const natWestProject: Project = {
   description: 'A full-stack platform built at NatWest Group to cross-check cloud architecture designs, Terraform infrastructure, and compliance control sheets.',
   stack: ['React', 'Node.js', 'Python', 'AWS Lambda', 'API Gateway', 'S3', 'Terraform'],
   challenge: 'Automate a manual compliance review that required finding infrastructure files and comparing them with architecture designs and control sheets.',
-  approach: 'Built a serverless Node.js backend to handle uploads and run the Python analysis asynchronously. The analysis scanned over 100 files to locate and parse Terraform configurations.',
+  approach: 'Built a serverless Node.js backend that issued pre-signed upload URLs and ran the Python analysis asynchronously. The analysis scanned over 100 files to locate and parse Terraform configurations.',
   details: {
     focus: 'Built a React dashboard that grouped discrepancies by severity and generated downloadable PDF reports for audit and technical review.',
     next: 'The previous manual review cycle took roughly three months of elapsed time. An automated run took under one minute.',
@@ -75,13 +75,11 @@ const experience = [{
   title: 'Engineering Intern',
   company: 'NatWest Group',
   period: 'Jun–Aug 2026',
-  summary: 'Built a cloud compliance platform that automated checks previously handled in a roughly three-month manual review cycle.',
-  scope: 'Built a full-stack platform in Edinburgh to cross-check cloud architecture designs, Terraform infrastructure, and control sheets in under one minute per automated run.',
-  stack: ['React', 'Node.js', 'Python', 'AWS Lambda', 'API Gateway', 'S3', 'Terraform'],
+  summary: 'Helped make cloud compliance reviews faster and easier to follow.',
+  scope: 'During my internship in Edinburgh, I worked on a compliance review process that had previously taken about three months.',
   highlights: [
-    'Scanned over 100 project files to find and parse Terraform configurations automatically.',
-    'Built a React dashboard that ranked findings by severity and generated downloadable PDF reports.',
-    'Designed a serverless Node.js backend that issued pre-signed upload URLs and orchestrated asynchronous Python analysis.',
+    'Reduced the amount of manual checking involved in a review.',
+    'Made it easier for reviewers to see which findings needed attention first and share them for follow-up.',
   ],
 }, {
   projectSlug: 'endeavour-rockets',
@@ -89,11 +87,10 @@ const experience = [{
   company: 'Endeavour Rockets Society',
   period: '2026–Present · Society role',
   summary: 'Lead a three-person team building the society’s replacement website.',
-  scope: 'Own backend and API functionality, content-management integration, and production deployment preparation ahead of launch.',
-  stack: ['Next.js', 'Node.js', 'TypeScript', 'Sanity', 'Vercel'],
+  scope: 'As Scrum Master, I coordinate the team’s work and keep society stakeholders involved as we prepare for launch.',
   highlights: [
-    'Define sprint priorities and assign technical ownership across the team.',
-    'Run stakeholder demonstrations and incorporate feedback into subsequent iterations.',
+    'Set priorities for each sprint and agree who owns each piece of work.',
+    'Show progress to society stakeholders and use their feedback to plan the next sprint.',
   ],
 }]
 const cv = `${name} — CV
@@ -475,8 +472,6 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                 <p className="font-mono text-sm text-accent">{role.company} · {role.period}</p>
                 <h3 id={`experience-role-${roleIndex}`} className="mt-2 font-editorial text-3xl leading-none">{role.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{role.scope}</p>
-                <h4 className="mt-5 text-sm font-extrabold">Tools used in this role</h4>
-                <ul className="mt-2 flex flex-wrap gap-2">{role.stack.map((tool) => <li key={tool} className="rounded-md border border-line bg-[#f9f2e8] px-2.5 py-1 font-mono text-sm text-muted">{tool}</li>)}</ul>
                 <RelatedProjectLink projectSlug={role.projectSlug} />
               </div>
               <div className="p-5 sm:border-l sm:border-line sm:p-8">
