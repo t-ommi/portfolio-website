@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 type Project = {
-  slug: string
+  slug: 'pulseboard' | 'merge-queue' | 'daymark'
   name: string
   type: string
   theme: string
@@ -121,8 +121,33 @@ function CodeWindow() {
   </div>
 }
 
-function ProjectArt({ theme }: { theme: string }) {
+type ProjectSlide = {
+  title: string
+  caption: string
+  rows?: [string, string][]
+}
+
+const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
+  pulseboard: [
+    { title: 'Analytics overview', caption: 'Scan event volume, success rate, and latency, then check how activity changed over time.' },
+    { title: 'Filter by time range', caption: 'Select a date range so the chart and summary metrics show the same window.', rows: [['Time range', 'Last 7 days'], ['Event source', 'All sources'], ['Bucket size', 'Daily']] },
+    { title: 'Inspect recent events', caption: 'Review individual events to see what contributed to changes in the dashboard.', rows: [['checkout.completed', 'Success'], ['search.performed', 'Success'], ['payment.retry', 'Retry']] },
+  ],
+  'merge-queue': [
+    { title: 'Queue overview', caption: 'Scan pull request statuses directly in the terminal without opening each request.' },
+    { title: 'Inspect checks', caption: 'See which checks passed and which are still pending before deciding what to merge.', rows: [['$ merge-queue checks 143', 'main'], ['Type check', 'Passed'], ['Integration tests', 'Pending']] },
+    { title: 'Find the next merge', caption: 'Identify the next ready pull request while keeping blocked items visible.', rows: [['#142 Add search filters', 'Ready'], ['#143 Update cache keys', 'Waiting'], ['#144 Refresh docs', 'In review']] },
+  ],
+  daymark: [
+    { title: 'Project board', caption: 'See work at a glance as tasks move from To do to In progress to Done.' },
+    { title: 'Open a task', caption: 'Open a card to review what needs to happen, who owns it, and where it is in the workflow.', rows: [['Task', 'Write launch notes'], ['Owner', 'Product team'], ['Stage', 'In progress']] },
+    { title: 'Review progress', caption: 'Review what’s finished and what still needs attention before the next milestone.', rows: [['To do', '2 tasks'], ['In progress', '2 tasks'], ['Done', '1 task']] },
+  ],
+}
+
+function ProjectArt({ theme, slide }: { theme: string; slide?: ProjectSlide }) {
   const colors = theme === 'peach' ? ['#f3d3c2', '#fff7f0', '#e97851'] : theme === 'green' ? ['#dce7d2', '#242924', '#a5cc9a'] : ['#e5dff5', '#fffcff', '#a48adb']
+  const dark = theme === 'green'
   return <svg viewBox="0 0 360 174" aria-hidden="true" className="block h-auto w-full" fill="none">
     <rect width="360" height="174" fill={colors[0]} />
     <svg x="48" y="22" width="264" height="164" viewBox="0 0 264 164">
@@ -130,7 +155,16 @@ function ProjectArt({ theme }: { theme: string }) {
       <rect x=".5" y=".5" width="258" height="155" rx="8" fill={colors[1]} stroke="#28211e" />
       <path d="M1 25h257" stroke={theme === 'green' ? '#515e50' : '#d7c9c2'} />
       {[13, 22, 31].map((x) => <circle key={x} cx={x} cy="13" r="2.5" fill={colors[2]} />)}
-      {theme === 'green' ? <>
+      {slide?.rows ? <g fontFamily={dark ? 'monospace' : 'sans-serif'} fill={dark ? '#e7eedf' : '#28211e'}>
+        <text x="16" y="47" fontSize="12" fontWeight="700">{slide.title}</text>
+        {slide.rows.map(([label, value], index) => (
+          <g key={label} transform={`translate(0 ${55 + index * 26})`}>
+            <rect x="14" y="0" width="231" height="22" rx="4" fill={dark ? '#303830' : '#fffdfb'} stroke={dark ? '#515e50' : '#d7c9c2'} />
+            <text x="21" y="14" fontSize="9">{label}</text>
+            <text x="236" y="14" textAnchor="end" fontSize="9" fontWeight="700" fill={dark ? colors[2] : '#514238'}>{value}</text>
+          </g>
+        ))}
+      </g> : theme === 'green' ? <>
         <g fontFamily="monospace" fontSize="10" fill="#e7eedf">
           <text x="16" y="46" fill={colors[2]}>$ merge-queue status</text>
           <text x="16" y="67">Pull requests on main</text>
@@ -156,6 +190,38 @@ function ProjectArt({ theme }: { theme: string }) {
       </>}
     </svg>
   </svg>
+}
+
+function ProjectCarousel({ project }: { project: Project }) {
+  const [position, setPosition] = useState(0)
+  const slides = projectSlides[project.slug]
+  const slide = slides[position]
+  const move = (direction: number) => setPosition((index) => (index + direction + slides.length) % slides.length)
+  const control = 'grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-paper text-ink hover:border-ink hover:bg-white'
+
+  return (
+    <figure aria-label={`${project.name} walkthrough`} className="min-w-0 overflow-hidden rounded-xl border border-line bg-[#f9f2e8]">
+      <ProjectArt theme={project.theme} slide={slide} />
+      <figcaption className="border-t border-line px-4 py-3">
+        <div aria-live="polite" aria-atomic="true" className="min-h-24">
+          <p className="font-mono text-xs font-medium tracking-wide text-accent">ILLUSTRATED WALKTHROUGH · {position + 1} / {slides.length}</p>
+          <p className="mt-1 text-base font-extrabold">{slide.title}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">{slide.caption}</p>
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <button type="button" className={control} onClick={() => move(-1)} aria-label="Previous screenshot"><span className="rotate-180"><Icon name="arrow" size={16} /></span></button>
+          <div role="group" aria-label="Select screenshot" className="flex items-center justify-center gap-1">
+            {slides.map((item, index) => (
+              <button key={item.title} type="button" onClick={() => setPosition(index)} aria-label={`Screenshot ${index + 1}: ${item.title}`} aria-current={index === position ? 'step' : undefined} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md">
+                <span aria-hidden="true" className={`h-2 rounded-full transition-[width,background-color] ${index === position ? 'w-5 bg-accent' : 'w-2 bg-[#a89a8d]'}`} />
+              </button>
+            ))}
+          </div>
+          <button type="button" className={control} onClick={() => move(1)} aria-label="Next screenshot"><Icon name="arrow" size={16} /></button>
+        </div>
+      </figcaption>
+    </figure>
+  )
 }
 
 function getRepositoryLink(project: Project) {
@@ -381,7 +447,7 @@ function ProjectPage({ project }: { project?: Project }) {
               <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">{project.stack.map((item) => <li key={item} className="rounded-md border border-line bg-[#f4efe7] px-2.5 py-1 font-mono text-sm text-muted">{item}</li>)}</ul>
               {(getRepositoryLink(project) || !!project.links?.length) && <div className="mt-5 flex flex-wrap gap-3"><ProjectLinks project={project} /></div>}
             </div>
-            <div className="overflow-hidden rounded-xl border border-line"><ProjectArt theme={project.theme} /></div>
+            <ProjectCarousel key={project.slug} project={project} />
           </header>
           <div className="grid gap-4 py-7 sm:grid-cols-2 sm:gap-5">
             {[
@@ -433,7 +499,7 @@ function App() {
             <div><p className="font-mono text-xs font-semibold tracking-wider text-accent">{activeProject.type} / SAMPLE PROJECT</p><h2 id="project-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">{activeProject.name}</h2></div>
             <button type="button" autoFocus onClick={() => dialog.current?.close()} aria-label="Close project details" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line hover:bg-white"><Icon name="close" /></button>
           </div>
-          <ProjectArt theme={activeProject.theme} />
+          <div className="px-5 sm:px-7"><ProjectCarousel key={activeProject.slug} project={activeProject} /></div>
           <div className="space-y-4 px-5 py-5 text-sm leading-relaxed text-muted sm:px-7">
             <p>{activeProject.description}</p>
             <div><h3 className="font-bold text-ink">The challenge</h3><p>{activeProject.challenge}</p></div>
