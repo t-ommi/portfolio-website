@@ -261,8 +261,8 @@ function ProjectActions({ project, onView, className = '' }: { project: Project 
   const repository = project.placeholder ? null : getRepositoryLink(project)
   return (
     <div className={`flex flex-wrap items-center gap-x-4 ${className}`}>
-      <button type="button" onClick={onView} className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold hover:text-accent hover:underline" aria-label={`View project: ${project.name}`}>
-        View project <Icon name="up" size={16} />
+      <button type="button" onClick={onView} className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold hover:text-accent hover:underline" aria-label={`Further information: ${project.name}`}>
+        Further information <Icon name="up" size={16} />
       </button>
       {repository && (
         <a href={repository.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">
@@ -562,7 +562,7 @@ function App() {
               <p><strong className="text-ink">Stack:</strong> {activeDetails.stack.join(' · ')}</p>
             </>}
             <div className="flex flex-wrap gap-3 border-t border-line pt-4 text-ink">
-              <a href={`?project=${encodeURIComponent(activeProject.slug)}`} className={primary}>Further information <Icon name="arrow" size={16} /></a>
+              <a href={`?project=${encodeURIComponent(activeProject.slug)}`} className={primary}>View project <Icon name="arrow" size={16} /></a>
               {activeDetails && <ProjectLinks project={activeDetails} />}
             </div>
           </div>
