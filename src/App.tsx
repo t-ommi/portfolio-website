@@ -23,7 +23,9 @@ const projects: Project[] = [
 ]
 
 type PlaceholderProject = Pick<Project, 'name' | 'type' | 'description'> & { slug: string; placeholder: true }
+const pinpoint: PlaceholderProject = { slug: 'pinpoint', name: 'Pinpoint', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true }
 const archivePlaceholders: PlaceholderProject[] = [
+  pinpoint,
   { slug: 'dywidag', name: 'DYWIDAG', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
   { slug: 'hacktheburgh', name: 'HacktheBurgh', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
   { slug: 'mable', name: 'MABLE', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
@@ -314,10 +316,10 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <p className="mt-3 text-base text-muted">Featured projects in EV route planning and full-stack web development.</p>
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
               {projects.map((project, i) => project.slug === 'scene-recognition' ? (
-                <article key="pinpoint" className="flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#aa998a] bg-paper p-6 text-center">
+                <article key={pinpoint.slug} className="flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#aa998a] bg-paper p-6 text-center">
                   <p className="font-mono text-xs font-medium tracking-wider text-accent">FEATURED PROJECT</p>
-                  <h3 className="mt-2 font-editorial text-3xl leading-none tracking-tight">Pinpoint</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">Project details coming soon.</p>
+                  <h3 className="mt-2 font-editorial text-3xl leading-none tracking-tight">{pinpoint.name}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{pinpoint.description}</p>
                 </article>
               ) : <article key={project.slug} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 <ProjectCarousel project={project} compact />
