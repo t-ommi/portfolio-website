@@ -146,19 +146,19 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
         </section>
 
         <section id="work" aria-labelledby="work-title" className="border-y border-line bg-[#f4efe7]">
-          <div className="mx-auto max-w-[1280px] px-5 pt-11 pb-14 sm:px-10 sm:pt-12 sm:pb-16 lg:px-[60px]">
+          <div className="mx-auto max-w-[1160px] px-5 pt-11 pb-14 sm:px-10 sm:pt-12 sm:pb-16 lg:px-[60px]">
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
             <p className="mt-3 text-base text-muted">A few projects across full-stack development, tooling, and product design.</p>
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
               {projects.slice(0, 3).map((project, i) => <article key={project.name} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 <div className="overflow-hidden border-b border-line"><ProjectArt theme={project.theme} /></div>
-                <div className="flex flex-1 flex-col px-5 pt-5 pb-4">
+                <div className="flex flex-1 flex-col px-5 pt-4 pb-3">
                   <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
                   <h3 className="mt-1.5 text-2xl font-bold tracking-tight">{project.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
-                  <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-1.5 pt-4">{project.stack.map((item) => <li key={item} className="rounded border border-line bg-[#f4efe7] px-2 py-1 font-mono text-xs text-muted">{item}</li>)}</ul>
-                  <button type="button" onClick={() => onProject(i)} className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start font-semibold hover:text-accent" aria-label={`View project: ${project.name}`}>View project <Icon name="up" size={16} /></button>
+                  <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-1.5 pt-3">{project.stack.map((item) => <li key={item} className="rounded border border-line bg-[#f4efe7] px-2 py-1 font-mono text-xs text-muted">{item}</li>)}</ul>
+                  <button type="button" onClick={() => onProject(i)} className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start font-semibold hover:text-accent" aria-label={`View project: ${project.name}`}>View project <Icon name="up" size={16} /></button>
                 </div>
               </article>)}
               <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-10">
