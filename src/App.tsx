@@ -87,10 +87,10 @@ const experience = [{
   company: 'Endeavour Rockets Society',
   period: '2026–Present · Society role',
   summary: 'Lead a three-person team building the society’s replacement website.',
-  scope: 'As Scrum Master, I coordinate the team’s work and keep society stakeholders involved as we prepare for launch.',
+  scope: 'As Scrum Master, I lead sprint planning and keep the three-person team and society stakeholders aligned ahead of launch.',
   highlights: [
-    'Set priorities for each sprint and agree who owns each piece of work.',
-    'Show progress to society stakeholders and use their feedback to plan the next sprint.',
+    'Facilitate Scrum meetings to agree sprint priorities and clarify who owns each piece of work.',
+    'Lead demos for society stakeholders and bring their feedback into the next sprint.',
   ],
 }]
 const cv = `${name} — CV
