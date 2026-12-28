@@ -9,8 +9,11 @@
   --color-ink: #241e1c;
   --color-muted: #5e534d;
   --color-line: #dacec2;
-  --color-accent: #b64225;
-  --color-orange: #ff9674;
+  --color-accent: #735811;
+  --color-butter: #f8e69a;
+  --color-butter-soft: #faf1cd;
+  --color-butter-hover: #f6e8b5;
+  --color-butter-line: #d8c581;
 }
 
 @layer base {
@@ -26,7 +29,7 @@
   }
 
   ::selection {
-    background: #fbc8b4;
+    background: var(--color-butter);
     color: var(--color-ink);
   }
 
