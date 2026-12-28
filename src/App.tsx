@@ -7,7 +7,7 @@ const projects = [
 ]
 
 const skills = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'CI/CD']
-const navigation = [['Experience', 'experience'], ['Work', 'work'], ['About', 'about'], ['Contact', 'contact']]
+const navigation = [['Work', 'work'], ['Experience', 'experience'], ['Contact', 'contact']]
 const email = 'alex.morgan@example.com'
 const experience = {
   title: 'Software Engineer',
@@ -132,7 +132,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
           <div>
             <p className="mb-5 font-mono text-sm font-medium tracking-[.14em] text-accent uppercase">Software Engineer</p>
             <h1 id="intro" className="font-editorial text-[clamp(3.6rem,7.45vw,7.25rem)] leading-[.86] font-medium tracking-[-.055em]">Alex Morgan<span className="text-accent">.</span></h1>
-            <p className="mt-5 max-w-[460px] text-base leading-[1.65] text-muted sm:text-lg">I build accessible web apps, reliable backends, and tools that make developers’ lives easier.</p>
+            <p className="mt-5 max-w-[490px] text-base leading-[1.65] text-muted sm:text-lg">I build accessible web apps, reliable backends, and tools that make developers’ lives easier. As a full-stack engineer, I enjoy taking messy problems and making them easier to solve.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={resumeUrl} download={resumeFile} className={primary} aria-label="Download sample résumé">Download résumé <Icon name="download" /></a>
               <a href="#work" className={secondary}>View my work <Icon name="arrow" size={16} /></a>
@@ -145,30 +145,9 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
           <CodeWindow />
         </section>
 
-        <section id="experience" aria-labelledby="experience-title" className="border-t border-line bg-[#f9f2e8]">
-          <div className="mx-auto grid max-w-[1280px] gap-6 px-5 py-9 sm:px-10 md:grid-cols-[minmax(0,.75fr)_minmax(0,1.15fr)_minmax(0,1fr)] md:gap-7 lg:px-[60px] lg:py-11">
-            <div>
-              <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / CAREER</p>
-              <h2 id="experience-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight">Experience<span className="text-accent">.</span></h2>
-            </div>
-            <ol className="ml-1.5 border-l border-[#c7a995] pl-5">
-              <li className="relative before:absolute before:top-1.5 before:-left-[25px] before:size-2.5 before:rounded-full before:bg-accent">
-                <p className="font-mono text-xs font-medium tracking-wider text-accent">EXAMPLE ROLE</p>
-                <h3 className="mt-1 text-lg font-extrabold">{experience.title}</h3>
-                <p className="text-sm font-semibold text-muted">{experience.company}</p>
-                <p className="mt-2 max-w-[40ch] text-sm leading-relaxed text-muted">{experience.summary}</p>
-              </li>
-            </ol>
-            <div className="border-t border-line pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-6">
-              <h3 className="text-sm font-extrabold">Technical skills</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">{skills.map((skill) => <li key={skill} className="rounded-md border border-line bg-paper px-2.5 py-1 font-mono text-sm text-muted">{skill}</li>)}</ul>
-            </div>
-          </div>
-        </section>
-
         <section id="work" aria-labelledby="work-title" className="border-y border-line bg-[#f4efe7]">
           <div className="mx-auto max-w-[1280px] px-5 pt-11 pb-14 sm:px-10 sm:pt-12 sm:pb-16 lg:px-[60px]">
-            <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">02 / PORTFOLIO</p>
+            <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
             <p className="mt-3 text-base text-muted">A few projects across full-stack development, tooling, and product design.</p>
             <div className="mt-7 grid gap-5 md:grid-cols-3">
@@ -186,18 +165,31 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
           </div>
         </section>
 
-        <section id="about" aria-labelledby="about-title" className="mx-auto grid max-w-[1280px] gap-4 px-5 py-12 sm:px-10 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] md:items-end lg:px-[60px]">
-          <div>
-            <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">03 / ABOUT</p>
-            <h2 id="about-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight">A little about me<span className="text-accent">.</span></h2>
+        <section id="experience" aria-labelledby="experience-title" className="bg-[#f9f2e8]">
+          <div className="mx-auto grid max-w-[1280px] gap-6 px-5 py-9 sm:px-10 md:grid-cols-[minmax(0,.75fr)_minmax(0,1.15fr)_minmax(0,1fr)] md:gap-7 lg:px-[60px] lg:py-11">
+            <div>
+              <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">02 / CAREER</p>
+              <h2 id="experience-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight">Experience<span className="text-accent">.</span></h2>
+            </div>
+            <ol className="ml-1.5 border-l border-[#c7a995] pl-5">
+              <li className="relative before:absolute before:top-1.5 before:-left-[25px] before:size-2.5 before:rounded-full before:bg-accent">
+                <p className="font-mono text-xs font-medium tracking-wider text-accent">EXAMPLE ROLE</p>
+                <h3 className="mt-1 text-lg font-extrabold">{experience.title}</h3>
+                <p className="text-sm font-semibold text-muted">{experience.company}</p>
+                <p className="mt-2 max-w-[40ch] text-sm leading-relaxed text-muted">{experience.summary}</p>
+              </li>
+            </ol>
+            <div className="border-t border-line pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-6">
+              <h3 className="text-sm font-extrabold">Technical skills</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">{skills.map((skill) => <li key={skill} className="rounded-md border border-line bg-paper px-2.5 py-1 font-mono text-sm text-muted">{skill}</li>)}</ul>
+            </div>
           </div>
-          <p className="max-w-[55ch] leading-relaxed text-muted">I’m a full-stack engineer who enjoys taking a messy problem and making it easier to solve. I work across the stack, from accessible interfaces to the APIs and databases that support them.</p>
         </section>
 
         <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-[#f5dfd2]">
           <div className="mx-auto flex max-w-[1280px] flex-wrap items-end justify-between gap-6 px-5 py-12 sm:px-10 lg:px-[60px]">
             <div>
-              <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">04 / CONTACT</p>
+              <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">03 / CONTACT</p>
               <h2 id="contact-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Let’s talk<span className="text-accent">.</span></h2>
               <p className="mt-3 text-muted">I’m open to software engineering roles and would love to hear about your team.</p>
               <p className="mt-2 text-sm text-muted">Sample email: {email}</p>
