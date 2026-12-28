@@ -9,7 +9,7 @@ const projects = [
 const skills = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'CI/CD']
 const navigation = [['Work', 'work'], ['Experience', 'experience'], ['Contact', 'contact']]
 const email = 'alex.morgan@example.com'
-const experience = {
+const experience = [{
   title: 'Software Engineer',
   company: 'Studio North',
   summary: 'Built internal tools and customer-facing features with React, TypeScript, and PostgreSQL.',
@@ -20,7 +20,18 @@ const experience = {
     'Built typed API endpoints and PostgreSQL queries for reporting and filtering.',
     'Worked with designers to test keyboard navigation and document reusable UI components.',
   ],
-}
+}, {
+  title: 'Frontend Developer',
+  company: 'Fieldwork Digital',
+  summary: 'Built responsive web pages and maintained reusable components for client sites.',
+  scope: 'Worked with designers to turn mockups into responsive pages, then tested and refined the implementation across browsers and screen sizes.',
+  stack: ['JavaScript', 'React', 'CSS'],
+  highlights: [
+    'Built reusable components for navigation, forms, and content sections.',
+    'Improved form accessibility with clearer error messages and visible keyboard focus.',
+    'Optimized image sizes and loading behavior on content-heavy pages.',
+  ],
+}]
 const resume = `Alex Morgan — Sample Résumé
 Software Engineer | Brooklyn, NY
 ${email}
@@ -28,9 +39,8 @@ ${email}
 PROFILE
 Full-stack engineer focused on accessible interfaces, reliable APIs, and developer tooling.
 
-EXPERIENCE (EXAMPLE)
-${experience.title} · ${experience.company}
-${experience.summary}
+EXPERIENCE (EXAMPLES)
+${experience.map((role) => `${role.title} · ${role.company}\n${role.summary}`).join('\n\n')}
 
 SELECTED PROJECTS (EXAMPLES)
 ${projects.map((project) => `${project.name}: ${project.description}`).join('\n')}
@@ -186,22 +196,22 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
               <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">02 / CAREER</p>
               <h2 id="experience-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight">Experience<span className="text-accent">.</span></h2>
             </div>
-            <ol className="ml-1.5 border-l border-[#c7a995] pl-5">
-              <li className="relative before:absolute before:top-1.5 before:-left-[25px] before:size-2.5 before:rounded-full before:bg-accent">
+            <ol className="ml-1.5 space-y-5 border-l border-[#c7a995] pl-5">
+              {experience.map((role) => <li key={role.company} className="relative before:absolute before:top-1.5 before:-left-[25px] before:size-2.5 before:rounded-full before:bg-accent">
                 <p className="font-mono text-xs font-medium tracking-wider text-accent">EXAMPLE ROLE</p>
-                <h3 className="mt-1 text-lg font-extrabold">{experience.title}</h3>
-                <p className="text-sm font-semibold text-muted">{experience.company}</p>
-                <p className="mt-2 max-w-[40ch] text-sm leading-relaxed text-muted">{experience.summary}</p>
+                <h3 className="mt-1 text-lg font-extrabold">{role.title}</h3>
+                <p className="text-sm font-semibold text-muted">{role.company}</p>
+                <p className="mt-2 max-w-[40ch] text-sm leading-relaxed text-muted">{role.summary}</p>
                 <details className="group mt-1">
-                  <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-bold text-accent hover:underline [&::-webkit-details-marker]:hidden">
+                  <summary aria-label={`Role details: ${role.title} at ${role.company}`} className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-bold text-accent hover:underline [&::-webkit-details-marker]:hidden">
                     Role details
                     <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m4 6 4 4 4-4" /></svg>
                   </summary>
                   <ul aria-label="Sample role contributions" className="mb-1 max-w-[45ch] list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted marker:text-accent">
-                    {experience.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                    {role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                   </ul>
                 </details>
-              </li>
+              </li>)}
             </ol>
             <div className="border-t border-line pt-5 md:max-lg:border-t-0 md:max-lg:border-l md:max-lg:pt-0 md:max-lg:pl-6">
               <h3 className="text-sm font-extrabold">Technical skills</h3>
@@ -230,28 +240,32 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
       <dialog ref={experienceDialog} aria-labelledby="experience-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         <div className="flex items-start justify-between gap-4 border-b border-line bg-[#f9f2e8] px-5 py-5 sm:px-8">
           <div>
-            <p className="font-mono text-xs font-semibold tracking-wider text-accent">02 / CAREER · EXAMPLE ROLE</p>
-            <h2 id="experience-dialog-title" className="mt-2 font-editorial text-4xl leading-none tracking-tight sm:text-5xl">{experience.title}<span className="text-accent">.</span></h2>
-            <p className="mt-1 text-sm font-semibold text-muted">{experience.company}</p>
+            <p className="font-mono text-xs font-semibold tracking-wider text-accent">02 / CAREER · SAMPLE WORK HISTORY</p>
+            <h2 id="experience-dialog-title" className="mt-2 font-editorial text-4xl leading-none tracking-tight sm:text-5xl">Full experience<span className="text-accent">.</span></h2>
           </div>
           <button type="button" autoFocus onClick={() => experienceDialog.current?.close()} aria-label="Close full experience" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-paper hover:bg-white"><Icon name="close" /></button>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          <section aria-labelledby="role-overview-title" className="p-5 sm:p-8">
-            <h3 id="role-overview-title" className="font-editorial text-3xl leading-none">Role overview</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{experience.scope}</p>
-            <h4 className="mt-5 text-sm font-extrabold">Tools used in this role</h4>
-            <ul className="mt-2 flex flex-wrap gap-2">{experience.stack.map((tool) => <li key={tool} className="rounded-md border border-line bg-[#f9f2e8] px-2.5 py-1 font-mono text-sm text-muted">{tool}</li>)}</ul>
-          </section>
-          <section aria-labelledby="role-contributions-title" className="border-t border-line p-5 sm:border-t-0 sm:border-l sm:p-8">
-            <h3 id="role-contributions-title" className="font-editorial text-3xl leading-none">Key contributions</h3>
-            <ol className="mt-3 divide-y divide-line">
-              {experience.highlights.map((highlight, index) => <li key={highlight} className="flex items-baseline gap-3 py-3 first:pt-0">
-                <span aria-hidden="true" className="font-mono text-xs font-medium text-accent">{String(index + 1).padStart(2, '0')}</span>
-                <p className="text-sm leading-relaxed text-muted">{highlight}</p>
-              </li>)}
-            </ol>
-          </section>
+        <div className="divide-y divide-line">
+          {experience.map((role, roleIndex) => (
+            <section key={role.company} aria-labelledby={`experience-role-${roleIndex}`} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+              <div className="p-5 pb-2 sm:p-8">
+                <p className="font-mono text-sm text-accent">{role.company}</p>
+                <h3 id={`experience-role-${roleIndex}`} className="mt-2 font-editorial text-3xl leading-none">{role.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{role.scope}</p>
+                <h4 className="mt-5 text-sm font-extrabold">Tools used in this role</h4>
+                <ul className="mt-2 flex flex-wrap gap-2">{role.stack.map((tool) => <li key={tool} className="rounded-md border border-line bg-[#f9f2e8] px-2.5 py-1 font-mono text-sm text-muted">{tool}</li>)}</ul>
+              </div>
+              <div className="p-5 sm:border-l sm:border-line sm:p-8">
+                <h4 className="text-sm font-extrabold">Key contributions</h4>
+                <ol className="mt-3 divide-y divide-line">
+                  {role.highlights.map((highlight, index) => <li key={highlight} className="flex items-baseline gap-3 py-3 first:pt-0">
+                    <span aria-hidden="true" className="font-mono text-xs font-medium text-accent">{String(index + 1).padStart(2, '0')}</span>
+                    <p className="text-sm leading-relaxed text-muted">{highlight}</p>
+                  </li>)}
+                </ol>
+              </div>
+            </section>
+          ))}
         </div>
       </dialog>
     </>
