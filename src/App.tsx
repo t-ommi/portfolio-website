@@ -72,6 +72,7 @@ const email = 'important+application@t-cheung.com'
 const profile = 'I’m studying Computer Science with Artificial Intelligence at the University of Southampton. I’ve built full-stack tools for cloud compliance and worked on projects in EV routing and computer vision.'
 const experience = [{
   projectSlug: 'natwest-compliance',
+  logoInitials: 'NW',
   title: 'Engineering Intern',
   company: 'NatWest Group',
   period: 'Jun–Aug 2026',
@@ -83,6 +84,7 @@ const experience = [{
   ],
 }, {
   projectSlug: 'endeavour-rockets',
+  logoInitials: 'ER',
   title: 'Developer & Scrum Master',
   company: 'Endeavour Rockets Society',
   period: '2026–Present · Society role',
@@ -329,6 +331,14 @@ function experienceAnchor(projectSlug: string) {
   return `experience-${projectSlug}`
 }
 
+function ExperienceLogoPlaceholder({ initials }: { initials: string }) {
+  return (
+    <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-lg border border-dashed border-[#aa998a] bg-paper font-mono text-sm font-bold tracking-wider text-accent">
+      {initials}
+    </span>
+  )
+}
+
 function RelatedProjectLink({ projectSlug }: { projectSlug: string }) {
   const project = completedArchive.find((item) => item.slug === projectSlug)
   if (!project) return null
@@ -414,9 +424,14 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             </div>
             <ol className="ml-1.5 space-y-5 border-l border-[#c7a995] pl-5">
               {experience.map((role) => <li key={role.company} id={experienceAnchor(role.projectSlug)} tabIndex={-1} className="relative scroll-mt-32 rounded-md target:bg-[#f5dfd2] before:absolute before:top-1.5 before:-left-[25px] before:size-2.5 before:rounded-full before:bg-accent sm:scroll-mt-[85px]">
-                <p className="font-mono text-xs font-medium tracking-wider text-accent">{role.period}</p>
-                <h3 className="mt-1 text-lg font-extrabold">{role.title}</h3>
-                <p className="text-sm font-semibold text-muted">{role.company}</p>
+                <div className="flex items-start gap-3">
+                  <ExperienceLogoPlaceholder initials={role.logoInitials} />
+                  <div className="min-w-0">
+                    <p className="font-mono text-xs font-medium tracking-wider text-accent">{role.period}</p>
+                    <h3 className="mt-1 text-lg font-extrabold">{role.title}</h3>
+                    <p className="text-sm font-semibold text-muted">{role.company}</p>
+                  </div>
+                </div>
                 <p className="mt-2 max-w-[40ch] text-sm leading-relaxed text-muted">{role.summary}</p>
                 <details className="group mt-1">
                   <summary aria-label={`Role details: ${role.title} at ${role.company}`} className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-bold text-accent hover:underline [&::-webkit-details-marker]:hidden">
@@ -469,8 +484,13 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
           {experience.map((role, roleIndex) => (
             <section key={role.company} aria-labelledby={`experience-role-${roleIndex}`} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
               <div className="p-5 pb-2 sm:p-8">
-                <p className="font-mono text-sm text-accent">{role.company} · {role.period}</p>
-                <h3 id={`experience-role-${roleIndex}`} className="mt-2 font-editorial text-3xl leading-none">{role.title}</h3>
+                <div className="flex items-start gap-3">
+                  <ExperienceLogoPlaceholder initials={role.logoInitials} />
+                  <div className="min-w-0">
+                    <p className="font-mono text-sm text-accent">{role.company} · {role.period}</p>
+                    <h3 id={`experience-role-${roleIndex}`} className="mt-2 font-editorial text-3xl leading-none">{role.title}</h3>
+                  </div>
+                </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{role.scope}</p>
                 <RelatedProjectLink projectSlug={role.projectSlug} />
               </div>
