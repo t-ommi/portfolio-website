@@ -320,6 +320,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                   <p className="font-mono text-xs font-medium tracking-wider text-accent">FEATURED PROJECT</p>
                   <h3 className="mt-2 font-editorial text-3xl leading-none tracking-tight">{pinpoint.name}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{pinpoint.description}</p>
+                  <ProjectActions project={pinpoint} onView={() => onProject(archiveProjects.indexOf(pinpoint))} className="mt-3 justify-center text-sm text-accent" />
                 </article>
               ) : <article key={project.slug} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 <ProjectCarousel project={project} compact />
