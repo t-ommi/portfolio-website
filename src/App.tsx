@@ -301,9 +301,15 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <section id="work" aria-labelledby="work-title" className="min-w-0 scroll-mt-28 px-5 pt-11 pb-14 sm:scroll-mt-[85px] sm:px-10 sm:pt-12 sm:pb-16 lg:p-0">
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
-            <p className="mt-3 text-base text-muted">Projects in EV route planning, computer vision, and full-stack web development.</p>
+            <p className="mt-3 text-base text-muted">Featured projects in EV route planning and full-stack web development.</p>
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
-              {projects.slice(0, 3).map((project, i) => <article key={project.name} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
+              {projects.map((project, i) => project.slug === 'scene-recognition' ? (
+                <article key="pinpoint" className="flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#aa998a] bg-paper p-6 text-center">
+                  <p className="font-mono text-xs font-medium tracking-wider text-accent">FEATURED PROJECT</p>
+                  <h3 className="mt-2 font-editorial text-3xl leading-none tracking-tight">Pinpoint</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">Project details coming soon.</p>
+                </article>
+              ) : <article key={project.slug} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 <ProjectCarousel project={project} compact />
                 <div className="flex flex-1 flex-col px-5 pt-4 pb-3">
                   <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
