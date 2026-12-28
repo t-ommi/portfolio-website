@@ -6,7 +6,7 @@ import cvUrl from './assets/tommy-cheung-cv.pdf'
 
 type Project = {
   placeholder?: false
-  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets' | 'portfolio-website'
+  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets' | 'portfolio-website' | 'hacktheburgh'
   name: string
   type: string
   theme: string
@@ -42,19 +42,33 @@ const portfolioProject: Project = {
   links: [{ label: 'Visit portfolio', url: './' }],
 }
 
+const researchRadar: Project = {
+  slug: 'hacktheburgh',
+  name: 'ResearchRadar',
+  type: 'HACKTHEBURGH · TEAM PROJECT',
+  theme: 'lilac',
+  description: 'An interactive map of quantitative finance research that shows how topics connect and how interest in them changes over time.',
+  stack: ['Python', 'OpenAlex', 'SPECTER2', 'scikit-learn'],
+  challenge: 'Turn thousands of research papers into topics people can browse, even when related papers use different terminology.',
+  approach: 'I worked on the pipeline that fetched papers from OpenAlex and used SPECTER2 to turn each title and abstract into a vector. We reduced the vectors’ dimensionality with PCA and grouped them using a Gaussian mixture model.',
+  repositoryUrl: 'https://github.com/haziqrm/ResearchRadar',
+  details: {
+    focus: 'I also built a class-based TF-IDF system that suggested names for each group by finding words and phrases common within that group but less common across the others.',
+    next: 'The team built a working demo using 10,232 OpenAlex papers grouped into 25 topics. The interactive map shows the eight largest topics and lets visitors explore the papers and subtopics within them.',
+  },
+}
+
 type PlaceholderProject = Pick<Project, 'name' | 'type' | 'description'> & { slug: string; placeholder: true; note?: string }
 const privateProjectNote = 'Implementation details and source code aren’t available publicly.'
 const pinpoint: PlaceholderProject = { slug: 'pinpoint', name: 'Pinpoint', type: 'FULL-STACK WEB PROJECT', description: 'A full-stack website where users can give feedback on a website’s interface and user experience.', placeholder: true }
-const hackTheBurgh: PlaceholderProject = { slug: 'hacktheburgh', name: 'HackTheBurgh', type: 'HACKATHON PROJECT', description: 'A project built for the HackTheBurgh hackathon. More details coming soon.', placeholder: true }
 const archivePlaceholders: PlaceholderProject[] = [
   pinpoint,
-  hackTheBurgh,
   { slug: 'natwest-compliance', name: 'NatWest Compliance Automation', type: 'ENGINEERING INTERNSHIP · 2026', description: 'Worked on automating part of a cloud compliance review process during my engineering internship at NatWest Group.', placeholder: true, note: privateProjectNote },
   { slug: 'dywidag', name: 'DYWIDAG', type: 'PRIVATE PROJECT', description: privateProjectNote, placeholder: true, note: privateProjectNote },
   { slug: 'mable', name: 'MABLE', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
 ]
-const selectedWork = [projects[0], pinpoint, hackTheBurgh]
-const completedArchive = [...projects, portfolioProject]
+const selectedWork = [projects[0], pinpoint, researchRadar]
+const completedArchive = [...projects, researchRadar, portfolioProject]
 const archiveProjects: (Project | PlaceholderProject)[] = [...completedArchive, ...archivePlaceholders]
 const archiveCount = archiveProjects.length
 
@@ -184,6 +198,11 @@ const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
     { title: 'Browse selected work', caption: 'The homepage pairs featured project cards with experience and technical skills.', rows: [['Projects', 'Featured grid'], ['Experience', 'Role details'], ['Navigation', 'Sticky header']] },
     { title: 'Explore a project', caption: 'Open a quick preview or go to a dedicated page for more context and an illustrated walkthrough.', rows: [['Preview', 'Further information'], ['Full page', 'View project'], ['Walkthrough', 'Image carousel']] },
     { title: 'Find contact details', caption: 'Download the CV or get in touch through the links on the homepage.', rows: [['CV', 'Download'], ['Profiles', 'GitHub and LinkedIn'], ['Contact', 'Email']] },
+  ],
+  'hacktheburgh': [
+    { title: 'From papers to topics', caption: 'Fetch quantitative finance papers from OpenAlex and turn their titles and abstracts into SPECTER2 embeddings.', rows: [['Data source', 'OpenAlex'], ['Papers', '10,232'], ['Embedding model', 'SPECTER2']] },
+    { title: 'Group related papers', caption: 'Use PCA to reduce the dimensionality of the embeddings and fit a Gaussian mixture model to group papers into topics.', rows: [['Dimensionality reduction', 'PCA'], ['Clustering', 'Gaussian mixture model'], ['Topics', '25']] },
+    { title: 'Suggest topic names', caption: 'Rank terms and phrases that distinguish each topic from the others to suggest readable labels.', rows: [['Method', 'Class-based TF-IDF'], ['Terms', 'Words and phrases'], ['Largest topics on map', '8']] },
   ],
 }
 
