@@ -1,9 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 
-const projects = [
-  { name: 'Pulseboard', type: 'FULL-STACK WEB APP', theme: 'peach', description: 'A real-time analytics dashboard that turns noisy event streams into clear, actionable insights.', stack: ['React', 'TypeScript', 'PostgreSQL'], challenge: 'Make a high-volume event feed easy to understand without burying the most useful signals.', approach: 'A typed API separates event ingestion from the dashboard. Aggregated queries power the charts, while the interface keeps time ranges and metrics in sync.' },
-  { name: 'Merge Queue', type: 'DEVELOPER TOOL', theme: 'green', description: 'A command-line tool for organizing pull requests and keeping busy release workflows predictable.', stack: ['Node.js', 'TypeScript', 'GitHub API'], challenge: 'Give developers a quick way to see which changes are ready without switching between multiple pull requests.', approach: 'The CLI groups pull requests by review and check status and presents the next action in a compact terminal view.' },
-  { name: 'Daymark', type: 'PRODUCTIVITY APP', theme: 'lilac', description: 'A lightweight workspace for planning projects, tracking tasks, and making progress visible.', stack: ['Next.js', 'Tailwind CSS', 'Prisma'], challenge: 'Keep the simplicity of a personal to-do list while making the status of a whole project clear.', approach: 'A board groups tasks by stage. Shared components keep the experience consistent between the project overview and task details.' },
+type Project = {
+  name: string
+  type: string
+  theme: string
+  description: string
+  stack: string[]
+  challenge: string
+  approach: string
+  repositoryUrl?: string
+  details: { focus: string; next: string }
+}
+
+const projects: Project[] = [
+  { name: 'Pulseboard', type: 'FULL-STACK WEB APP', theme: 'peach', description: 'A real-time analytics dashboard that turns noisy event streams into clear, actionable insights.', stack: ['React', 'TypeScript', 'PostgreSQL'], challenge: 'Make a high-volume event feed easy to understand without burying the most useful signals.', approach: 'A typed API separates event ingestion from the dashboard. Aggregated queries power the charts, while the interface keeps time ranges and metrics in sync.', details: { focus: 'Charts and summary cards use the same time boundaries so a change in date range keeps their totals consistent.', next: 'Add a comparison with the previous period and label the time when data was last refreshed.' } },
+  { name: 'Merge Queue', type: 'DEVELOPER TOOL', theme: 'green', description: 'A command-line tool for organizing pull requests and keeping busy release workflows predictable.', stack: ['Node.js', 'TypeScript', 'GitHub API'], challenge: 'Give developers a quick way to see which changes are ready without switching between multiple pull requests.', approach: 'The CLI groups pull requests by review and check status and presents the next action in a compact terminal view.', details: { focus: 'The CLI distinguishes missing checks from pending checks so an incomplete status is never shown as ready.', next: 'Add a JSON output mode so teams can use the same status summary in their own scripts.' } },
+  { name: 'Daymark', type: 'PRODUCTIVITY APP', theme: 'lilac', description: 'A lightweight workspace for planning projects, tracking tasks, and making progress visible.', stack: ['Next.js', 'Tailwind CSS', 'Prisma'], challenge: 'Keep the simplicity of a personal to-do list while making the status of a whole project clear.', approach: 'A board groups tasks by stage. Shared components keep the experience consistent between the project overview and task details.', details: { focus: 'The task editor and board use the same stage values, so a moved task always appears in a valid column.', next: 'Add a list view for longer projects and a keyboard shortcut for creating tasks.' } },
 ]
 
 const skills = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'CI/CD']
@@ -301,6 +313,7 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
 
 function App() {
   const [selected, setSelected] = useState<number | null>(null)
+  const [showFurtherInfo, setShowFurtherInfo] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const viewingProjects = new URLSearchParams(window.location.search).get('view') === 'projects'
   useEffect(() => {
@@ -315,7 +328,7 @@ function App() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
       {viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} />}
-      <dialog ref={dialog} onClose={() => setSelected(null)} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+      <dialog ref={dialog} onClose={() => { setSelected(null); setShowFurtherInfo(false) }} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         {activeProject && <>
           <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7">
             <div><p className="font-mono text-xs font-semibold tracking-wider text-accent">{activeProject.type} / SAMPLE PROJECT</p><h2 id="project-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">{activeProject.name}</h2></div>
@@ -327,6 +340,19 @@ function App() {
             <div><h3 className="font-bold text-ink">The challenge</h3><p>{activeProject.challenge}</p></div>
             <div><h3 className="font-bold text-ink">The approach</h3><p>{activeProject.approach}</p></div>
             <p><strong className="text-ink">Stack:</strong> {activeProject.stack.join(' · ')}</p>
+            <div className="flex flex-wrap gap-3 border-t border-line pt-4 text-ink">
+              <a href={activeProject.repositoryUrl ?? `https://github.com/search?type=repositories&q=${encodeURIComponent(activeProject.name)}`} className={secondary} target="_blank" rel="noopener noreferrer">
+                {activeProject.repositoryUrl ? 'GitHub repository' : 'Search GitHub'} <Icon name="up" size={16} /><span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <button type="button" className={`${primary} cursor-pointer`} aria-expanded={showFurtherInfo} aria-controls="project-further-information" onClick={() => setShowFurtherInfo((visible) => !visible)}>
+                {showFurtherInfo ? 'Hide further information' : 'Further information'}
+              </button>
+            </div>
+            {!activeProject.repositoryUrl && <p className="text-sm">No repository is linked for this sample project.</p>}
+            <section id="project-further-information" hidden={!showFurtherInfo} aria-label="Further project information" className="space-y-3 rounded-md border border-line bg-[#f9f2e8] p-4">
+              <div><h3 className="font-bold text-ink">Implementation detail</h3><p className="mt-1">{activeProject.details.focus}</p></div>
+              <div><h3 className="font-bold text-ink">What I’d build next</h3><p className="mt-1">{activeProject.details.next}</p></div>
+            </section>
           </div>
         </>}
       </dialog>
