@@ -59,7 +59,7 @@ const researchRadar: Project = {
   description: 'A map of quantitative finance research that shows which topics are growing, which are fading, and how they connect.',
   stack: ['Python', 'OpenAlex', 'SPECTER2', 'scikit-learn', 'Gemini', 'D3.js'],
   challenge: 'We took on two sponsor challenges: HRT’s Best Use of Data for Predictions and Decision Making, and G-Research’s Make the Invisible Visible. We wanted to show which areas of quantitative finance research are growing and how they connect.',
-  approach: 'Three of us built the models and backend, and our fourth teammate built the frontend and presentation. I collected papers from OpenAlex, turned each title and abstract into a vector, grouped the vectors into topics, and generated keyword labels that the team used as a starting point for naming each topic.',
+  approach: 'Haziq Mazuir, Samad Ali, and I built the models and backend. Jeannie Leung led the frontend and the presentation. I collected papers from OpenAlex, turned each title and abstract into a vector, grouped the vectors into topics, and generated keyword labels that the team used as a starting point for naming each topic.',
   repositoryUrl: 'https://github.com/haziqrm/ResearchRadar',
   links: [{ label: 'Try the demo', url: 'https://researchradar.t-cheung.com/' }],
   details: {
@@ -87,8 +87,8 @@ const researchRadar: Project = {
       heading: 'The team',
       intro: 'I built ResearchRadar with Haziq Mazuir, Samad Ali, and Jeannie Leung.',
       items: [
-        { title: 'Models and backend', text: 'Three of us, including me, built the data pipeline, models, and backend.' },
-        { title: 'Frontend and presentation', text: 'Our fourth teammate built the frontend and led the presentation.' },
+        { title: 'Models and backend', text: 'Haziq Mazuir, Samad Ali, and I built the data pipeline, models, and backend.' },
+        { title: 'Frontend and presentation', text: 'Jeannie Leung led the frontend, with help from the rest of us, and was our main presenter.' },
         { title: 'Status', text: 'All features were working by the end of the hackathon and were demonstrated to the judging panel.' },
       ],
       links: [
@@ -100,7 +100,7 @@ const researchRadar: Project = {
     {
       heading: 'What we built',
       wide: true,
-      intro: 'ResearchRadar uses two kinds of topics. We hand-picked a set of OpenAlex topics to decide which papers to collect, giving us 10,232 papers published from 2000 to 2026. ResearchRadar then grouped those papers into 25 topics of its own. It also tracks recent papers from arXiv’s quantitative finance feed.',
+      intro: 'ResearchRadar uses two kinds of topics. We hand-picked 25 OpenAlex topics, then narrowed them down to 7 to decide which papers to collect. That gave us 10,232 papers published from 2000 to 2026. ResearchRadar then grouped those papers into 25 topics of its own. It also tracks recent papers from arXiv’s quantitative finance feed.',
       items: [
         { title: 'Topic map', text: 'Each circle is a research topic sized by its number of papers. Lines connect topics whose papers cite the same earlier work, and a timeline shows topics growing and shrinking by year or month.' },
         { title: 'Inside a topic', text: 'Selecting a topic opens its subtopics as clusters of papers, with citations between them and suggested reading.' },
@@ -115,7 +115,7 @@ const researchRadar: Project = {
       wide: true,
       intro: 'I built the part of the pipeline that turned papers into topics:',
       items: [
-        { title: '01 · Collect', text: 'Fetched papers from our hand-picked OpenAlex topics, keeping English-language articles, preprints, and reviews that had abstracts.' },
+        { title: '01 · Collect', text: 'Fetched papers from our 7 selected OpenAlex topics, such as Stock Market Forecasting Methods and Financial Risk and Volatility Modeling, keeping English-language articles, preprints, and reviews that had abstracts.' },
         { title: '02 · Embed', text: 'Used SPECTER2, a model pre-trained on scientific papers, to turn each title and abstract into a 768-dimensional vector.' },
         { title: '03 · Group', text: 'Reduced the vectors to 50 dimensions with PCA, then used a Gaussian mixture model to group papers into 25 topics.' },
         { title: '04 · Label', text: 'Used class-based TF-IDF to pick the top four words that were common within each group but distinctive compared with the other groups. The team used these words as a starting point to name each topic by hand, such as “Deep learning and LLM forecasting”.' },
