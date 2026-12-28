@@ -71,6 +71,7 @@ const name = 'Tommy Cheung'
 const email = 'important+application@t-cheung.com'
 const profile = 'I’m studying Computer Science with Artificial Intelligence at the University of Southampton. I’ve built full-stack tools for cloud compliance and worked on projects in EV routing and computer vision.'
 const experience = [{
+  projectSlug: 'natwest-compliance',
   title: 'Engineering Intern',
   company: 'NatWest Group',
   period: 'Jun–Aug 2026',
@@ -83,6 +84,7 @@ const experience = [{
     'Designed a serverless Node.js backend that issued pre-signed upload URLs and orchestrated asynchronous Python analysis.',
   ],
 }, {
+  projectSlug: 'endeavour-rockets',
   title: 'Developer & Scrum Master',
   company: 'Endeavour Rockets Society',
   period: '2026–Present · Society role',
@@ -326,6 +328,21 @@ function openShowcasePreview(event: MouseEvent<HTMLElement>) {
   trigger?.click()
 }
 
+function experienceAnchor(projectSlug: string) {
+  return `experience-${projectSlug}`
+}
+
+function RelatedProjectLink({ projectSlug }: { projectSlug: string }) {
+  const project = completedArchive.find((item) => item.slug === projectSlug)
+  if (!project) return null
+
+  return (
+    <a href={`?project=${encodeURIComponent(project.slug)}`} className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-accent hover:underline">
+      {project.name} <Icon name="arrow" size={16} />
+    </a>
+  )
+}
+
 function Portfolio({ onProject }: { onProject: (index: number) => void }) {
   const experienceDialog = useRef<HTMLDialogElement>(null)
   return (
@@ -399,7 +416,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
               <h2 id="experience-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight">Experience<span className="text-accent">.</span></h2>
             </div>
             <ol className="ml-1.5 space-y-5 border-l border-[#c7a995] pl-5">
-              {experience.map((role) => <li key={role.company} className="relative before:absolute before:top-1.5 before:-left-[25px] before:size-2.5 before:rounded-full before:bg-accent">
+              {experience.map((role) => <li key={role.company} id={experienceAnchor(role.projectSlug)} tabIndex={-1} className="relative scroll-mt-32 rounded-md target:bg-[#f5dfd2] before:absolute before:top-1.5 before:-left-[25px] before:size-2.5 before:rounded-full before:bg-accent sm:scroll-mt-[85px]">
                 <p className="font-mono text-xs font-medium tracking-wider text-accent">{role.period}</p>
                 <h3 className="mt-1 text-lg font-extrabold">{role.title}</h3>
                 <p className="text-sm font-semibold text-muted">{role.company}</p>
@@ -413,6 +430,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                     {role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                   </ul>
                 </details>
+                <RelatedProjectLink projectSlug={role.projectSlug} />
               </li>)}
             </ol>
             <div className="border-t border-line pt-5 md:max-lg:border-t-0 md:max-lg:border-l md:max-lg:pt-0 md:max-lg:pl-6">
@@ -459,6 +477,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                 <p className="mt-3 text-sm leading-relaxed text-muted">{role.scope}</p>
                 <h4 className="mt-5 text-sm font-extrabold">Tools used in this role</h4>
                 <ul className="mt-2 flex flex-wrap gap-2">{role.stack.map((tool) => <li key={tool} className="rounded-md border border-line bg-[#f9f2e8] px-2.5 py-1 font-mono text-sm text-muted">{tool}</li>)}</ul>
+                <RelatedProjectLink projectSlug={role.projectSlug} />
               </div>
               <div className="p-5 sm:border-l sm:border-line sm:p-8">
                 <h4 className="text-sm font-extrabold">Key contributions</h4>
@@ -536,8 +555,17 @@ function ProjectLinks({ project }: { project: Project }) {
   ))
 }
 
+function RelatedExperienceLink({ role }: { role: (typeof experience)[number] }) {
+  return (
+    <a href={`?#${experienceAnchor(role.projectSlug)}`} className={`${secondary} text-ink`}>
+      Experience at {role.company} <Icon name="arrow" size={16} />
+    </a>
+  )
+}
+
 function ProjectPage({ project }: { project?: Project | PlaceholderProject }) {
   const details = project && !project.placeholder ? project : null
+  const role = experience.find((item) => item.projectSlug === project?.slug)
   return (
     <main id="main" className="mx-auto min-h-screen max-w-[1120px] px-5 py-8 sm:px-10 sm:py-12">
       <nav aria-label="Project navigation" className="flex flex-wrap items-center gap-x-6 border-b border-line pb-3 text-sm font-bold">
@@ -552,7 +580,10 @@ function ProjectPage({ project }: { project?: Project | PlaceholderProject }) {
               <h1 className="mt-3 font-editorial text-6xl leading-none tracking-tight sm:text-7xl">{project.name}<span className="text-accent">.</span></h1>
               <p className="mt-3 max-w-[45ch] text-base leading-relaxed text-muted">{project.description}</p>
               {details && <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">{details.stack.map((item) => <li key={item} className="rounded-md border border-line bg-[#f4efe7] px-2.5 py-1 font-mono text-sm text-muted">{item}</li>)}</ul>}
-              {details && (getRepositoryLink(details) || !!details.links?.length) && <div className="mt-5 flex flex-wrap gap-3"><ProjectLinks project={details} /></div>}
+              {details && (role || getRepositoryLink(details) || !!details.links?.length) && <div className="mt-5 flex flex-wrap gap-3">
+                {role && <RelatedExperienceLink role={role} />}
+                <ProjectLinks project={details} />
+              </div>}
             </div>
             {details ? <ProjectCarousel key={details.slug} project={details} /> : <PlaceholderArt />}
           </header>
@@ -596,6 +627,7 @@ function App() {
   }, [projectPage, projectSlug, viewingProjects])
   const activeProject = selected === null ? null : archiveProjects[selected]
   const activeDetails = activeProject && !activeProject.placeholder ? activeProject : null
+  const activeRole = experience.find((item) => item.projectSlug === activeProject?.slug)
 
   return (
     <>
@@ -621,6 +653,7 @@ function App() {
             </>}
             <div className="flex flex-wrap gap-3 border-t border-line pt-4 text-ink">
               <a href={`?project=${encodeURIComponent(activeProject.slug)}`} className={primary}>View project <Icon name="arrow" size={16} /></a>
+              {activeRole && <RelatedExperienceLink role={activeRole} />}
               {activeDetails && <ProjectLinks project={activeDetails} />}
             </div>
           </div>
