@@ -351,8 +351,8 @@ function ExperienceLogo({ role }: { role: (typeof experience)[number] }) {
   const [failed, setFailed] = useState(false)
 
   return (
-    <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-paper font-mono text-sm font-bold tracking-wider text-accent">
-      {failed ? role.logoInitials : <img src={role.logo} alt="" width={48} height={48} className="size-full object-contain" onError={() => setFailed(true)} />}
+    <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg border-2 border-muted bg-paper p-0.5 font-mono text-sm font-bold tracking-wider text-accent">
+      {failed ? role.logoInitials : <img src={role.logo} alt="" width={48} height={48} className="size-full rounded-sm object-contain" onError={() => setFailed(true)} />}
     </span>
   )
 }
