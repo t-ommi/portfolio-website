@@ -13,6 +13,11 @@ const experience = {
   title: 'Software Engineer',
   company: 'Studio North',
   summary: 'Built internal tools and customer-facing features with React, TypeScript, and PostgreSQL.',
+  highlights: [
+    'Replaced a spreadsheet-based support workflow with a searchable dashboard.',
+    'Built typed API endpoints and PostgreSQL queries for reporting and filtering.',
+    'Worked with designers to test keyboard navigation and document reusable UI components.',
+  ],
 }
 const resume = `Alex Morgan — Sample Résumé
 Software Engineer | Brooklyn, NY
@@ -184,6 +189,15 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                 <h3 className="mt-1 text-lg font-extrabold">{experience.title}</h3>
                 <p className="text-sm font-semibold text-muted">{experience.company}</p>
                 <p className="mt-2 max-w-[40ch] text-sm leading-relaxed text-muted">{experience.summary}</p>
+                <details className="group mt-1">
+                  <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-sm text-sm font-bold text-accent hover:underline [&::-webkit-details-marker]:hidden">
+                    Role details
+                    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m4 6 4 4 4-4" /></svg>
+                  </summary>
+                  <ul aria-label="Sample role contributions" className="mb-1 max-w-[45ch] list-disc space-y-2 pl-4 text-sm leading-relaxed text-muted marker:text-accent">
+                    {experience.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                  </ul>
+                </details>
               </li>
             </ol>
             <div className="border-t border-line pt-5 md:max-lg:border-t-0 md:max-lg:border-l md:max-lg:pt-0 md:max-lg:pl-6">
