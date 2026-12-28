@@ -3,7 +3,7 @@ import type { MouseEvent } from 'react'
 
 type Project = {
   placeholder?: false
-  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets' | 'portfolio-website'
+  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets' | 'portfolio-website' | 'natwest-compliance'
   name: string
   type: string
   theme: string
@@ -47,7 +47,21 @@ const archivePlaceholders: PlaceholderProject[] = [
   { slug: 'hacktheburgh', name: 'HacktheBurgh', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
   { slug: 'mable', name: 'MABLE', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
 ]
-const completedArchive = [...projects, portfolioProject]
+const natWestProject: Project = {
+  slug: 'natwest-compliance',
+  name: 'NatWest Compliance Automation',
+  type: 'ENGINEERING INTERNSHIP · 2026',
+  theme: 'lilac',
+  description: 'A full-stack platform built at NatWest Group to cross-check cloud architecture designs, Terraform infrastructure, and compliance control sheets.',
+  stack: ['React', 'Node.js', 'Python', 'AWS Lambda', 'API Gateway', 'S3', 'Terraform'],
+  challenge: 'Automate a manual compliance review that required finding infrastructure files and comparing them with architecture designs and control sheets.',
+  approach: 'Built a serverless Node.js backend to handle uploads and run the Python analysis asynchronously. The analysis scanned over 100 files to locate and parse Terraform configurations.',
+  details: {
+    focus: 'Built a React dashboard that grouped discrepancies by severity and generated downloadable PDF reports for audit and technical review.',
+    next: 'The previous manual review cycle took roughly three months of elapsed time. An automated run took under one minute.',
+  },
+}
+const completedArchive = [...projects, portfolioProject, natWestProject]
 const archiveProjects: (Project | PlaceholderProject)[] = [...completedArchive, ...archivePlaceholders]
 const archiveCount = archiveProjects.length
 
@@ -184,6 +198,11 @@ const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
     { title: 'Browse selected work', caption: 'The homepage pairs featured project cards with experience and technical skills.', rows: [['Projects', 'Featured grid'], ['Experience', 'Role details'], ['Navigation', 'Sticky header']] },
     { title: 'Explore a project', caption: 'Open a quick preview or go to a dedicated page for more context and an illustrated walkthrough.', rows: [['Preview', 'Further information'], ['Full page', 'View project'], ['Walkthrough', 'Image carousel']] },
     { title: 'Find contact details', caption: 'Download the CV or get in touch through the links on the homepage.', rows: [['CV', 'Download'], ['Profiles', 'GitHub and LinkedIn'], ['Contact', 'Email']] },
+  ],
+  'natwest-compliance': [
+    { title: 'Submit materials', caption: 'Submit architecture designs and control sheets for comparison with Terraform infrastructure.', rows: [['Architecture', 'Design documents'], ['Infrastructure', 'Terraform'], ['Requirements', 'Control sheets']] },
+    { title: 'Run automated checks', caption: 'The serverless backend starts the Python analysis, which finds and parses Terraform files automatically.', rows: [['Files scanned', '100+'], ['Analysis', 'Python'], ['Run time', 'Under one minute']] },
+    { title: 'Review findings', caption: 'The React dashboard groups discrepancies by severity and provides a downloadable PDF report.', rows: [['Dashboard', 'React'], ['Findings', 'By severity'], ['Export', 'PDF report']] },
   ],
 }
 
@@ -333,7 +352,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#c9d8b9] bg-[#e8efdf] px-3 py-1.5 font-mono text-xs font-medium text-[#304a2b]"><span aria-hidden="true" className="size-2 rounded-full bg-[#4f7844]" /> Open to opportunities</span>
-              <span className="inline-flex items-center gap-1.5 text-sm text-muted"><Icon name="pin" size={16} /> Southampton, UK · MEng 2027</span>
+              <span className="inline-flex items-center gap-1.5 text-sm text-muted"><Icon name="pin" size={16} /> Southampton, UK</span>
             </div>
           </div>
           <CodeWindow />
