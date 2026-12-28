@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 type Project = {
   placeholder?: false
-  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets'
+  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets' | 'portfolio-website'
   name: string
   type: string
   theme: string
@@ -22,6 +22,22 @@ const projects: Project[] = [
   { slug: 'endeavour-rockets', name: 'Endeavour Rockets Website', type: 'SOCIETY PROJECT · 2026–PRESENT', theme: 'lilac', description: 'A replacement full-stack website for Endeavour Rockets Society, currently in development.', stack: ['Next.js', 'Node.js', 'TypeScript', 'Sanity', 'Vercel'], challenge: 'Build a replacement site from scratch and incorporate feedback from society stakeholders before launch.', approach: 'Own backend and API development, Sanity content management integration, and production deployment preparation.', details: { focus: 'Lead a three-person team as Scrum Master, setting sprint priorities, assigning technical ownership, and running stakeholder demos.', next: 'The site is in development. Stakeholder feedback from demos informs each sprint ahead of launch.' } },
 ]
 
+const portfolioProject: Project = {
+  slug: 'portfolio-website',
+  name: 'Software Engineering Portfolio',
+  type: 'PERSONAL WEBSITE',
+  theme: 'peach',
+  description: 'This website brings together my software projects, engineering experience, résumé, and contact links.',
+  stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
+  challenge: 'Help recruiters quickly find the most relevant work while giving them a way to explore individual projects in more detail.',
+  approach: 'Pair a featured project grid with an archive, quick previews, and shareable project pages.',
+  details: {
+    focus: 'The site shares project data across views and reuses the same image carousel for featured cards, previews, and detail pages.',
+    next: 'The portfolio is available to browse now and runs without a backend.',
+  },
+  links: [{ label: 'Visit portfolio', url: './' }],
+}
+
 type PlaceholderProject = Pick<Project, 'name' | 'type' | 'description'> & { slug: string; placeholder: true }
 const pinpoint: PlaceholderProject = { slug: 'pinpoint', name: 'Pinpoint', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true }
 const archivePlaceholders: PlaceholderProject[] = [
@@ -30,7 +46,8 @@ const archivePlaceholders: PlaceholderProject[] = [
   { slug: 'hacktheburgh', name: 'HacktheBurgh', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
   { slug: 'mable', name: 'MABLE', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
 ]
-const archiveProjects: (Project | PlaceholderProject)[] = [...projects, ...archivePlaceholders]
+const completedArchive = [...projects, portfolioProject]
+const archiveProjects: (Project | PlaceholderProject)[] = [...completedArchive, ...archivePlaceholders]
 const archiveCount = archiveProjects.length
 
 const skills = ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS', 'React', 'Next.js', 'Node.js', 'Scikit-learn', 'NumPy', 'MongoDB', 'AWS', 'Git/GitHub', 'Docker', 'GNU/Linux', 'Jira', 'Vercel']
@@ -161,6 +178,11 @@ const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
     { title: 'Build the replacement site', caption: 'Develop the society’s website from scratch with Next.js, Node.js, and TypeScript.', rows: [['Frontend', 'Next.js'], ['Backend', 'Node.js'], ['Language', 'TypeScript']] },
     { title: 'Connect content and deployment', caption: 'Integrate Sanity for content management and prepare the site for deployment on Vercel.', rows: [['Content management', 'Sanity'], ['Deployment', 'Vercel'], ['Status', 'In development']] },
     { title: 'Run the sprint cycle', caption: 'Set priorities for the three-person team and take feedback from stakeholder demos into the next sprint.', rows: [['Team', '3 developers'], ['Role', 'Scrum Master'], ['Feedback', 'Stakeholder demos']] },
+  ],
+  'portfolio-website': [
+    { title: 'Browse selected work', caption: 'The homepage pairs featured project cards with experience and technical skills.', rows: [['Projects', 'Featured grid'], ['Experience', 'Role details'], ['Navigation', 'Sticky header']] },
+    { title: 'Explore a project', caption: 'Open a quick preview or go to a dedicated page for more context and an illustrated walkthrough.', rows: [['Preview', 'Further information'], ['Full page', 'View project'], ['Walkthrough', 'Image carousel']] },
+    { title: 'Find contact details', caption: 'Download the résumé or get in touch through the links on the homepage.', rows: [['Résumé', 'Download'], ['Profiles', 'GitHub and LinkedIn'], ['Contact', 'Email']] },
   ],
 }
 
@@ -445,7 +467,7 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
         <p className="mt-3 text-base text-muted">{archiveCount} projects, including EV routing, computer vision, and full-stack web development.</p>
       </header>
       <ul aria-label="All projects" className="divide-y divide-line border-b border-line">
-        {projects.map((project, i) => (
+        {completedArchive.map((project, i) => (
           <li key={project.name} className="grid gap-4 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5">
             <div className="w-full max-w-60 overflow-hidden rounded-md border border-line"><ProjectArt theme={project.theme} slide={projectSlides[project.slug][0]} /></div>
             <div>
@@ -465,7 +487,7 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
               <h2 className="mt-1 text-xl font-bold tracking-tight">{project.name}</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted">{project.description}</p>
             </div>
-            <ProjectActions project={project} onView={() => onProject(projects.length + i)} className="justify-self-start text-sm text-accent" />
+            <ProjectActions project={project} onView={() => onProject(completedArchive.length + i)} className="justify-self-start text-sm text-accent" />
           </li>
         ))}
       </ul>
