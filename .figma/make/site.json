@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Showcases a software engineer’s projects, skills, and experience in a polished portfolio designed to support job applications and attract employers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
