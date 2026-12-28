@@ -192,7 +192,7 @@ function ProjectArt({ theme, slide }: { theme: string; slide?: ProjectSlide }) {
   </svg>
 }
 
-function ProjectCarousel({ project }: { project: Project }) {
+function ProjectCarousel({ project, compact = false }: { project: Project; compact?: boolean }) {
   const [position, setPosition] = useState(0)
   const slides = projectSlides[project.slug]
   const slide = slides[position]
@@ -200,10 +200,10 @@ function ProjectCarousel({ project }: { project: Project }) {
   const control = 'grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-paper text-ink hover:border-ink hover:bg-white'
 
   return (
-    <figure aria-label={`${project.name} walkthrough`} className="min-w-0 overflow-hidden rounded-xl border border-line bg-[#f9f2e8]">
+    <figure aria-label={`${project.name} walkthrough`} className={`min-w-0 overflow-hidden border-line bg-[#f9f2e8] ${compact ? 'border-b' : 'rounded-xl border'}`}>
       <ProjectArt theme={project.theme} slide={slide} />
-      <figcaption className="border-t border-line px-4 py-3">
-        <div aria-live="polite" aria-atomic="true" className="min-h-24">
+      <figcaption className={`border-t border-line ${compact ? 'px-2 py-1' : 'px-4 py-3'}`}>
+        <div aria-live="polite" aria-atomic="true" className={compact ? 'sr-only' : 'min-h-24'}>
           <p className="font-mono text-xs font-medium tracking-wide text-accent">ILLUSTRATED WALKTHROUGH · {position + 1} / {slides.length}</p>
           <p className="mt-1 text-base font-extrabold">{slide.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-muted">{slide.caption}</p>
@@ -286,7 +286,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <p className="mt-3 text-base text-muted">A few projects across full-stack development, tooling, and product design.</p>
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
               {projects.slice(0, 3).map((project, i) => <article key={project.name} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
-                <div className="overflow-hidden border-b border-line"><ProjectArt theme={project.theme} /></div>
+                <ProjectCarousel project={project} compact />
                 <div className="flex flex-1 flex-col px-5 pt-4 pb-3">
                   <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
                   <h3 className="mt-1.5 text-2xl font-bold tracking-tight">{project.name}</h3>
