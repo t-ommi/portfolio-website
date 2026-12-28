@@ -62,6 +62,10 @@ ${projects.map((project) => `${project.name}: ${project.description}`).join('\n'
 SKILLS
 ${skills.join(', ')}
 `
+const profileLinks = [
+  { label: 'GitHub', url: 'https://github.com/t-ommi' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/tommy-cheung-b95464243cha' },
+]
 const resumeUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(resume)}`
 const resumeFile = 'alex-morgan-sample-resume.txt'
 
@@ -168,6 +172,11 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={resumeUrl} download={resumeFile} className={primary} aria-label="Download sample résumé">Download résumé <Icon name="download" /></a>
               <a href="#work" className={secondary}>View my work <Icon name="arrow" size={16} /></a>
+              {profileLinks.map(({ label, url }) => (
+                <a key={label} href={url} target="_blank" rel="noopener noreferrer" className={`${secondary} px-3`}>
+                  {label} <Icon name="up" size={16} /><span className="sr-only"> profile (opens in a new tab)</span>
+                </a>
+              ))}
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#c9d8b9] bg-[#e8efdf] px-3 py-1.5 font-mono text-xs font-medium text-[#304a2b]"><span aria-hidden="true" className="size-2 rounded-full bg-[#4f7844]" /> Open to opportunities</span>
