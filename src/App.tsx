@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { MouseEvent } from 'react'
 
 type Project = {
   placeholder?: false
@@ -286,7 +287,7 @@ function ProjectActions({ project, onView, className = '' }: { project: Project 
   const repository = project.placeholder ? null : getRepositoryLink(project)
   return (
     <div className={`flex flex-wrap items-center gap-x-4 ${className}`}>
-      <button type="button" onClick={onView} className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold hover:text-accent hover:underline" aria-label={`Further information: ${project.name}`}>
+      <button type="button" onClick={onView} aria-haspopup="dialog" className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold hover:text-accent hover:underline" aria-label={`Further information: ${project.name}`}>
         Further information <Icon name="up" size={16} />
       </button>
       {repository && (
@@ -296,6 +297,14 @@ function ProjectActions({ project, onView, className = '' }: { project: Project 
       )}
     </div>
   )
+}
+
+function openShowcasePreview(event: MouseEvent<HTMLElement>) {
+  if (event.target instanceof Element && event.target.closest('button, a')) return
+  if (window.getSelection()?.toString()) return
+  const trigger = event.currentTarget.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')
+  trigger?.focus({ preventScroll: true })
+  trigger?.click()
 }
 
 function Portfolio({ onProject }: { onProject: (index: number) => void }) {
@@ -338,13 +347,13 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <p className="mt-3 text-base text-muted">Featured projects in EV route planning and full-stack web development.</p>
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
               {projects.map((project, i) => project.slug === 'scene-recognition' ? (
-                <article key={pinpoint.slug} className="flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#aa998a] bg-paper p-6 text-center">
+                <article key={pinpoint.slug} onClick={openShowcasePreview} className="flex min-h-64 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#aa998a] bg-paper p-6 text-center transition hover:border-accent">
                   <p className="font-mono text-xs font-medium tracking-wider text-accent">FEATURED PROJECT</p>
                   <h3 className="mt-2 font-editorial text-3xl leading-none tracking-tight">{pinpoint.name}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{pinpoint.description}</p>
                   <ProjectActions project={pinpoint} onView={() => onProject(archiveProjects.indexOf(pinpoint))} className="mt-3 justify-center text-sm text-accent" />
                 </article>
-              ) : <article key={project.slug} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
+              ) : <article key={project.slug} onClick={openShowcasePreview} className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 <ProjectCarousel project={project} compact />
                 <div className="flex flex-1 flex-col px-5 pt-4 pb-3">
                   <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
@@ -573,7 +582,11 @@ function App() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
       {projectSlug !== null ? <ProjectPage project={projectPage} /> : viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} />}
-      <dialog ref={dialog} onClose={() => setSelected(null)} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+      <dialog ref={dialog} onClose={() => setSelected(null)} onClick={(event) => {
+        if (event.target !== event.currentTarget) return
+        const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect()
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) event.currentTarget.close()
+      }} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         {activeProject && <>
           <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7">
             <div><p className="font-mono text-xs font-semibold tracking-wider text-accent">{activeProject.type}</p><h2 id="project-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">{activeProject.name}</h2></div>
