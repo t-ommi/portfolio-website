@@ -10,14 +10,15 @@ type Project = {
   challenge: string
   approach: string
   repositoryUrl?: string
+  exampleRepositoryUrl?: string
   links?: { label: string; url: string }[]
   details: { focus: string; next: string }
 }
 
 const projects: Project[] = [
-  { slug: 'pulseboard', name: 'Pulseboard', type: 'FULL-STACK WEB APP', theme: 'peach', description: 'A real-time analytics dashboard that turns noisy event streams into clear, actionable insights.', stack: ['React', 'TypeScript', 'PostgreSQL'], challenge: 'Make a high-volume event feed easy to understand without burying the most useful signals.', approach: 'A typed API separates event ingestion from the dashboard. Aggregated queries power the charts, while the interface keeps time ranges and metrics in sync.', details: { focus: 'Charts and summary cards use the same time boundaries so a change in date range keeps their totals consistent.', next: 'Add a comparison with the previous period and label the time when data was last refreshed.' } },
-  { slug: 'merge-queue', name: 'Merge Queue', type: 'DEVELOPER TOOL', theme: 'green', description: 'A command-line tool for organizing pull requests and keeping busy release workflows predictable.', stack: ['Node.js', 'TypeScript', 'GitHub API'], challenge: 'Give developers a quick way to see which changes are ready without switching between multiple pull requests.', approach: 'The CLI groups pull requests by review and check status and presents the next action in a compact terminal view.', details: { focus: 'The CLI distinguishes missing checks from pending checks so an incomplete status is never shown as ready.', next: 'Add a JSON output mode so teams can use the same status summary in their own scripts.' } },
-  { slug: 'daymark', name: 'Daymark', type: 'PRODUCTIVITY APP', theme: 'lilac', description: 'A lightweight workspace for planning projects, tracking tasks, and making progress visible.', stack: ['Next.js', 'Tailwind CSS', 'Prisma'], challenge: 'Keep the simplicity of a personal to-do list while making the status of a whole project clear.', approach: 'A board groups tasks by stage. Shared components keep the experience consistent between the project overview and task details.', details: { focus: 'The task editor and board use the same stage values, so a moved task always appears in a valid column.', next: 'Add a list view for longer projects and a keyboard shortcut for creating tasks.' } },
+  { slug: 'pulseboard', name: 'Pulseboard', type: 'FULL-STACK WEB APP', theme: 'peach', description: 'A real-time analytics dashboard that turns noisy event streams into clear, actionable insights.', stack: ['React', 'TypeScript', 'PostgreSQL'], challenge: 'Make a high-volume event feed easy to understand without burying the most useful signals.', approach: 'A typed API separates event ingestion from the dashboard. Aggregated queries power the charts, while the interface keeps time ranges and metrics in sync.', exampleRepositoryUrl: 'https://github.com/metabase/metabase', details: { focus: 'Charts and summary cards use the same time boundaries so a change in date range keeps their totals consistent.', next: 'Add a comparison with the previous period and label the time when data was last refreshed.' } },
+  { slug: 'merge-queue', name: 'Merge Queue', type: 'DEVELOPER TOOL', theme: 'green', description: 'A command-line tool for organizing pull requests and keeping busy release workflows predictable.', stack: ['Node.js', 'TypeScript', 'GitHub API'], challenge: 'Give developers a quick way to see which changes are ready without switching between multiple pull requests.', approach: 'The CLI groups pull requests by review and check status and presents the next action in a compact terminal view.', exampleRepositoryUrl: 'https://github.com/cli/cli', details: { focus: 'The CLI distinguishes missing checks from pending checks so an incomplete status is never shown as ready.', next: 'Add a JSON output mode so teams can use the same status summary in their own scripts.' } },
+  { slug: 'daymark', name: 'Daymark', type: 'PRODUCTIVITY APP', theme: 'lilac', description: 'A lightweight workspace for planning projects, tracking tasks, and making progress visible.', stack: ['Next.js', 'Tailwind CSS', 'Prisma'], challenge: 'Keep the simplicity of a personal to-do list while making the status of a whole project clear.', approach: 'A board groups tasks by stage. Shared components keep the experience consistent between the project overview and task details.', exampleRepositoryUrl: 'https://github.com/kanboard/kanboard', details: { focus: 'The task editor and board use the same stage values, so a moved task always appears in a valid column.', next: 'Add a list view for longer projects and a keyboard shortcut for creating tasks.' } },
 ]
 
 const skills = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'CI/CD']
@@ -157,15 +158,22 @@ function ProjectArt({ theme }: { theme: string }) {
   </svg>
 }
 
+function getRepositoryLink(project: Project) {
+  if (project.repositoryUrl) return { label: 'GitHub repo', url: project.repositoryUrl }
+  if (project.exampleRepositoryUrl) return { label: 'Example GitHub repo', url: project.exampleRepositoryUrl }
+  return null
+}
+
 function ProjectActions({ project, onView, className = '' }: { project: Project; onView: () => void; className?: string }) {
+  const repository = getRepositoryLink(project)
   return (
     <div className={`flex flex-wrap items-center gap-x-4 ${className}`}>
       <button type="button" onClick={onView} className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold hover:text-accent hover:underline" aria-label={`View project: ${project.name}`}>
         View project <Icon name="up" size={16} />
       </button>
-      {project.repositoryUrl && (
-        <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">
-          GitHub repo <Icon name="up" size={16} /><span className="sr-only"> for {project.name} (opens in a new tab)</span>
+      {repository && (
+        <a href={repository.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">
+          {repository.label} <Icon name="up" size={16} /><span className="sr-only"> (opens in a new tab)</span>
         </a>
       )}
     </div>
@@ -344,8 +352,9 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
 }
 
 function ProjectLinks({ project }: { project: Project }) {
+  const repository = getRepositoryLink(project)
   const links = [
-    ...(project.repositoryUrl ? [{ label: 'GitHub repository', url: project.repositoryUrl }] : []),
+    ...(repository ? [repository] : []),
     ...(project.links ?? []),
   ]
   return links.map(({ label, url }) => (
@@ -370,7 +379,7 @@ function ProjectPage({ project }: { project?: Project }) {
               <h1 className="mt-3 font-editorial text-6xl leading-none tracking-tight sm:text-7xl">{project.name}<span className="text-accent">.</span></h1>
               <p className="mt-3 max-w-[45ch] text-base leading-relaxed text-muted">{project.description}</p>
               <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">{project.stack.map((item) => <li key={item} className="rounded-md border border-line bg-[#f4efe7] px-2.5 py-1 font-mono text-sm text-muted">{item}</li>)}</ul>
-              {(project.repositoryUrl || !!project.links?.length) && <div className="mt-5 flex flex-wrap gap-3"><ProjectLinks project={project} /></div>}
+              {(getRepositoryLink(project) || !!project.links?.length) && <div className="mt-5 flex flex-wrap gap-3"><ProjectLinks project={project} /></div>}
             </div>
             <div className="overflow-hidden rounded-xl border border-line"><ProjectArt theme={project.theme} /></div>
           </header>
