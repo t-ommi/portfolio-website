@@ -84,6 +84,14 @@ function Icon({ name, size = 18 }: { name: 'arrow' | 'up' | 'download' | 'pin' |
 const primary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-ink bg-orange px-5 text-sm font-bold text-ink shadow-[3px_3px_0_var(--color-ink)] transition hover:-translate-y-0.5 hover:shadow-[4px_5px_0_var(--color-ink)]'
 const secondary = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md border border-line bg-paper px-5 text-sm font-bold transition hover:border-ink hover:bg-white'
 
+function ProfileLinks() {
+  return profileLinks.map(({ label, url }) => (
+    <a key={label} href={url} target="_blank" rel="noopener noreferrer" className={`${secondary} px-3`}>
+      {label} <Icon name="up" size={16} /><span className="sr-only"> profile (opens in a new tab)</span>
+    </a>
+  ))
+}
+
 function CodeWindow() {
   return <div className="relative mx-auto w-full max-w-[488px] lg:ml-auto lg:mr-1">
     <div aria-hidden="true" className="absolute -inset-x-3 -inset-y-9 hidden bg-[radial-gradient(#d9d2c6_1px,transparent_1px)] [mask-image:linear-gradient(to_right,transparent,black_20%,black_85%,transparent)] [background-size:15px_15px] sm:block" />
@@ -171,11 +179,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <p className="mt-5 max-w-[490px] text-base leading-[1.65] text-muted sm:text-lg">I build accessible web apps, reliable backends, and tools that make developers’ lives easier. As a full-stack engineer, I enjoy taking messy problems and making them easier to solve.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={resumeUrl} download={resumeFile} className={primary} aria-label="Download sample résumé">Download résumé <Icon name="download" /></a>
-              {profileLinks.map(({ label, url }) => (
-                <a key={label} href={url} target="_blank" rel="noopener noreferrer" className={`${secondary} px-3`}>
-                  {label} <Icon name="up" size={16} /><span className="sr-only"> profile (opens in a new tab)</span>
-                </a>
-              ))}
+              <ProfileLinks />
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#c9d8b9] bg-[#e8efdf] px-3 py-1.5 font-mono text-xs font-medium text-[#304a2b]"><span aria-hidden="true" className="size-2 rounded-full bg-[#4f7844]" /> Open to opportunities</span>
@@ -252,7 +256,10 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
               <p className="mt-3 text-muted">I’m open to software engineering roles and would love to hear about your team.</p>
               <p className="mt-2 text-sm text-muted">Sample email: {email}</p>
             </div>
-            <a href={`mailto:${email}`} className={primary}><Icon name="mail" /> Email me <Icon name="up" size={16} /></a>
+            <div className="flex flex-wrap gap-3">
+              <a href={`mailto:${email}`} className={primary}><Icon name="mail" /> Email me <Icon name="up" size={16} /></a>
+              <ProfileLinks />
+            </div>
           </div>
         </section>
       </main>
