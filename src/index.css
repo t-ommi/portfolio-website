@@ -1,9 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400..800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
 @import 'tailwindcss';
 
 @theme {
   --font-sans: 'Manrope', sans-serif;
   --font-mono: 'DM Mono', monospace;
+  --font-editorial: 'Newsreader', Georgia, serif;
   --color-paper: #fbf8f2;
   --color-ink: #241e1c;
   --color-muted: #5e534d;

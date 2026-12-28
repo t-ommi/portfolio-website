@@ -9,6 +9,11 @@ const projects = [
 const skills = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'CI/CD']
 const navigation = [['Work', 'work'], ['About', 'about'], ['Experience', 'experience'], ['Contact', 'contact']]
 const email = 'alex.morgan@example.com'
+const experience = {
+  title: 'Software Engineer',
+  company: 'Studio North',
+  summary: 'Built internal tools and customer-facing features with React, TypeScript, and PostgreSQL.',
+}
 const resume = `Alex Morgan — Sample Résumé
 Software Engineer | Brooklyn, NY
 ${email}
@@ -17,8 +22,8 @@ PROFILE
 Full-stack engineer focused on accessible interfaces, reliable APIs, and developer tooling.
 
 EXPERIENCE (EXAMPLE)
-Software Engineer · Studio North
-Built internal tools and customer-facing features with React, TypeScript, and PostgreSQL.
+${experience.title} · ${experience.company}
+${experience.summary}
 
 SELECTED PROJECTS (EXAMPLES)
 ${projects.map((project) => `${project.name}: ${project.description}`).join('\n')}
@@ -26,6 +31,8 @@ ${projects.map((project) => `${project.name}: ${project.description}`).join('\n'
 SKILLS
 ${skills.join(', ')}
 `
+const resumeUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(resume)}`
+const resumeFile = 'alex-morgan-sample-resume.txt'
 
 function Icon({ name, size = 18 }: { name: 'arrow' | 'up' | 'download' | 'pin' | 'close' | 'mail'; size?: number }) {
   const paths = {
@@ -107,24 +114,16 @@ function ProjectArt({ theme }: { theme: string }) {
   </svg>
 }
 
-function App() {
-  const [selected, setSelected] = useState<number | null>(null)
-  const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    if (selected !== null && !dialog.current?.open) dialog.current?.showModal()
-  }, [selected])
-  const activeProject = selected === null ? null : projects[selected]
-
+function OriginalPortfolio({ onProject }: { onProject: (index: number) => void }) {
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-10 lg:px-[60px]">
           <a href="#main" className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-[#ffae91]">{'>_'}</span> Alex Morgan</a>
           <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between gap-x-3 sm:order-none sm:w-auto sm:gap-7">
             {navigation.map(([label, target]) => <a key={target} href={`#${target}`} className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">{label}</a>)}
           </nav>
-          <a href={`data:text/plain;charset=utf-8,${encodeURIComponent(resume)}`} download="alex-morgan-sample-resume.txt" className={`${secondary} min-h-11 px-3.5`} aria-label="Download sample résumé">Résumé <Icon name="download" size={16} /></a>
+          <a href={resumeUrl} download={resumeFile} className={`${secondary} min-h-11 px-3.5`} aria-label="Download sample résumé">Résumé <Icon name="download" size={16} /></a>
         </div>
       </header>
 
@@ -157,7 +156,7 @@ function App() {
                   <h3 className="mt-1.5 text-2xl font-bold tracking-tight">{project.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
                   <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-1.5 pt-4">{project.stack.map((item) => <li key={item} className="rounded border border-line bg-[#f4efe7] px-2 py-1 font-mono text-xs text-muted">{item}</li>)}</ul>
-                  <button type="button" onClick={() => setSelected(i)} className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start font-semibold hover:text-accent" aria-label={`View project: ${project.name}`}>View project <Icon name="up" size={16} /></button>
+                  <button type="button" onClick={() => onProject(i)} className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 self-start font-semibold hover:text-accent" aria-label={`View project: ${project.name}`}>View project <Icon name="up" size={16} /></button>
                 </div>
               </article>)}
             </div>
@@ -176,8 +175,8 @@ function App() {
             <h2 id="experience-title" className="mt-2 text-4xl font-extrabold tracking-[-.06em]">Where I’ve worked<span className="text-accent">.</span></h2>
             <div className="mt-5 rounded-xl border border-line bg-white p-5">
               <p className="font-mono text-xs font-semibold tracking-wider text-accent">EXAMPLE ROLE</p>
-              <h3 className="mt-2 text-xl font-bold">Software Engineer · Studio North</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">Built internal tools and customer-facing features with React, TypeScript, and PostgreSQL.</p>
+              <h3 className="mt-2 text-xl font-bold">{experience.title} · {experience.company}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{experience.summary}</p>
             </div>
           </section>
         </div>
@@ -197,7 +196,184 @@ function App() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-4 text-sm text-muted sm:px-10 lg:px-[60px]"><span>© {new Date().getFullYear()} Alex Morgan · Sample portfolio</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent">Back to top <Icon name="up" size={16} /></a></div>
       </footer>
+    </>
+  )
+}
 
+const editorialLabel = 'font-mono text-sm tracking-[.12em] uppercase text-[#303e99]'
+const editorialButton = 'inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#303e99] px-5 text-sm font-bold text-white transition hover:bg-[#232e78]'
+
+function EditorialPortfolio({ onProject }: { onProject: (index: number) => void }) {
+  return <div className="min-h-screen bg-[#f8f8f5] text-[#191c28]">
+    <div className="mx-auto max-w-[1232px] px-5 sm:px-10 lg:px-14">
+      <header className="flex flex-wrap items-center justify-between gap-x-5 border-b border-[#c7c8ce] py-3">
+        <a href="#main" className="inline-flex min-h-11 items-center gap-3 text-sm font-extrabold"><span className="grid size-8 place-items-center bg-[#303e99] font-editorial text-lg text-white">A</span> Alex Morgan</a>
+        <nav aria-label="Main navigation" className="order-3 flex w-full flex-wrap gap-x-5 sm:order-none sm:w-auto">
+          {[navigation[2], navigation[0], navigation[3]].map(([label, target]) => <a key={target} className="inline-flex min-h-11 items-center text-sm font-semibold hover:text-[#303e99]" href={`#${target}`}>{label}</a>)}
+        </nav>
+        <a href={resumeUrl} download={resumeFile} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#303e99] hover:underline" aria-label="Download sample résumé">Résumé <Icon name="download" size={16} /></a>
+      </header>
+      <main id="main">
+        <section aria-labelledby="editorial-intro" className="grid gap-9 border-b border-[#c7c8ce] pt-12 pb-11 md:grid-cols-[minmax(0,1fr)_minmax(240px,0.39fr)] md:items-end lg:pt-16 lg:pb-14">
+          <div>
+            <p className={editorialLabel}>Software engineer · Brooklyn, NY</p>
+            <h1 id="editorial-intro" className="mt-6 font-editorial text-[clamp(4rem,11vw,9.25rem)] leading-[.82] font-medium tracking-[-.065em]">Alex Morgan<span className="text-[#303e99]">.</span></h1>
+            <p className="mt-5 max-w-[45ch] text-lg leading-relaxed text-[#434655] sm:text-xl">I build web products from interface to database, with a focus on accessibility, reliable APIs, and developer tooling.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href={resumeUrl} download={resumeFile} className={editorialButton} aria-label="Download sample résumé">Download résumé <Icon name="download" size={17} /></a>
+              <a href="#experience" className="inline-flex min-h-12 items-center gap-2 text-sm font-bold text-[#303e99] hover:underline">View experience <Icon name="arrow" size={16} /></a>
+            </div>
+          </div>
+          <aside aria-label="Professional snapshot" className="border border-[#b3bcdf] bg-[#e9ecfb] p-5 md:p-6">
+            <div className="flex items-center justify-between border-b border-[#b3bcdf] pb-3"><span className={editorialLabel}>At a glance</span><span className="text-[#303e99]"><Icon name="up" size={17} /></span></div>
+            <dl className="mt-4 grid gap-4 text-sm">
+              {[['Focus', 'Full-stack engineering'], ['Core stack', 'React · TypeScript · SQL'], ['Availability', 'Open to new roles']].map(([term, definition]) => <div key={term}><dt className="text-[#434655]">{term}</dt><dd className="mt-1 font-bold">{definition}</dd></div>)}
+            </dl>
+          </aside>
+        </section>
+        <section id="experience" aria-labelledby="editorial-experience" className="grid gap-6 border-b border-[#c7c8ce] py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10">
+          <div><p className={editorialLabel}>01 / Career</p><h2 id="editorial-experience" className="mt-2 font-editorial text-5xl leading-none">Experience</h2></div>
+          <ol className="ml-2 border-l border-[#b3bcdf] pl-6">
+            <li className="relative before:absolute before:top-1.5 before:-left-[29px] before:size-2.5 before:rounded-full before:bg-[#303e99]">
+              <p className={editorialLabel}>Example role</p>
+              <h3 className="mt-1 text-xl font-extrabold">{experience.title} <span className="font-medium text-[#434655]">· {experience.company}</span></h3>
+              <p className="mt-2 text-base leading-relaxed text-[#434655]">{experience.summary}</p>
+              <ul aria-label="Technical skills" className="mt-4 flex flex-wrap gap-2">{skills.map((skill) => <li className="border border-[#c7c8ce] px-2.5 py-1 text-sm text-[#434655]" key={skill}>{skill}</li>)}</ul>
+            </li>
+          </ol>
+        </section>
+        <section id="work" aria-labelledby="editorial-work" className="py-10">
+          <p className={editorialLabel}>02 / Portfolio</p>
+          <h2 id="editorial-work" className="mt-2 font-editorial text-5xl leading-none">Selected projects</h2>
+          <div className="mt-5 border-t border-[#c7c8ce]">
+            {projects.map((project, index) => <article key={project.name} className="grid items-center gap-4 border-b border-[#c7c8ce] py-5 sm:grid-cols-[minmax(120px,168px)_1fr_auto] sm:gap-6">
+              <div className="max-w-65 overflow-hidden border border-[#c7c8ce]"><ProjectArt theme={project.theme} /></div>
+              <div><p className={editorialLabel}>{project.type}</p><h3 className="mt-1 font-editorial text-3xl">{project.name}</h3><p className="text-sm leading-relaxed text-[#434655]">{project.description}</p></div>
+              <button onClick={() => onProject(index)} type="button" className="inline-flex min-h-11 cursor-pointer items-center gap-2 justify-self-start text-sm font-bold text-[#303e99] hover:underline" aria-label={`Read project: ${project.name}`}>Read project <Icon name="up" size={16} /></button>
+            </article>)}
+          </div>
+        </section>
+        <section id="contact" aria-labelledby="editorial-contact" className="flex flex-wrap items-end justify-between gap-5 border-y border-[#c7c8ce] py-8">
+          <div><p className={editorialLabel}>03 / Contact</p><h2 id="editorial-contact" className="mt-2 font-editorial text-5xl leading-none">Let’s connect.</h2><p className="mt-2 text-sm text-[#434655]">Sample email: {email}</p></div>
+          <a href={`mailto:${email}`} className={editorialButton}>Email me <Icon name="up" size={16} /></a>
+        </section>
+      </main>
+      <footer className="flex flex-wrap items-center justify-between gap-x-5 py-4 text-sm text-[#434655]"><span>Alex Morgan · Sample portfolio</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 font-bold text-[#303e99] hover:underline">Back to top <Icon name="up" size={16} /></a></footer>
+    </div>
+  </div>
+}
+
+const technicalNotes = [
+  { flow: ['Event stream', 'Typed API', 'Dashboard'], tradeoff: 'Aggregating on the server keeps queries and chart logic consistent, but it reduces flexibility for exploring raw events in the browser.', lesson: 'Define time windows and bucket boundaries in one place so charts and headline totals tell the same story.', slug: 'pulseboard' },
+  { flow: ['GitHub API', 'Status rules', 'CLI output'], tradeoff: 'Prioritizing a single summary view makes triage faster, but detailed check logs are still best read in GitHub.', lesson: 'Treat missing and pending checks as separate states so an incomplete response never looks like an approval.', slug: 'merge-queue' },
+  { flow: ['Task form', 'Prisma model', 'Project board'], tradeoff: 'A small set of shared stages makes the board easier to scan, but offers less flexibility than customizable workflows.', lesson: 'Use the same stage values in the data model and the UI so moving a task cannot leave it outside the board.', slug: 'daymark' },
+]
+const techLabel = 'font-mono text-sm tracking-[.11em] uppercase text-[#96f0d0]'
+const techButton = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-[#96f0d0] px-5 text-sm font-extrabold text-[#0c211c] transition hover:bg-[#c4fae7]'
+
+function Blueprint() {
+  return <div className="overflow-hidden rounded-xl border border-[#31463f] bg-[#101f1c]">
+    <div className="flex items-center justify-between gap-2 border-b border-[#31463f] px-4 py-3 font-mono text-sm text-[#b8cbc4]"><span>system-map.svg</span><span className="text-[#96f0d0]">FIG. 01</span></div>
+    <svg aria-hidden="true" viewBox="0 0 460 235" className="block w-full" fill="none">
+      <defs><pattern id="blueprint-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" stroke="#293e37" /></pattern></defs>
+      <path fill="url(#blueprint-grid)" d="M0 0h460v235H0z" />
+      <g stroke="#72cbb1" strokeWidth="1.4">
+        <path d="M230 72v24M230 140v25M89 165v-47h67m148 0h67v47" /><path d="m225 91 5 5 5-5m-10 69 5 5 5-5m-84-52 5 5-5 5m215 37 5 5 5-5m-292 0 5 5 5-5" />
+      </g>
+      <g stroke="#5f9d8c" fill="#142a24"><rect x="156" y="28" width="148" height="44" rx="5" /><rect x="156" y="96" width="148" height="44" rx="5" /><rect x="23" y="165" width="132" height="39" rx="5" /><rect x="168" y="165" width="124" height="39" rx="5" /><rect x="305" y="165" width="132" height="39" rx="5" /></g>
+      <g fill="#bef3e0" textAnchor="middle" fontFamily="monospace" fontSize="13"><text x="230" y="55">Product problem</text><text x="230" y="123">System design</text><text x="89" y="190">Interfaces</text><text x="230" y="190">APIs</text><text x="371" y="190">Data models</text></g>
+    </svg>
+    <div className="border-t border-[#31463f] px-4 py-3 font-mono text-sm text-[#b8cbc4]">Problem → architecture → implementation</div>
+  </div>
+}
+
+function EngineeringPortfolio() {
+  return <div className="min-h-screen bg-[#101816] text-[#eaf5f0]">
+    <div className="mx-auto max-w-[1232px] px-5 sm:px-10 lg:px-14">
+      <header className="flex flex-wrap items-center justify-between gap-x-5 border-b border-[#31463f] py-3 font-mono">
+        <a href="#main" className="inline-flex min-h-11 items-center gap-3 text-sm font-bold"><span className="grid size-8 place-items-center rounded border border-[#45785f] bg-[#172c24] text-[#96f0d0]">{'>_'}</span> alex.morgan</a>
+        <nav aria-label="Main navigation" className="order-3 flex w-full flex-wrap gap-x-5 sm:order-none sm:w-auto">
+          {[['Case studies', 'work'], ['Background', 'experience'], ['Contact', 'contact']].map(([label, target]) => <a key={target} href={`#${target}`} className="inline-flex min-h-11 items-center text-sm text-[#b8cbc4] hover:text-[#96f0d0]">{label}</a>)}
+        </nav>
+        <a href={resumeUrl} download={resumeFile} className="inline-flex min-h-11 items-center gap-2 text-sm text-[#96f0d0] hover:underline" aria-label="Download sample résumé">Résumé <Icon name="download" size={16} /></a>
+      </header>
+      <main id="main">
+        <section aria-labelledby="engineering-intro" className="grid gap-8 border-b border-[#31463f] py-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center lg:gap-14 lg:py-16">
+          <div>
+            <p className={techLabel}>Alex Morgan / Software engineer</p>
+            <h1 id="engineering-intro" className="mt-4 text-[clamp(2.65rem,6vw,5rem)] leading-[.99] font-extrabold tracking-[-.07em]">How I build <span className="block text-[#96f0d0]">software.</span></h1>
+            <p className="mt-5 max-w-[43ch] text-base leading-relaxed text-[#b8cbc4] sm:text-lg">A technical look at three projects: the problems they solve, how they’re built, and what I’d carry into the next one.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-4"><a href="#work" className={techButton}>Explore case studies <Icon name="arrow" /></a><span className="flex items-center gap-2 font-mono text-sm text-[#b8cbc4]"><span aria-hidden="true" className="size-2 rounded-full bg-[#96f0d0]" /> Open to work</span></div>
+          </div>
+          <Blueprint />
+        </section>
+        <section id="work" aria-labelledby="case-study-title" className="grid gap-8 border-b border-[#31463f] py-10 md:grid-cols-[185px_minmax(0,1fr)] lg:gap-12">
+          <nav aria-labelledby="case-study-title" className="self-start md:sticky md:top-6">
+            <h2 id="case-study-title" className={techLabel}>Case studies</h2>
+            <ol className="mt-3 border-l border-[#31463f]">
+              {projects.map((project, index) => <li key={project.name}><a href={`#${technicalNotes[index].slug}`} className="flex min-h-11 items-center gap-3 border-l border-transparent px-3 text-sm font-semibold text-[#b8cbc4] hover:border-[#96f0d0] hover:bg-[#182822] hover:text-[#96f0d0]"><span className="font-mono text-[#96f0d0]">0{index + 1}</span>{project.name}</a></li>)}
+            </ol>
+          </nav>
+          <div className="space-y-5">
+            {projects.map((project, index) => {
+              const notes = technicalNotes[index]
+              return <article key={notes.slug} id={notes.slug} className="scroll-mt-5 rounded-xl border border-[#31463f] bg-[#15211e] p-5 target:border-[#96f0d0] sm:p-7" aria-labelledby={`${notes.slug}-title`}>
+                <p className={techLabel}>0{index + 1} / {project.type}</p>
+                <h3 id={`${notes.slug}-title`} className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{project.name}</h3>
+                <p className="mt-2 text-base leading-relaxed text-[#b8cbc4]">{project.description}</p>
+                <ol aria-label="Architecture flow" className="mt-5 grid gap-2 font-mono text-sm sm:grid-cols-3">{notes.flow.map((step, i) => <li key={step} className="flex items-center gap-2 rounded-md border border-[#3c5c51] bg-[#101816] px-3 py-2 text-[#96f0d0]"><span aria-hidden="true">{i === 0 ? '01' : '→'}</span>{step}</li>)}</ol>
+                <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {[['Problem', project.challenge], ['Architecture', project.approach], ['Trade-off', notes.tradeoff], ['Lesson', notes.lesson]].map(([term, definition]) => <div key={term}><dt className="font-mono text-sm font-medium text-[#96f0d0]">{term}</dt><dd className="mt-1 text-sm leading-relaxed text-[#b8cbc4]">{definition}</dd></div>)}
+                </dl>
+                <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2">{project.stack.map((item) => <li key={item} className="rounded border border-[#3c5c51] px-2 py-1 font-mono text-xs text-[#d8e9e2]">{item}</li>)}</ul>
+              </article>
+            })}
+          </div>
+        </section>
+        <div className="grid gap-7 border-b border-[#31463f] py-10 md:grid-cols-2">
+          <section id="experience" aria-labelledby="eng-experience"><p className={techLabel}>Background / Example role</p><h2 id="eng-experience" className="mt-2 text-2xl font-extrabold">{experience.title} · {experience.company}</h2><p className="mt-2 text-sm leading-relaxed text-[#b8cbc4]">{experience.summary}</p><p className="mt-3 font-mono text-sm leading-relaxed text-[#96f0d0]">{skills.join(' · ')}</p></section>
+          <section id="contact" aria-labelledby="eng-contact"><p className={techLabel}>Contact</p><h2 id="eng-contact" className="mt-2 text-2xl font-extrabold">Let’s talk engineering.</h2><p className="mt-2 text-sm text-[#b8cbc4]">Sample email: {email}</p><a href={`mailto:${email}`} className={`${techButton} mt-4`}>Email me <Icon name="up" size={16} /></a></section>
+        </div>
+      </main>
+      <footer className="flex flex-wrap items-center justify-between gap-x-5 py-4 font-mono text-sm text-[#b8cbc4]"><span>Alex Morgan · Sample portfolio</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 text-[#96f0d0] hover:underline">Back to top <Icon name="up" size={16} /></a></footer>
+    </div>
+  </div>
+}
+
+const variants = [
+  { id: 'original', label: 'Original' },
+  { id: 'editorial', label: 'Editorial résumé' },
+  { id: 'engineering', label: 'Engineering case studies' },
+]
+
+function App() {
+  const [selected, setSelected] = useState<number | null>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    if (selected !== null && !dialog.current?.open) dialog.current?.showModal()
+  }, [selected])
+  const activeProject = selected === null ? null : projects[selected]
+  const currentUrl = new URL(window.location.href)
+  const variant = variants.find((option) => option.id === currentUrl.searchParams.get('view'))?.id ?? 'original'
+
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
+      <nav aria-label="Portfolio design options" className="border-b border-[#383e49] bg-[#1d222d] text-[#f3f5fa]">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-4 px-4 py-1.5 sm:px-10 lg:px-[60px]">
+          <span className="font-mono text-sm tracking-wide text-[#d3d9e3]">Design options</span>
+          <div className="flex flex-wrap gap-1">
+            {variants.map((option) => {
+              const url = new URL(currentUrl)
+              url.hash = ''
+              if (option.id === 'original') url.searchParams.delete('view')
+              else url.searchParams.set('view', option.id)
+              return <a key={option.id} href={`${url.pathname}${url.search}`} aria-current={variant === option.id ? 'page' : undefined} className={`inline-flex min-h-11 items-center rounded-md px-2.5 text-sm font-bold transition sm:px-3.5 ${variant === option.id ? 'bg-[#eff2f8] text-[#1d222d]' : 'hover:bg-[#343d4d]'}`}>{option.label}</a>
+            })}
+          </div>
+        </div>
+      </nav>
+      {variant === 'editorial' ? <EditorialPortfolio onProject={setSelected} /> : variant === 'engineering' ? <EngineeringPortfolio /> : <OriginalPortfolio onProject={setSelected} />}
       <dialog ref={dialog} onClose={() => setSelected(null)} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         {activeProject && <>
           <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7">
