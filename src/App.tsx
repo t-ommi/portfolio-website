@@ -68,7 +68,7 @@ const archiveProjects: (Project | PlaceholderProject)[] = [...completedArchive, 
 const archiveCount = archiveProjects.length
 
 const skills = ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS', 'React', 'Next.js', 'Node.js', 'Scikit-learn', 'NumPy', 'MongoDB', 'AWS', 'Git/GitHub', 'Docker', 'GNU/Linux', 'Jira', 'Vercel']
-const navigation = [['Work', 'work'], ['Experience', 'experience'], ['Contact', 'contact']]
+const navigation = [['Projects', 'work'], ['Experience', 'experience'], ['Contact', 'contact']]
 const name = 'Tommy Cheung'
 const email = 'important+application@t-cheung.com'
 const profile = 'I’m studying Computer Science with Artificial Intelligence at the University of Southampton. I’ve built full-stack tools for cloud compliance and worked on projects in EV routing and computer vision.'
