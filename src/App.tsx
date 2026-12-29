@@ -461,14 +461,14 @@ function ProfileLinks() {
 }
 
 function CodeWindow() {
-  return <div className="relative mx-auto w-full max-w-[488px] lg:ml-auto lg:mr-1">
+  return <div className="relative mx-auto w-full max-w-[488px] lg:mr-3 lg:ml-auto lg:max-w-none">
     <div aria-hidden="true" className="absolute -inset-x-3 -inset-y-9 hidden bg-[radial-gradient(#d9d2c6_1px,transparent_1px)] [mask-image:linear-gradient(to_right,transparent,black_20%,black_85%,transparent)] [background-size:15px_15px] sm:block" />
     <div className="relative overflow-hidden rounded-xl border border-[#35322f] bg-[#221f1e] font-mono text-[#f9eee4] shadow-[7px_8px_0_#e4d9ca]">
       <div className="flex h-11 items-center gap-2 border-b border-[#514843] bg-[#302a27] px-4 text-xs">
         {['#ff835f', '#ffd17c', '#a9c495'].map((color) => <span key={color} className="size-2.5 rounded-full" style={{ background: color }} />)}
         <span className="ml-auto text-[#ddd0c7]">tommy.ts</span>
       </div>
-      <div className="overflow-x-auto py-5 text-xs leading-[2] sm:text-sm sm:leading-[1.95]">
+      <div className="overflow-x-auto py-5 text-xs leading-[2] sm:text-sm sm:leading-[1.95] wide:py-7 wide:text-base">
         {[
           <><span className="text-[#f5a182]">const</span> developer = {'{'}</>,
           <>  name: <span className="text-[#c4dbad]">'{name}'</span>,</>,
