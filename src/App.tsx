@@ -12,7 +12,7 @@ import radarDemoPoster from './assets/research-radar/demo-poster.webp'
 
 type Project = {
   placeholder?: false
-  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets' | 'portfolio-website' | 'hacktheburgh'
+  slug: 'ev-charging-recommender' | 'scene-recognition' | 'endeavour-rockets' | 'portfolio-website' | 'hacktheburgh' | 'pinpoint'
   name: string
   type: string
   theme: string
@@ -146,15 +146,70 @@ const researchRadar: Project = {
 
 type PlaceholderProject = Pick<Project, 'name' | 'type' | 'description'> & { slug: string; placeholder: true; note?: string }
 const privateProjectNote = 'Implementation details and source code aren’t available publicly.'
-const pinpoint: PlaceholderProject = { slug: 'pinpoint', name: 'Pinpoint', type: 'FULL-STACK WEB PROJECT', description: 'A full-stack website where users can give feedback on a website’s interface and user experience.', placeholder: true }
+const pinpoint: Project = {
+  slug: 'pinpoint',
+  name: 'Pinpoint',
+  type: 'PERSONAL PROJECT · 2026',
+  theme: 'green',
+  description: 'A full-stack website where users can give feedback on a website’s interface and user experience.',
+  stack: ['Next.js', 'TypeScript', 'Auth.js', 'Prisma', 'PostgreSQL', 'Vercel'],
+  challenge: 'Feedback on a website’s interface is easiest to act on when it points to the exact part of the page it’s about. Pinpoint lets clients and testers leave feedback directly on a live site, so designers and developers can see what each comment refers to.',
+  approach: 'I built Pinpoint on my own. It has a Next.js app for the dashboard, API, and review workspace, plus a widget that site owners add with a single script tag. Both share an annotation package.',
+  repositoryUrl: 'https://github.com/t-ommi/Pinpoint',
+  links: [{ label: 'Try the demo', url: 'https://pinpoint.t-cheung.com/' }],
+  details: {
+    focus: 'Reviewers can pin a comment to an element, lasso an area of the page, draw arrows, and group several selections into one piece of feedback.',
+    next: 'The first version is live. A browser extension is the next major item on the roadmap. It would let reviewers annotate sites that haven’t installed the widget.',
+  },
+  sections: [
+    {
+      heading: 'What it does',
+      wide: true,
+      intro: 'Reviewers turn on review mode on a live website, mark what they want to comment on, and write their feedback. Each comment stays attached to the part of the page it refers to.',
+      items: [
+        { title: 'Pin an element', text: 'Click any element on the page, such as a button or a heading, to leave a comment pinned to it.' },
+        { title: 'Lasso an area', text: 'Draw a freehand outline around part of the page when the feedback covers more than one element.' },
+        { title: 'Draw arrows', text: 'Add arrows to point at exactly what the comment is about.' },
+        { title: 'Group selections', text: 'Combine several pins, areas, and arrows into a single piece of feedback. Each one is numbered on the page.' },
+        { title: 'Triage', text: 'Each piece of feedback has a category, such as Bug, Design, or Accessibility, and a status of Open, In progress, or Resolved. The team can reply in a thread.' },
+      ],
+    },
+    {
+      heading: 'Who it’s for',
+      items: [
+        { title: 'Reviewers', text: 'Clients and testers leave feedback on the site.' },
+        { title: 'Project teams', text: 'Designers and developers read and triage the feedback in the dashboard.' },
+        { title: 'Roles', text: 'Each project has an Owner, Members, and Reviewers. The Owner invites people by sharing an invite link.' },
+      ],
+    },
+    {
+      heading: 'How it works',
+      wide: true,
+      intro: 'I designed and built all of Pinpoint myself.',
+      items: [
+        { title: '01 · Widget', text: 'Site owners paste one script tag into their pages. The widget only runs on origins the project allows, and the build fails if the bundle exceeds 150 KB gzipped.' },
+        { title: '02 · Review workspace', text: 'The dashboard can show the site next to its feedback list, with desktop, tablet, and mobile sizes. If a site doesn’t allow itself to be embedded, the dashboard offers to open it in a new tab, where the widget still works.' },
+        { title: '03 · Anchoring', text: 'Each comment records several clues about its element, including a CSS selector, stable attributes, and a text excerpt. When the page changes, Pinpoint only reattaches a comment if exactly one element matches. Otherwise, it marks the comment as unlocated instead of guessing.' },
+        { title: '04 · Data and hosting', text: 'Auth.js handles sign-in, and Prisma stores data in PostgreSQL on Neon. The app is deployed on Vercel, and database migrations run before each new version is built.' },
+      ],
+    },
+    {
+      heading: 'Testing',
+      intro: 'The project has unit and property-based tests with Vitest and fast-check, database tests against a separate database, and a Playwright acceptance suite that includes accessibility checks with axe.',
+    },
+    {
+      heading: 'Planned next',
+      intro: 'The roadmap includes a Chrome and Edge extension for sites without the widget, real-time updates to replace polling, email invites and password resets, and GitHub and Jira integrations.',
+    },
+  ],
+}
 const archivePlaceholders: PlaceholderProject[] = [
-  pinpoint,
   { slug: 'natwest-compliance', name: 'NatWest Compliance Automation', type: 'ENGINEERING INTERNSHIP · 2026', description: 'Worked on automating part of a cloud compliance review process during my engineering internship at NatWest Group.', placeholder: true, note: privateProjectNote },
   { slug: 'dywidag', name: 'DYWIDAG', type: 'PRIVATE PROJECT', description: privateProjectNote, placeholder: true, note: privateProjectNote },
   { slug: 'mable', name: 'MABLE', type: 'COMING SOON', description: 'Project details coming soon.', placeholder: true },
 ]
 const selectedWork = [projects[0], pinpoint, researchRadar]
-const completedArchive = [...projects, researchRadar, portfolioProject]
+const completedArchive = [...projects, pinpoint, researchRadar, portfolioProject]
 const archiveProjects: (Project | PlaceholderProject)[] = [...completedArchive, ...archivePlaceholders]
 const archiveCount = archiveProjects.length
 
@@ -285,6 +340,11 @@ const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
     { title: 'Browse selected work', caption: 'The homepage pairs featured project cards with experience and technical skills.', rows: [['Projects', 'Featured grid'], ['Experience', 'Role details'], ['Navigation', 'Sticky header']] },
     { title: 'Explore a project', caption: 'Open a quick preview or go to a dedicated page for more context and an illustrated walkthrough.', rows: [['Preview', 'Further information'], ['Full page', 'View project'], ['Walkthrough', 'Image carousel']] },
     { title: 'Find contact details', caption: 'Download the CV or get in touch through the links on the homepage.', rows: [['CV', 'Download'], ['Profiles', 'GitHub and LinkedIn'], ['Contact', 'Email']] },
+  ],
+  'pinpoint': [
+    { title: 'Install the widget', caption: 'Site owners add one script tag to their pages and list the origins where the widget is allowed to run.', rows: [['Install', 'One script tag'], ['Access', 'Allowed origins'], ['Bundle limit', '150 KB gzipped']] },
+    { title: 'Mark up the page', caption: 'Reviewers pin comments to elements, lasso areas, draw arrows, and group several selections into one piece of feedback.', rows: [['Element', 'Click to pin'], ['Area', 'Freehand lasso'], ['Markup', 'Arrows and groups']] },
+    { title: 'Triage the feedback', caption: 'Designers and developers sort feedback by category and status in the dashboard and reply in threads.', rows: [['Status', 'Open → Resolved'], ['Categories', 'Bug, Design, and more'], ['Roles', 'Owner, Member, Reviewer']] },
   ],
   'hacktheburgh': [
     { title: 'Research topic network', caption: 'The eight largest topics. Colour shows how crowded each topic is compared with its usual share of papers, and dashed rings mark topics predicted to grow.', image: { src: radarNetworkImage, alt: 'ResearchRadar topic network showing eight research topics connected by shared citations, with Deep learning and LLM forecasting and Crypto, COVID and spillovers highlighted as crowded.' } },

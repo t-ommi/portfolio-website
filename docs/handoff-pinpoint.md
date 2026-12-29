@@ -1,6 +1,6 @@
 # Handoff: Pinpoint project write-up
 
-Use this file to continue the portfolio content work in a new thread. Start by asking the user the questions in "Questions for the user". Don't write Pinpoint content until they answer.
+Use this file to continue the portfolio content work in a new thread. The Pinpoint write-up is in place. See "Still open" below for follow-up questions.
 
 ## About the user and the site
 
@@ -41,20 +41,17 @@ All portfolio content is in `src/App.tsx`:
 
 ## Current Pinpoint entry
 
-- Name: Pinpoint
-- Type: `FULL-STACK WEB PROJECT`
-- Description: "A full-stack website where users can give feedback on a website’s interface and user experience."
-- Nothing else has been confirmed yet.
+Pinpoint is now a full `Project` (theme `green`, type `PERSONAL PROJECT · 2026`) with illustrated slides, featured in `selectedWork` and listed in `completedArchive`.
 
-## Questions for the user
+Confirmed by Tommy: reviewers can pin comments to elements, lasso areas, draw arrows, and group selections. Clients and testers leave feedback, and designers and developers read it. It's a personal project he built entirely himself. Repo: https://github.com/t-ommi/Pinpoint. Demo: https://pinpoint.t-cheung.com/
 
-1. **What it does:** How does someone leave feedback on a website's interface? For example, do they click part of the page and leave a pinned comment, or fill in a form?
-2. **Who uses it:** Who leaves the feedback, and who reads it, such as designers, developers, or clients?
-3. **Context and team:** Was it a personal project, coursework, a hackathon, or a team project? Who was on the team, what did each person do, and which parts did Tommy build? Ask for the year and teammates' GitHub links.
-4. **Tech stack:** What did you use for the frontend, backend, database, authentication, and hosting?
-5. **Key decisions:** Which technical choices were Tommy's, and why?
-6. **Outcome:** What was finished, how was it used, and what feedback or results did it get? What would he improve with more time?
-7. **Links and media:** Is there a live demo URL and a repository? Can he share screenshots or a short recording?
+Taken from the repo (README, `docs/deployment.md`, `docs/roadmap.md`, Prisma schema): the stack (Next.js 16, Auth.js, Prisma, Neon PostgreSQL, Vercel, esbuild widget), roles, categories and statuses, anchoring, testing, and the roadmap. The year (2026) comes from the commit dates.
+
+Still open. Tommy skipped these questions, so the sections are left out:
+- **Key decisions:** which choices were his, and why.
+- **Outcome:** who has used it, any feedback it received, and what he'd improve with more time.
+- **Media:** screenshots or a recording for slides and a video.
+- **AI tooling:** the repo uses Kiro specs and has 3 "Kiro Agent" commits. Ask whether he wants this mentioned.
 
 ## Other open work
 
