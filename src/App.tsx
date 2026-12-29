@@ -30,8 +30,147 @@ type Project = {
 }
 
 const projects: Project[] = [
-  { slug: 'ev-charging-recommender', name: 'EV Charging Recommender System', type: 'INDIVIDUAL PROJECT · 2025–2026', theme: 'peach', description: 'A conversational system for planning UK electric vehicle routes around charging constraints and driver preferences.', stack: ['Python', 'OSRM', 'OpenChargeMap', 'OpenStreetMap'], challenge: 'Find feasible charging stops without sacrificing user priorities like cost, charging time, or route deviation.', approach: 'Built a depth-first search routing algorithm in Python that detects critical battery states and queries up to 50 candidate charging locations per search.', details: { focus: 'Applied constraints on charge, plug type, speed, price, amenities, and deviation, then retained Pareto-efficient routes across distance, cost, stop time, and number of stops.', next: 'Across 100 simulated runs, the preference model reached an RMSE of 0.1231, about 7.2% lower than the OEPE benchmark of 0.1327.' } },
-  { slug: 'scene-recognition', name: 'Scene & Image Recognition', type: 'GROUP COURSEWORK · 2025', theme: 'green', description: 'A computer vision project comparing classical image classifiers and transfer learning across 15 scene classes.', stack: ['Python', 'k-NN', 'ViT-B/16'], challenge: 'Classify scenes consistently and measure how much richer image representations improve results over simple baselines.', approach: 'Implemented a tiny-image k-nearest neighbour classifier using normalised 16×16 images and cosine similarity. With k = 5, it achieved 22.1% mean accuracy under five-fold cross-validation.', details: { focus: 'Built a preprocessing and feature-extraction pipeline using centre cropping, resizing, mean-intensity normalisation, and L2-normalised feature vectors.', next: 'The final ViT-B/16 model achieved 90.0% validation accuracy, 25.3 percentage points above the Bag-of-Visual-Words baseline.' } },
+  {
+    slug: 'ev-charging-recommender',
+    name: 'EV Charging Recommender System',
+    type: 'INDIVIDUAL PROJECT · 2025–2026',
+    theme: 'peach',
+    description: 'A route planner that finds feasible UK electric vehicle charging routes and learns which trade-offs each driver prefers from the routes they choose.',
+    stack: ['Python', 'MongoDB', 'OSRM', 'OpenChargeMap', 'OpenStreetMap', 'NumPy', 'pandas'],
+    challenge: 'Most EV route planners only offer generic options such as fastest or shortest. Drivers weigh cost, charging time, distance, and number of stops differently, and a new user has no history to learn from.',
+    approach: 'Built a depth-first search that generates feasible charging routes under battery, connector, and amenity constraints, keeps the Pareto-efficient ones, and then learns the driver’s preferences from the routes they pick.',
+    repositoryUrl: 'https://github.com/t-ommi/EV-Charging-Recommender-System',
+    details: { focus: 'Each route is scored on total distance, charging cost, charging time, and number of stops. An ensemble of 1,000 candidate preference vectors is rewarded or penalised depending on how highly it ranked the route the driver chose.', next: 'Across 100 simulated runs, the preference model reached an RMSE of 0.1231, about 7.2% lower than the OEPE benchmark of 0.1327.' },
+    sections: [
+      {
+        heading: 'The problem',
+        intro: 'This was my individual MEng project, supervised by Prof. Enrico Gerding. Planners such as Zapmap, Electroverse, and ChargePoint filter by plug type and charging speed, but their routing choices are limited to options like fastest, shortest distance, or shortest charging time.',
+        items: [
+          { title: 'Different priorities', text: 'One driver will accept a longer detour to save money, while another will pay more for a shorter stop. A single “best” route doesn’t exist.' },
+          { title: 'Cold start', text: 'A new driver has no history, and people often can’t state their own priorities precisely up front.' },
+          { title: 'Two datasets', text: 'Charging stations come from OpenChargeMap and nearby amenities from OpenStreetMap, so the two sources had to be combined reliably.' },
+        ],
+      },
+      {
+        heading: 'How it works',
+        wide: true,
+        intro: 'The system is a pipeline from a reusable driver profile to a personalised route.',
+        items: [
+          { title: '01 · Driver profile', text: 'The driver records fixed constraints once: plug types, battery capacity, range, maximum charging speed, required facilities, state-of-charge limits, and the charge they want on arrival.' },
+          { title: '02 · Route generation', text: 'A depth-first search builds routes from origin to destination, adding charging stops only where the battery would otherwise drop below its lower limit.' },
+          { title: '03 · Pareto frontier', text: 'Each finished route is compared on distance, cost, charging time, and stops. Only routes that no other route beats on every measure are kept.' },
+          { title: '04 · Learning preferences', text: 'The driver picks from a short list of these routes over several rounds, and the system updates its estimate of how much they care about each measure.' },
+        ],
+      },
+      {
+        heading: 'Generating feasible routes',
+        wide: true,
+        intro: 'Charging stations and amenities are stored in local MongoDB collections with geospatial indexes, so the search can query nearby stations without repeated API calls. OSRM calculates the driving distances.',
+        items: [
+          { title: 'Finding candidates', text: 'From the current position, the search works out how far the car can travel before reaching its lower charge limit, then looks for compatible stations within 10 km of that point on the direct route.' },
+          { title: 'Pruning the search', text: 'Stations are skipped if they were already visited, don’t bring the car at least 10% closer to the destination, can’t be reached on the remaining charge, or would make the trip more than 1.4 times the direct route.' },
+          { title: 'Charging model', text: 'Charging speed is the lower of the car’s and the station’s maximum. Time and cost come from the energy needed to reach the upper charge limit, with a 1.2× buffer on time and tariff estimates based on charger speed.' },
+          { title: 'Amenities', text: 'Each station is tagged with whether a café, toilets, food, or shops are within 1 km, so drivers can require facilities at their stops.' },
+        ],
+      },
+      {
+        heading: 'Learning what a driver prefers',
+        wide: true,
+        intro: 'Preferences are modelled as weights over the four route measures, and a route’s score is the weighted sum of its normalised measures.',
+        items: [
+          { title: 'Estimators', text: 'The system keeps 1,000 candidate weight vectors sampled from a Dirichlet distribution, so each one is non-negative and sums to 1.' },
+          { title: 'Choosing routes to show', text: 'Each round shows five routes: the one the current estimate rates highest, plus four random alternatives to gather more informative feedback.' },
+          { title: 'Scoring estimators', text: 'Every estimator ranks the five routes. It is rewarded if it ranked the driver’s choice highly and penalised if it ranked it low, using a running average across rounds.' },
+          { title: 'Combining them', text: 'The best-scoring estimators are averaged, weighted by their scores, to produce the system’s current estimate of the driver’s preferences.' },
+        ],
+      },
+      {
+        heading: 'Evaluation',
+        wide: true,
+        intro: 'I evaluated the method in simulation on a 660 km trip from Southampton to Bishopbriggs, which produced 76 Pareto-efficient routes. Each experiment used 10 simulated drivers with known preferences, each run with 10 random seeds over 25 rounds, and changed one setting at a time.',
+        items: [
+          { title: 'Number of estimators', text: 'More estimators reduced error, with the biggest gain from 100 to 500. Beyond that, improvements were small, so 500 is a good balance of accuracy and speed.' },
+          { title: 'Reward scheme', text: 'The four reward schemes I tested performed similarly, so the method isn’t sensitive to how rewards are scaled.' },
+          { title: 'Selection method', text: 'Keeping estimators within 5% of the best score gave the fastest, most stable learning. Keeping only the top 10 was the least stable.' },
+          { title: 'Benchmark', text: 'Compared with OEPE, an existing method for EV charging preferences, my approach had lower error from the first round and a final RMSE of 0.1231 against 0.1327.' },
+        ],
+      },
+      {
+        heading: 'Key decisions',
+        items: [
+          { title: 'Building on OEPE rather than copying it', text: 'OEPE showed that route choices reveal driver preferences, but it can take many rounds to learn. I kept that idea and combined it with a driver profile so recommendations are feasible from the first round.' },
+          { title: 'Treating near-identical routes as the same', text: 'Many routes differed by negligible amounts. A route only counts as better if it improves by at least 1 km, 3 minutes, or £1, which keeps the list of options small and meaningful.' },
+        ],
+      },
+      {
+        heading: 'What I’d do differently',
+        intro: 'I originally planned a conversational recommender. Route generation turned out to be much harder than expected, because the depth-first search produced a huge number of branches until I added Pareto filtering and progress checks. I reduced the scope so the final system was complete and properly evaluated. Next time, I’d research the hardest component in more depth before committing to the full scope.',
+      },
+      {
+        heading: 'Limitations and next steps',
+        wide: true,
+        intro: 'The system is a proof of concept tested in simulation. Next steps would be testing it with real drivers, modelling energy use and charging curves more realistically, and adding live charger availability and pricing instead of relying only on community-maintained data.',
+      },
+    ],
+  },
+  {
+    slug: 'scene-recognition',
+    name: 'Scene & Image Recognition',
+    type: 'GROUP COURSEWORK · 2025',
+    theme: 'green',
+    description: 'A computer vision project comparing hand-crafted image features with transfer learning for classifying photos into 15 scene categories.',
+    stack: ['Python', 'OpenCV', 'scikit-learn', 'PyTorch', 'MATLAB'],
+    challenge: 'Classify photos of scenes such as coasts, kitchens, and city streets into 15 categories, starting from a simple baseline and finding out how much better image representations improve accuracy.',
+    approach: 'We built three runs of increasing complexity: a tiny-image nearest-neighbour baseline, a bag-of-visual-words classifier, and a final run where we compared several stronger approaches, including a pretrained vision transformer.',
+    repositoryUrl: 'https://github.com/t-ommi/COMP3204-Scene-and-Image-Recognition',
+    details: { focus: 'The best hand-crafted approach used dense SIFT features with a spatial pyramid and a linear SVM, which reached 74.3% validation accuracy.', next: 'The final ViT-B/16 model achieved 90.0% validation accuracy, 25.3 percentage points above the Bag-of-Visual-Words baseline.' } ,
+    sections: [
+      {
+        heading: 'The brief',
+        intro: 'This was group coursework for COMP3204 Computer Vision at the University of Southampton, completed in a team of four.',
+        items: [
+          { title: 'Dataset', text: '1,500 labelled training images, 100 for each of 15 scene categories, and 2,985 unlabelled test images.' },
+          { title: 'Categories', text: 'Indoor scenes such as bedroom, kitchen, office, and store, and outdoor scenes such as coast, forest, highway, and tall building.' },
+          { title: 'Deliverable', text: 'Three separate runs, each submitting a predicted category for every test image.' },
+        ],
+      },
+      {
+        heading: 'Why it’s hard',
+        intro: 'Several categories look alike. In our validation results, the most common mistakes were bedrooms classed as living rooms, offices classed as kitchens, and open countryside confused with coasts, forests, and mountains.',
+      },
+      {
+        heading: 'Three runs',
+        wide: true,
+        intro: 'Each run used a richer image representation than the last.',
+        items: [
+          { title: 'Run 1 · Tiny images', text: 'Each image is centre-cropped to a square, shrunk to a tiny greyscale thumbnail, and normalised. A k-nearest-neighbour classifier compares thumbnails with cosine similarity, with k chosen by stratified five-fold cross-validation.' },
+          { title: 'Run 2 · Bag of visual words', text: 'Small 8×8 patches are sampled every 4 pixels and normalised. K-means groups them into a vocabulary of 500 “visual words”, and each image becomes a histogram of those words for a linear SVM.' },
+          { title: 'Run 3 · Stronger features', text: 'We tried several approaches, including dense SIFT with a spatial pyramid, HOG features in MATLAB, and a pretrained vision transformer, and submitted the most accurate.' },
+        ],
+      },
+      {
+        heading: 'Run 3 approaches',
+        wide: true,
+        intro: 'We compared three approaches for the final run:',
+        items: [
+          { title: 'Dense SIFT and spatial pyramid', text: 'SIFT descriptors on a dense grid were grouped into 500 visual words, with histograms for the whole image and each quarter. A chi-squared kernel approximation and a linear SVM, tuned by grid search, reached 74.3% validation accuracy.' },
+          { title: 'HOG in MATLAB', text: 'Histogram of oriented gradients features from VLFeat, standardised and reduced with PCA to keep 99.8% of the variance, then classified with a polynomial-kernel SVM.' },
+          { title: 'Vision transformer', text: 'A ViT-B/16 pretrained on ImageNet, with its backbone frozen and a new classification layer trained for 50 epochs. It reached 90.0% validation accuracy and was our final submission.' },
+        ],
+      },
+      {
+        heading: 'Key decisions',
+        items: [
+          { title: 'Cosine similarity for tiny images', text: 'Normalising each thumbnail to zero mean and unit length removes differences in overall brightness and contrast, so the classifier compares the layout of the scene rather than how bright the photo is.' },
+          { title: 'Freezing the transformer', text: 'With only 100 images per category, we trained just the final classification layer and kept the pretrained features, which reduced the risk of overfitting and made training much faster.' },
+        ],
+      },
+      {
+        heading: 'What we learnt',
+        intro: 'Moving from raw pixels to local features to pretrained deep features showed how much the image representation matters. The same simple classifiers performed far better once the features captured the structure of a scene.',
+      },
+    ],
+  },
   { slug: 'endeavour-rockets', name: 'Endeavour Rockets Website', type: 'SOCIETY PROJECT · 2026–PRESENT', theme: 'lilac', description: 'A replacement full-stack website for Endeavour Rockets Society, currently in development.', stack: ['Next.js', 'Node.js', 'TypeScript', 'Sanity', 'Vercel'], challenge: 'Build a replacement site from scratch and incorporate feedback from society stakeholders before launch.', approach: 'Own backend and API development, Sanity content management integration, and production deployment preparation.', details: { focus: 'Lead a three-person team as Scrum Master, setting sprint priorities, assigning technical ownership, and running stakeholder demos.', next: 'The site is in development. Stakeholder feedback from demos informs each sprint ahead of launch.' } },
 ]
 
