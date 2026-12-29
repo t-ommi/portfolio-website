@@ -875,6 +875,11 @@ function App() {
   const projectSlug = params.get('project')
   const projectPage = archiveProjects.find((project) => project.slug === projectSlug)
   useEffect(() => {
+    // Arriving from another page (e.g. ?#contact): the browser looks for the anchor before React renders it, so scroll once it exists.
+    const target = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' })
+  }, [])
+  useEffect(() => {
     if (selected !== null && !dialog.current?.open) dialog.current?.showModal()
   }, [selected])
   useEffect(() => {
