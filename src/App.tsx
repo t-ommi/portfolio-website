@@ -389,11 +389,12 @@ const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
   ],
 }
 
-function ProjectArt({ theme, slide }: { theme: string; slide?: ProjectSlide }) {
-  if (slide?.image) return <img src={slide.image.src} alt={slide.image.alt} className="block aspect-[360/174] h-auto w-full bg-[#f2e6d3] object-cover object-left-top" />
+function ProjectArt({ theme, slide, fill = false }: { theme: string; slide?: ProjectSlide; fill?: boolean }) {
+  // fill: cover the positioned parent so the art can grow with its card.
+  if (slide?.image) return <img src={slide.image.src} alt={slide.image.alt} className={`block bg-[#f2e6d3] object-cover ${fill ? 'absolute inset-0 size-full object-top' : 'aspect-[360/174] h-auto w-full object-left-top'}`} />
   const colors = theme === 'peach' ? ['#f3d3c2', '#fff7f0', '#e97851'] : theme === 'green' ? ['#dce7d2', '#242924', '#a5cc9a'] : ['#e5dff5', '#fffcff', '#a48adb']
   const dark = theme === 'green'
-  return <svg viewBox="0 0 360 174" aria-hidden="true" className="block h-auto w-full" fill="none">
+  return <svg viewBox="0 0 360 174" aria-hidden="true" preserveAspectRatio={fill ? 'xMidYMax meet' : undefined} style={fill ? { background: colors[0] } : undefined} className={`block ${fill ? 'absolute inset-0 size-full' : 'h-auto w-full'}`} fill="none">
     <rect width="360" height="174" fill={colors[0]} />
     <svg x="48" y="22" width="264" height="164" viewBox="0 0 264 164">
       <rect x="4" y="5" width="259" height="157" rx="9" fill="#28211e" opacity=".13" />
@@ -457,7 +458,7 @@ function ProjectCarousel({ project, compact = false }: { project: Project; compa
 
   return (
     <figure aria-label={`${project.name} walkthrough`} className={`min-w-0 overflow-hidden border-line bg-[#f9f2e8] ${compact ? 'relative border-b' : 'rounded-xl border'}`}>
-      <ProjectArt theme={project.theme} slide={slide} />
+      {compact ? <><div aria-hidden="true" className="aspect-[360/174]" /><ProjectArt theme={project.theme} slide={slide} fill /></> : <ProjectArt theme={project.theme} slide={slide} />}
       <figcaption className={compact ? undefined : 'border-t border-line px-4 py-3'}>
         <div aria-live="polite" aria-atomic="true" className={compact ? 'sr-only' : 'min-h-24'}>
           <p className="font-mono text-xs font-medium tracking-wide text-accent">{slide.image ? 'SCREENSHOT' : 'ILLUSTRATED WALKTHROUGH'} · {position + 1} / {slides.length}</p>
@@ -570,14 +571,14 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
         </section>
 
         <div className="border-t border-line bg-[#f4efe7]">
-          <div className="mx-auto max-w-site lg:grid lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] ultrawide:grid-cols-[minmax(0,3.2fr)_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-[60px] lg:py-12 xl:gap-10">
-            <section id="work" aria-labelledby="work-title" className="min-w-0 scroll-mt-28 px-5 pt-11 pb-14 sm:scroll-mt-[85px] sm:px-10 sm:pt-12 sm:pb-16 lg:p-0">
+          <div className="mx-auto max-w-site lg:grid lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] ultrawide:grid-cols-[minmax(0,3.2fr)_minmax(0,1fr)] lg:items-stretch lg:gap-8 lg:px-[60px] lg:py-12 xl:gap-10">
+            <section id="work" aria-labelledby="work-title" className="flex min-w-0 scroll-mt-28 flex-col px-5 pt-11 pb-14 sm:scroll-mt-[85px] sm:px-10 sm:pt-12 sm:pb-16 lg:p-0">
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
             <p className="mt-3 text-base text-muted">EV route planning, a full-stack feedback tool, and a hackathon project.</p>
-            <div className="mt-7 grid gap-5 sm:grid-cols-2 wide:grid-cols-3 ultrawide:grid-cols-4">
+            <div className="mt-7 grid flex-1 gap-x-5 gap-y-5 [grid-auto-rows:minmax(auto,1fr)_auto] sm:grid-cols-2 wide:grid-cols-3 ultrawide:grid-cols-4">
               {selectedWork.map((project) => (
-                <article key={project.slug} onClick={openShowcasePreview} className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
+                <article key={project.slug} onClick={openShowcasePreview} className="group row-span-2 grid cursor-pointer grid-rows-subgrid gap-y-0 overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 {project.placeholder ? <div className="border-b border-line"><PlaceholderArt /></div> : <ProjectCarousel project={project} compact />}
                 <div className="flex flex-1 flex-col px-5 pt-4 pb-3">
                   <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
@@ -590,7 +591,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                 </div>
                 </article>
               ))}
-              <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] wide:col-span-3 wide:min-h-48 ultrawide:col-span-1 ultrawide:min-h-64 bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-6">
+              <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] row-span-2 wide:col-span-3 wide:min-h-48 ultrawide:col-span-1 ultrawide:min-h-64 bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-6">
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(#c9a394_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_62%)]" />
                 <span aria-hidden="true" className="absolute top-6 right-6 grid size-12 place-items-center rounded-full border border-[#ccad9d] bg-paper text-accent transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:top-8 sm:right-8 lg:top-6 lg:right-6"><Icon name="up" size={22} /></span>
                 <span className="font-mono text-xs font-medium tracking-wider text-accent">PROJECT ARCHIVE · {archiveCount} PROJECTS</span>
@@ -601,7 +602,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             </div>
             </section>
 
-            <section id="experience" aria-labelledby="experience-title" className="grid min-w-0 scroll-mt-28 gap-6 border-t border-line bg-[#f9f2e8] px-5 py-9 sm:scroll-mt-[85px] sm:px-10 md:grid-cols-[minmax(0,.75fr)_minmax(0,1.15fr)_minmax(0,1fr)] md:gap-7 lg:grid-cols-1 lg:rounded-xl lg:border lg:px-6 lg:py-6">
+            <section id="experience" aria-labelledby="experience-title" className="grid min-w-0 scroll-mt-28 gap-6 border-t border-line bg-[#f9f2e8] px-5 py-9 sm:scroll-mt-[85px] sm:px-10 md:grid-cols-[minmax(0,.75fr)_minmax(0,1.15fr)_minmax(0,1fr)] md:gap-7 lg:grid-cols-1 lg:self-start lg:rounded-xl lg:border lg:px-6 lg:py-6">
             <div>
               <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">02 / CAREER</p>
               <h2 id="experience-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight">Experience<span className="text-accent">.</span></h2>
