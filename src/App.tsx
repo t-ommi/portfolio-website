@@ -281,7 +281,7 @@ const experience = [{
 }]
 const profileLinks = [
   { label: 'GitHub', url: 'https://github.com/t-ommi' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/tommy-cheung-b95464243cha' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/tommy-cheung-b95464243' },
 ] as const
 const cvFile = 'tommy-cheung-cv.pdf'
 
