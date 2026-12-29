@@ -188,6 +188,7 @@ const portfolioProject: Project = {
     next: 'The portfolio is available to browse now and runs without a backend.',
   },
   links: [{ label: 'Visit portfolio', url: './' }],
+  repositoryUrl: 'https://github.com/t-ommi/portfolio-website',
 }
 
 const researchRadar: Project = {
