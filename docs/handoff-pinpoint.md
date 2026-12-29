@@ -47,11 +47,12 @@ Confirmed by Tommy: reviewers can pin comments to elements, lasso areas, draw ar
 
 Taken from the repo (README, `docs/deployment.md`, `docs/roadmap.md`, Prisma schema): the stack (Next.js 16, Auth.js, Prisma, Neon PostgreSQL, Vercel, esbuild widget), roles, categories and statuses, anchoring, testing, and the roadmap. The year (2026) comes from the commit dates.
 
-Still open. Tommy skipped these questions, so the sections are left out:
-- **Key decisions:** which choices were his, and why.
-- **Outcome:** who has used it, any feedback it received, and what he'd improve with more time.
-- **Media:** screenshots or a recording for slides and a video.
-- **AI tooling:** the repo uses Kiro specs and has 3 "Kiro Agent" commits. Ask whether he wants this mentioned.
+Added from Tommy's second round of answers: key decisions (script tag before the extension; lasso replacing the paint brush), Samad Ali's feedback (which led to the area/lasso tool), plans for more UX testing, and a "Building with AI tools" section (Kiro specs, hooks, MCPs).
+
+Still open:
+- **Media:** Tommy will send screenshots or a recording later. Use them for the slides and a `video`.
+- **Samad's second point:** feedback items didn't show which element they referred to. Has this been fixed? If so, add how.
+- **MCPs:** which MCP servers he used, and what for. Nothing in the repo shows this.
 
 ## Other open work
 

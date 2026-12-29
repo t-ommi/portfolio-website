@@ -194,12 +194,36 @@ const pinpoint: Project = {
       ],
     },
     {
+      heading: 'Key decisions',
+      items: [
+        { title: 'Script tag before a browser extension', text: 'I started with a script tag that site owners install, because I wanted the annotation tool to work as intended, without bugs, and to feel good to use before extending it. A browser extension would allow reviews of third-party websites, and it can reuse the same annotation package.' },
+        { title: 'Lasso over a paint brush', text: 'The area tool first had reviewers paint over a region with a round brush. I didn’t like having to fill an area in, so I replaced the brush with a lasso: reviewers draw a loop, and everything inside it is selected.' },
+      ],
+    },
+    {
+      heading: 'User feedback',
+      intro: 'My friend Samad Ali tried Pinpoint and gave me two main pieces of feedback:',
+      items: [
+        { title: 'Selecting more than elements', text: 'Review mode only let reviewers select whole elements. Someone might want to comment on whitespace, which they can’t click on, or on a very specific part of an element. This feedback led to the area tool, which became the lasso.' },
+        { title: 'Seeing what feedback refers to', text: 'A feedback item didn’t show which element it was about until he opened the site and found where the item was located.' },
+      ],
+      links: [{ label: 'Samad Ali on GitHub', url: 'https://github.com/samad-a' }],
+    },
+    {
+      heading: 'Building with AI tools',
+      intro: 'I used Kiro, an AI coding tool, throughout the project and learnt how to work with MCP servers and agent hooks along the way.',
+      items: [
+        { title: 'Specs', text: 'Each feature, such as the MVP, the annotation tools, and the lasso, has requirements, design, and task documents in the repository.' },
+        { title: 'Hooks', text: 'A hook commits the files changed by each spec task when it finishes, without pushing.' },
+      ],
+    },
+    {
       heading: 'Testing',
       intro: 'The project has unit and property-based tests with Vitest and fast-check, database tests against a separate database, and a Playwright acceptance suite that includes accessibility checks with axe.',
     },
     {
       heading: 'Planned next',
-      intro: 'The roadmap includes a Chrome and Edge extension for sites without the widget, real-time updates to replace polling, email invites and password resets, and GitHub and Jira integrations.',
+      intro: 'I plan to run more UX testing with other users. The roadmap also includes a Chrome and Edge extension for sites without the widget, real-time updates to replace polling, email invites and password resets, and GitHub and Jira integrations.',
     },
   ],
 }
