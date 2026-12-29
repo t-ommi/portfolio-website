@@ -518,6 +518,13 @@ function cancelDialog(event: SyntheticEvent<HTMLDialogElement>) {
   closeDialog(event.currentTarget)
 }
 
+// Clicks on the ::backdrop target the dialog itself; close when the click lands outside its box.
+function closeOnBackdropClick(event: MouseEvent<HTMLDialogElement>) {
+  if (event.target !== event.currentTarget) return
+  const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect()
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) closeDialog(event.currentTarget)
+}
+
 function openShowcasePreview(event: MouseEvent<HTMLElement>) {
   if (event.target instanceof Element && event.target.closest('button, a')) return
   if (window.getSelection()?.toString()) return
@@ -569,7 +576,7 @@ function SiteHeader({ home, onExperience }: { home: boolean; onExperience: () =>
 
 function ExperienceDialog({ dialogRef }: { dialogRef: RefObject<HTMLDialogElement | null> }) {
   return (
-    <dialog ref={dialogRef} onCancel={cancelDialog} aria-labelledby="experience-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+    <dialog ref={dialogRef} onCancel={cancelDialog} onClick={closeOnBackdropClick} aria-labelledby="experience-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
       <div className="flex items-start justify-between gap-4 border-b border-line bg-[#f9f2e8] px-5 py-5 sm:px-8">
         <div>
           <p className="font-mono text-xs font-semibold tracking-wider text-accent">02 / CAREER · WORK AND SOCIETY EXPERIENCE</p>
@@ -896,11 +903,7 @@ function App() {
       <SiteHeader home={projectSlug === null && !viewingProjects} onExperience={openExperience} />
       {projectSlug !== null ? <ProjectPage project={projectPage} /> : viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} onExperience={openExperience} />}
       <ExperienceDialog dialogRef={experienceDialog} />
-      <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={cancelDialog} onClick={(event) => {
-        if (event.target !== event.currentTarget) return
-        const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect()
-        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) closeDialog(event.currentTarget)
-      }} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+      <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={cancelDialog} onClick={closeOnBackdropClick} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         {activeProject && <>
           <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7">
             <div><p className="font-mono text-xs font-semibold tracking-wider text-accent">{activeProject.type}</p><h2 id="project-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">{activeProject.name}</h2></div>
