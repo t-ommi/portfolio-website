@@ -169,8 +169,7 @@ const pinpoint: Project = {
       items: [
         { title: 'Pin an element', text: 'Click any element on the page, such as a button or a heading, to leave a comment pinned to it.' },
         { title: 'Lasso an area', text: 'Draw a freehand outline around part of the page when the feedback covers more than one element.' },
-        { title: 'Draw arrows', text: 'Add arrows to point at exactly what the comment is about.' },
-        { title: 'Group selections', text: 'Combine several pins, areas, and arrows into a single piece of feedback. Each one is numbered on the page.' },
+        { title: 'Arrows and groups', text: 'Draw arrows to point at exactly what the comment is about, or combine several pins, areas, and arrows into one piece of feedback. Each one is numbered on the page.' },
         { title: 'Triage', text: 'Each piece of feedback has a category, such as Bug, Design, or Accessibility, and a status of Open, In progress, or Resolved. The team can reply in a thread.' },
       ],
     },
@@ -183,6 +182,13 @@ const pinpoint: Project = {
       ],
     },
     {
+      heading: 'Key decisions',
+      items: [
+        { title: 'Script tag before a browser extension', text: 'I started with a script tag that site owners install, because I wanted the annotation tool to work as intended, without bugs, and to feel good to use before extending it. A browser extension would allow reviews of third-party websites, and it can reuse the same annotation package.' },
+        { title: 'Lasso over a paint brush', text: 'The area tool first had reviewers paint over a region with a round brush. I didn’t like having to fill an area in, so I replaced the brush with a lasso: reviewers draw a loop, and everything inside it is selected.' },
+      ],
+    },
+    {
       heading: 'How it works',
       wide: true,
       intro: 'I designed and built all of Pinpoint myself.',
@@ -191,13 +197,6 @@ const pinpoint: Project = {
         { title: '02 · Review workspace', text: 'The dashboard can show the site next to its feedback list, with desktop, tablet, and mobile sizes. If a site doesn’t allow itself to be embedded, the dashboard offers to open it in a new tab, where the widget still works.' },
         { title: '03 · Anchoring', text: 'Each comment records several clues about its element, including a CSS selector, stable attributes, and a text excerpt. When the page changes, Pinpoint only reattaches a comment if exactly one element matches. Otherwise, it marks the comment as unlocated instead of guessing.' },
         { title: '04 · Data and hosting', text: 'Auth.js handles sign-in, and Prisma stores data in PostgreSQL on Neon. The app is deployed on Vercel, and database migrations run before each new version is built.' },
-      ],
-    },
-    {
-      heading: 'Key decisions',
-      items: [
-        { title: 'Script tag before a browser extension', text: 'I started with a script tag that site owners install, because I wanted the annotation tool to work as intended, without bugs, and to feel good to use before extending it. A browser extension would allow reviews of third-party websites, and it can reuse the same annotation package.' },
-        { title: 'Lasso over a paint brush', text: 'The area tool first had reviewers paint over a region with a round brush. I didn’t like having to fill an area in, so I replaced the brush with a lasso: reviewers draw a loop, and everything inside it is selected.' },
       ],
     },
     {
