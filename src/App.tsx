@@ -389,12 +389,11 @@ const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
   ],
 }
 
-function ProjectArt({ theme, slide, fill = false }: { theme: string; slide?: ProjectSlide; fill?: boolean }) {
-  // fill: cover the positioned parent so the art can grow with its card.
-  if (slide?.image) return <img src={slide.image.src} alt={slide.image.alt} className={`block bg-[#f2e6d3] object-cover ${fill ? 'absolute inset-0 size-full object-top' : 'aspect-[360/174] h-auto w-full object-left-top'}`} />
+function ProjectArt({ theme, slide }: { theme: string; slide?: ProjectSlide }) {
+  if (slide?.image) return <img src={slide.image.src} alt={slide.image.alt} className="block aspect-[360/174] h-auto w-full bg-[#f2e6d3] object-cover object-left-top" />
   const colors = theme === 'peach' ? ['#f3d3c2', '#fff7f0', '#e97851'] : theme === 'green' ? ['#dce7d2', '#242924', '#a5cc9a'] : ['#e5dff5', '#fffcff', '#a48adb']
   const dark = theme === 'green'
-  return <svg viewBox="0 0 360 174" aria-hidden="true" preserveAspectRatio={fill ? 'xMidYMax meet' : undefined} style={fill ? { background: colors[0] } : undefined} className={`block ${fill ? 'absolute inset-0 size-full' : 'h-auto w-full'}`} fill="none">
+  return <svg viewBox="0 0 360 174" aria-hidden="true" className="block h-auto w-full" fill="none">
     <rect width="360" height="174" fill={colors[0]} />
     <svg x="48" y="22" width="264" height="164" viewBox="0 0 264 164">
       <rect x="4" y="5" width="259" height="157" rx="9" fill="#28211e" opacity=".13" />
@@ -458,7 +457,7 @@ function ProjectCarousel({ project, compact = false }: { project: Project; compa
 
   return (
     <figure aria-label={`${project.name} walkthrough`} className={`min-w-0 overflow-hidden border-line bg-[#f9f2e8] ${compact ? 'relative border-b' : 'rounded-xl border'}`}>
-      {compact ? <><div aria-hidden="true" className="aspect-[360/174]" /><ProjectArt theme={project.theme} slide={slide} fill /></> : <ProjectArt theme={project.theme} slide={slide} />}
+      <ProjectArt theme={project.theme} slide={slide} />
       <figcaption className={compact ? undefined : 'border-t border-line px-4 py-3'}>
         <div aria-live="polite" aria-atomic="true" className={compact ? 'sr-only' : 'min-h-24'}>
           <p className="font-mono text-xs font-medium tracking-wide text-accent">{slide.image ? 'SCREENSHOT' : 'ILLUSTRATED WALKTHROUGH'} · {position + 1} / {slides.length}</p>
@@ -576,7 +575,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
             <p className="mt-3 text-base text-muted">EV route planning, a full-stack feedback tool, and a hackathon project.</p>
-            <div className="mt-7 grid flex-1 gap-x-5 gap-y-5 [grid-auto-rows:minmax(auto,1fr)_auto] sm:grid-cols-2 wide:grid-cols-3 ultrawide:grid-cols-4">
+            <div className="mt-7 grid flex-1 gap-x-5 gap-y-5 [grid-auto-rows:auto_minmax(auto,1fr)] sm:grid-cols-2 wide:grid-cols-3 ultrawide:grid-cols-4">
               {selectedWork.map((project) => (
                 <article key={project.slug} onClick={openShowcasePreview} className="group row-span-2 grid cursor-pointer grid-rows-subgrid gap-y-0 overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 {project.placeholder ? <div className="border-b border-line"><PlaceholderArt /></div> : <ProjectCarousel project={project} compact />}
