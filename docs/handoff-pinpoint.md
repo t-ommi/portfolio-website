@@ -51,9 +51,11 @@ Added from Tommy's second round of answers: key decisions (script tag before the
 
 Third round: Pinpoint is still in progress (type `2026–PRESENT`). Tommy is fixing the feedback dashboard, which addresses Samad's second point, and will build the browser extension after that. He used the Neon, Vercel, and GitHub MCP servers with Kiro.
 
+Fourth round: added "Why I built it" (to learn full-stack development, and because people asked him to review their portfolios; he didn't know of existing tools), the hardest part (designing how to collect feedback and click on someone else's site), and what he learnt. On AI: Tommy wrote the specs, Kiro implemented most tasks, and he reviewed and fixed them. Don't say he wrote all the code. MCP uses: Neon for production, dev, and test database branches plus preview branches; GitHub for PRs and commits; Vercel for deployment and CI checks.
+
 Still open:
 - **Media:** Tommy will send screenshots or a recording later. Use them for the slides and a `video`.
-- **Dashboard fix:** once it's finished, describe what changed in "User feedback".
+- **Dashboard fix:** Tommy skipped this question. Once the fix is finished, describe what changed in "User feedback".
 
 ## Other open work
 

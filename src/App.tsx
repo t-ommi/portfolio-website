@@ -153,8 +153,8 @@ const pinpoint: Project = {
   theme: 'green',
   description: 'A full-stack website where users can give feedback on a website’s interface and user experience.',
   stack: ['Next.js', 'TypeScript', 'Auth.js', 'Prisma', 'PostgreSQL', 'Vercel'],
-  challenge: 'Feedback on a website’s interface is easiest to act on when it points to the exact part of the page it’s about. Pinpoint lets clients and testers leave feedback directly on a live site, so designers and developers can see what each comment refers to.',
-  approach: 'I built Pinpoint on my own. It has a Next.js app for the dashboard, API, and review workspace, plus a widget that site owners add with a single script tag. Both share an annotation package.',
+  challenge: 'People often asked me to review their portfolio websites. Feedback on a website’s interface is easiest to act on when it points to the exact part of the page it’s about. Pinpoint lets clients and testers leave feedback directly on a live site, so designers and developers can see what each comment refers to.',
+  approach: 'I built Pinpoint on my own, writing the specs and using Kiro, an AI coding tool, to implement them. It has a Next.js app for the dashboard, API, and review workspace, plus a widget that site owners add with a single script tag. Both share an annotation package.',
   repositoryUrl: 'https://github.com/t-ommi/Pinpoint',
   links: [{ label: 'Try the demo', url: 'https://pinpoint.t-cheung.com/' }],
   details: {
@@ -174,7 +174,9 @@ const pinpoint: Project = {
       ],
     },
     {
-      heading: 'Who it’s for',
+      heading: 'Why I built it',
+      wide: true,
+      intro: 'I started Pinpoint to learn full-stack development. People often asked me to review their portfolio websites and frontends, so I wanted an intuitive way to leave that feedback directly on the page. I wasn’t aware of existing tools for this when I started.',
       items: [
         { title: 'Reviewers', text: 'Clients and testers leave feedback on the site.' },
         { title: 'Project teams', text: 'Designers and developers read and triage the feedback in the dashboard.' },
@@ -182,21 +184,22 @@ const pinpoint: Project = {
       ],
     },
     {
-      heading: 'Key decisions',
-      items: [
-        { title: 'Script tag before a browser extension', text: 'I started with a script tag that site owners install, because I wanted the annotation tool to work as intended, without bugs, and to feel good to use before extending it. A browser extension would allow reviews of third-party websites, and it can reuse the same annotation package.' },
-        { title: 'Lasso over a paint brush', text: 'The area tool first had reviewers paint over a region with a round brush. I didn’t like having to fill an area in, so I replaced the brush with a lasso: reviewers draw a loop, and everything inside it is selected.' },
-      ],
-    },
-    {
       heading: 'How it works',
       wide: true,
-      intro: 'I designed and built all of Pinpoint myself.',
+      intro: 'Pinpoint is a monorepo with four main parts:',
       items: [
         { title: '01 · Widget', text: 'Site owners paste one script tag into their pages. The widget only runs on origins the project allows, and the build fails if the bundle exceeds 150 KB gzipped.' },
         { title: '02 · Review workspace', text: 'The dashboard can show the site next to its feedback list, with desktop, tablet, and mobile sizes. If a site doesn’t allow itself to be embedded, the dashboard offers to open it in a new tab, where the widget still works.' },
         { title: '03 · Anchoring', text: 'Each comment records several clues about its element, including a CSS selector, stable attributes, and a text excerpt. When the page changes, Pinpoint only reattaches a comment if exactly one element matches. Otherwise, it marks the comment as unlocated instead of guessing.' },
         { title: '04 · Data and hosting', text: 'Auth.js handles sign-in, and Prisma stores data in PostgreSQL on Neon. The app is deployed on Vercel, and database migrations run before each new version is built.' },
+      ],
+    },
+    {
+      heading: 'Key decisions',
+      intro: 'The hardest part was designing how reviewers would give feedback and how they would click on parts of someone else’s website.',
+      items: [
+        { title: 'Script tag before a browser extension', text: 'I started with a script tag that site owners install, because I wanted the annotation tool to work as intended, without bugs, and to feel good to use before extending it. A browser extension would allow reviews of third-party websites, and it can reuse the same annotation package.' },
+        { title: 'Lasso over a paint brush', text: 'The area tool first had reviewers paint over a region with a round brush. I didn’t like having to fill an area in, so I replaced the brush with a lasso: reviewers draw a loop, and everything inside it is selected.' },
       ],
     },
     {
@@ -210,11 +213,18 @@ const pinpoint: Project = {
     },
     {
       heading: 'Building with AI tools',
-      intro: 'I used Kiro, an AI coding tool, throughout the project and learnt how to work with MCP servers and agent hooks along the way. I connected Kiro to the Neon, Vercel, and GitHub MCP servers.',
+      wide: true,
+      intro: 'I used Kiro, an AI coding tool, for spec-driven development. I wrote the specs, Kiro implemented most of the tasks, and I reviewed and fixed the results.',
       items: [
-        { title: 'Specs', text: 'Each feature, such as the MVP, the annotation tools, and the lasso, has requirements, design, and task documents in the repository.' },
+        { title: 'Specs', text: 'I wrote requirements, design, and task documents for each feature, such as the MVP, the annotation tools, and the lasso.' },
         { title: 'Hooks', text: 'A hook commits the files changed by each spec task when it finishes, without pushing.' },
+        { title: 'Neon MCP', text: 'Created and managed the databases: production, development, and test branches, plus a preview branch for each Git branch.' },
+        { title: 'GitHub and Vercel MCPs', text: 'GitHub for pull requests and commits, and Vercel for deployments and CI checks.' },
       ],
+    },
+    {
+      heading: 'What I learnt',
+      intro: 'Spec-driven development, and how each part of a full-stack project fits together, from the database and API to the dashboard and the widget. I also learnt how to work with MCP servers and agent hooks.',
     },
     {
       heading: 'Testing',
@@ -222,9 +232,11 @@ const pinpoint: Project = {
     },
     {
       heading: 'Planned next',
+      wide: true,
       intro: 'I’m currently improving the feedback dashboard, and I plan to run more UX testing with other users. After that, I’ll build a Chrome and Edge extension for sites without the widget. The roadmap also includes real-time updates to replace polling, email invites and password resets, and GitHub and Jira integrations.',
     },
   ],
+
 }
 const archivePlaceholders: PlaceholderProject[] = [
   { slug: 'natwest-compliance', name: 'NatWest Compliance Automation', type: 'ENGINEERING INTERNSHIP · 2026', description: 'Worked on automating part of a cloud compliance review process during my engineering internship at NatWest Group.', placeholder: true, note: privateProjectNote },
@@ -791,7 +803,7 @@ function ProjectPage({ project }: { project?: Project | PlaceholderProject }) {
               <section key={section.heading} className={`rounded-xl border border-line bg-[#f9f2e8] p-5 sm:p-6 ${section.wide ? 'sm:col-span-2' : ''}`}>
                 <h2 className="font-editorial text-3xl leading-none">{section.heading}</h2>
                 {section.intro && <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-muted">{section.intro}</p>}
-                {section.items && <dl className={`mt-4 grid gap-x-6 gap-y-4 ${section.wide && section.items.length > 2 ? 'md:grid-cols-2' : ''}`}>
+                {section.items && <dl className={`mt-4 grid gap-x-6 gap-y-4 ${section.wide && section.items.length === 3 ? 'md:grid-cols-3' : section.wide && section.items.length > 2 ? 'md:grid-cols-2' : ''}`}>
                   {section.items.map((item) => (
                     <div key={item.title ?? item.text} className="border-t border-line pt-3">
                       {item.title && <dt className="font-mono text-xs font-semibold tracking-wider text-accent uppercase">{item.title}</dt>}
