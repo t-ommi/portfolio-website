@@ -575,7 +575,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
             <p className="mt-3 text-base text-muted">EV route planning, a full-stack feedback tool, and a hackathon project.</p>
-            <div className="mt-7 grid flex-1 gap-x-5 gap-y-5 [grid-auto-rows:auto_minmax(auto,1fr)] sm:grid-cols-2 wide:grid-cols-3 ultrawide:grid-cols-4">
+            <div className="mt-7 grid flex-1 gap-x-5 gap-y-5 [grid-auto-rows:auto_minmax(auto,1fr)] sm:grid-cols-2 wide:grid-cols-3">
               {selectedWork.map((project) => (
                 <article key={project.slug} onClick={openShowcasePreview} className="group row-span-2 grid cursor-pointer grid-rows-subgrid gap-y-0 overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 {project.placeholder ? <div className="border-b border-line"><PlaceholderArt /></div> : <ProjectCarousel project={project} compact />}
@@ -590,7 +590,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                 </div>
                 </article>
               ))}
-              <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] row-span-2 wide:col-span-3 wide:min-h-48 ultrawide:col-span-1 ultrawide:min-h-64 bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-6">
+              <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] row-span-2 wide:col-span-3 wide:min-h-48 bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-6">
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(#c9a394_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_62%)]" />
                 <span aria-hidden="true" className="absolute top-6 right-6 grid size-12 place-items-center rounded-full border border-[#ccad9d] bg-paper text-accent transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:top-8 sm:right-8 lg:top-6 lg:right-6"><Icon name="up" size={22} /></span>
                 <span className="font-mono text-xs font-medium tracking-wider text-accent">PROJECT ARCHIVE · {archiveCount} PROJECTS</span>

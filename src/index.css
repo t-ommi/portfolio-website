@@ -11,7 +11,7 @@
     max-width: min(90vw, 1720px);
   }
   @media (min-width: 1800px) and (min-aspect-ratio: 16/9) {
-    max-width: min(92vw, 2200px);
+    max-width: min(94vw, 2400px);
   }
 }
 
