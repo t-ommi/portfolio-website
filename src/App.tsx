@@ -620,6 +620,10 @@ function ProjectCarousel({ project, compact = false }: { project: Project; compa
   )
 }
 
+function TechTags({ stack, className = '' }: { stack: string[]; className?: string }) {
+  return <ul aria-label="Technologies" className={`flex flex-wrap gap-1.5 ${className}`}>{stack.map((item) => <li key={item} className="rounded border border-line bg-[#f4efe7] px-2 py-1 font-mono text-xs text-muted">{item}</li>)}</ul>
+}
+
 function getRepositoryLink(project: Pick<Project, 'repositoryUrl' | 'exampleRepositoryUrl'>) {
   if (project.repositoryUrl) return { label: 'GitHub repo', url: project.repositoryUrl }
   if (project.exampleRepositoryUrl) return { label: 'Example GitHub repo', url: project.exampleRepositoryUrl }
@@ -791,7 +795,7 @@ function Portfolio({ onProject, onExperience }: { onProject: (index: number) => 
                   <h3 className="mt-1.5 text-2xl font-bold tracking-tight">{project.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
                   <div className="mt-auto pt-3">
-                    {!project.placeholder && <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">{project.stack.map((item) => <li key={item} className="rounded border border-line bg-[#f4efe7] px-2 py-1 font-mono text-xs text-muted">{item}</li>)}</ul>}
+                    {!project.placeholder && <TechTags stack={project.stack} />}
                     <ProjectActions project={project} onView={() => onProject(archiveProjects.indexOf(project))} className="mt-2" />
                   </div>
                 </div>
@@ -893,7 +897,7 @@ function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
               <p className="font-mono text-xs font-semibold tracking-wider text-accent">{project.type}</p>
               <h2 className="mt-1 text-xl font-bold tracking-tight">{project.name}</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted">{project.description}</p>
-              <p className="mt-2 font-mono text-sm text-muted">{project.stack.join(' · ')}</p>
+              <TechTags stack={project.stack} className="mt-3" />
             </div>
             <ProjectActions project={project} onView={() => onProject(i)} className="justify-self-start text-sm text-accent" />
           </li>
@@ -1055,7 +1059,7 @@ function App() {
             {activeDetails && <>
               <div><h3 className="font-bold text-ink">The challenge</h3><p>{activeDetails.challenge}</p></div>
               <div><h3 className="font-bold text-ink">The approach</h3><p>{activeDetails.approach}</p></div>
-              <p><strong className="text-ink">Stack:</strong> {activeDetails.stack.join(' · ')}</p>
+              <div><h3 className="font-bold text-ink">Stack</h3><TechTags stack={activeDetails.stack} className="mt-2" /></div>
             </>}
             <div className="flex flex-wrap gap-3 border-t border-line pt-4 text-ink">
               <a href={`?project=${encodeURIComponent(activeProject.slug)}`} className={primary}>View project <Icon name="arrow" size={16} /></a>
