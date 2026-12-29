@@ -49,10 +49,11 @@ Taken from the repo (README, `docs/deployment.md`, `docs/roadmap.md`, Prisma sch
 
 Added from Tommy's second round of answers: key decisions (script tag before the extension; lasso replacing the paint brush), Samad Ali's feedback (which led to the area/lasso tool), plans for more UX testing, and a "Building with AI tools" section (Kiro specs, hooks, MCPs).
 
+Third round: Pinpoint is still in progress (type `2026–PRESENT`). Tommy is fixing the feedback dashboard, which addresses Samad's second point, and will build the browser extension after that. He used the Neon, Vercel, and GitHub MCP servers with Kiro.
+
 Still open:
 - **Media:** Tommy will send screenshots or a recording later. Use them for the slides and a `video`.
-- **Samad's second point:** feedback items didn't show which element they referred to. Has this been fixed? If so, add how.
-- **MCPs:** which MCP servers he used, and what for. Nothing in the repo shows this.
+- **Dashboard fix:** once it's finished, describe what changed in "User feedback".
 
 ## Other open work
 

@@ -149,7 +149,7 @@ const privateProjectNote = 'Implementation details and source code aren’t avai
 const pinpoint: Project = {
   slug: 'pinpoint',
   name: 'Pinpoint',
-  type: 'PERSONAL PROJECT · 2026',
+  type: 'PERSONAL PROJECT · 2026–PRESENT',
   theme: 'green',
   description: 'A full-stack website where users can give feedback on a website’s interface and user experience.',
   stack: ['Next.js', 'TypeScript', 'Auth.js', 'Prisma', 'PostgreSQL', 'Vercel'],
@@ -159,7 +159,7 @@ const pinpoint: Project = {
   links: [{ label: 'Try the demo', url: 'https://pinpoint.t-cheung.com/' }],
   details: {
     focus: 'Reviewers can pin a comment to an element, lasso an area of the page, draw arrows, and group several selections into one piece of feedback.',
-    next: 'The first version is live. A browser extension is the next major item on the roadmap. It would let reviewers annotate sites that haven’t installed the widget.',
+    next: 'The first version is live, and I’m still working on it. I’m currently improving the feedback dashboard, and I’ll build a browser extension after that so reviewers can annotate sites that haven’t installed the widget.',
   },
   sections: [
     {
@@ -205,13 +205,13 @@ const pinpoint: Project = {
       intro: 'My friend Samad Ali tried Pinpoint and gave me two main pieces of feedback:',
       items: [
         { title: 'Selecting more than elements', text: 'Review mode only let reviewers select whole elements. Someone might want to comment on whitespace, which they can’t click on, or on a very specific part of an element. This feedback led to the area tool, which became the lasso.' },
-        { title: 'Seeing what feedback refers to', text: 'A feedback item didn’t show which element it was about until he opened the site and found where the item was located.' },
+        { title: 'Seeing what feedback refers to', text: 'A feedback item didn’t show which element it was about until he opened the site and found where the item was located. I’m addressing this as part of my current work on the feedback dashboard.' },
       ],
       links: [{ label: 'Samad Ali on GitHub', url: 'https://github.com/samad-a' }],
     },
     {
       heading: 'Building with AI tools',
-      intro: 'I used Kiro, an AI coding tool, throughout the project and learnt how to work with MCP servers and agent hooks along the way.',
+      intro: 'I used Kiro, an AI coding tool, throughout the project and learnt how to work with MCP servers and agent hooks along the way. I connected Kiro to the Neon, Vercel, and GitHub MCP servers.',
       items: [
         { title: 'Specs', text: 'Each feature, such as the MVP, the annotation tools, and the lasso, has requirements, design, and task documents in the repository.' },
         { title: 'Hooks', text: 'A hook commits the files changed by each spec task when it finishes, without pushing.' },
@@ -223,7 +223,7 @@ const pinpoint: Project = {
     },
     {
       heading: 'Planned next',
-      intro: 'I plan to run more UX testing with other users. The roadmap also includes a Chrome and Edge extension for sites without the widget, real-time updates to replace polling, email invites and password resets, and GitHub and Jira integrations.',
+      intro: 'I’m currently improving the feedback dashboard, and I plan to run more UX testing with other users. After that, I’ll build a Chrome and Edge extension for sites without the widget. The roadmap also includes real-time updates to replace polling, email invites and password resets, and GitHub and Jira integrations.',
     },
   ],
 }
