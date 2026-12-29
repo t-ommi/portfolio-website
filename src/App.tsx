@@ -617,8 +617,8 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
             </div>
             </section>
 
-            <section id="experience" aria-labelledby="experience-title" className="grid min-w-0 scroll-mt-28 gap-6 border-t border-line bg-[#f9f2e8] px-5 py-9 sm:scroll-mt-[85px] sm:px-10 md:grid-cols-[minmax(0,.75fr)_minmax(0,1.15fr)_minmax(0,1fr)] md:gap-7 lg:grid-cols-1 lg:self-start lg:rounded-xl lg:border lg:px-6 lg:py-6">
-            <div>
+            <section id="experience" aria-labelledby="experience-title" className="grid min-w-0 scroll-mt-28 gap-6 border-t border-line bg-[#f9f2e8] px-5 py-9 sm:scroll-mt-[85px] sm:px-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-7 lg:grid-cols-1 lg:self-start lg:rounded-xl lg:border lg:px-6 lg:py-6">
+            <div className="md:col-span-2 lg:col-span-1">
               <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">02 / CAREER</p>
               <h2 id="experience-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight">Experience<span className="text-accent">.</span></h2>
             </div>
