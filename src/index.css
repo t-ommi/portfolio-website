@@ -22,27 +22,6 @@
   }
 }
 
-/* Loading placeholders: a warm shimmer that matches the paper palette. */
-@utility skeleton {
-  background: linear-gradient(100deg, #ebe2d6 30%, #f6f0e7 50%, #ebe2d6 70%) 0 0 / 300% 100%;
-  animation: skeleton-shimmer 1.4s ease-in-out infinite;
-}
-
-@keyframes skeleton-shimmer {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0 0;
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-  }
-}
-
 @theme {
   --font-sans: 'Manrope', sans-serif;
   --font-mono: 'DM Mono', monospace;
