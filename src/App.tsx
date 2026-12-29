@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { MouseEvent, RefObject, SyntheticEvent } from 'react'
+import type { ImgHTMLAttributes, MouseEvent, ReactNode, RefObject, SyntheticEvent } from 'react'
 import natWestLogo from './assets/natwest-group.png'
 import endeavourLogo from './assets/endeavour-rockets.png'
 import cvUrl from './assets/tommy-cheung-cv.pdf'
@@ -389,8 +389,14 @@ const projectSlides: Record<Project['slug'], ProjectSlide[]> = {
   ],
 }
 
+// Shows a shimmer behind the image until it has loaded.
+function SkeletonImage({ className = '', onLoad, ...props }: ImgHTMLAttributes<HTMLImageElement>) {
+  const [loaded, setLoaded] = useState(false)
+  return <img {...props} ref={(img) => { if (img?.complete && img.naturalWidth) setLoaded(true) }} onLoad={(event) => { setLoaded(true); onLoad?.(event) }} className={`${className} ${loaded ? 'bg-[#f2e6d3]' : 'skeleton'}`} />
+}
+
 function ProjectArt({ theme, slide }: { theme: string; slide?: ProjectSlide }) {
-  if (slide?.image) return <img src={slide.image.src} alt={slide.image.alt} className="block aspect-[360/174] h-auto w-full bg-[#f2e6d3] object-cover object-left-top" />
+  if (slide?.image) return <SkeletonImage key={slide.image.src} src={slide.image.src} alt={slide.image.alt} className="block aspect-[360/174] h-auto w-full object-cover object-left-top" />
   const colors = theme === 'peach' ? ['#f3d3c2', '#fff7f0', '#e97851'] : theme === 'green' ? ['#dce7d2', '#242924', '#a5cc9a'] : ['#e5dff5', '#fffcff', '#a48adb']
   const dark = theme === 'green'
   return <svg viewBox="0 0 360 174" aria-hidden="true" className="block h-auto w-full" fill="none">
@@ -542,7 +548,7 @@ function ExperienceLogo({ role }: { role: (typeof experience)[number] }) {
 
   return (
     <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg border-2 border-muted bg-paper p-0.5 font-mono text-sm font-bold tracking-wider text-accent">
-      {failed ? role.logoInitials : <img src={role.logo} alt="" width={48} height={48} className="size-full rounded-sm object-contain" onError={() => setFailed(true)} />}
+      {failed ? role.logoInitials : <SkeletonImage src={role.logo} alt="" width={48} height={48} className="size-full rounded-sm object-contain" onError={() => setFailed(true)} />}
     </span>
   )
 }
@@ -872,7 +878,133 @@ function ProjectPage({ project }: { project?: Project | PlaceholderProject }) {
   )
 }
 
+function Bone({ className = '' }: { className?: string }) {
+  return <div aria-hidden="true" className={`skeleton rounded-md ${className}`} />
+}
+
+function SkeletonLines({ widths }: { widths: string[] }) {
+  return <div className="space-y-2.5">{widths.map((width, i) => <Bone key={i} className={`h-3.5 ${width}`} />)}</div>
+}
+
+function SkeletonTags({ count = 3 }: { count?: number }) {
+  return <div className="flex flex-wrap gap-1.5">{Array.from({ length: count }, (_, i) => <Bone key={i} className={`h-7 ${['w-16', 'w-20', 'w-14', 'w-24'][i % 4]}`} />)}</div>
+}
+
+function CardSkeleton() {
+  return <div className="flex flex-col overflow-hidden rounded-xl border border-line bg-paper">
+    <Bone className="aspect-[360/174] rounded-none" />
+    <div className="space-y-4 px-5 pt-5 pb-5">
+      <Bone className="h-3 w-2/5" />
+      <Bone className="h-7 w-3/4" />
+      <SkeletonLines widths={['w-full', 'w-11/12', 'w-2/3']} />
+      <SkeletonTags count={4} />
+      <Bone className="h-5 w-40" />
+    </div>
+  </div>
+}
+
+function LoadingMain({ className, children }: { className: string; children: ReactNode }) {
+  return <main id="main" aria-busy="true" className={className}><span className="sr-only" role="status">Loading…</span>{children}</main>
+}
+
+function HomeSkeleton() {
+  return <LoadingMain className="scroll-mt-28 sm:scroll-mt-[69px]">
+    <section className="mx-auto grid max-w-site items-center gap-10 px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-[minmax(0,1.14fr)_minmax(0,1fr)] lg:gap-12 lg:px-[60px] lg:py-[68px] wide:gap-20 wide:py-24">
+      <div className="space-y-6">
+        <Bone className="h-4 w-64" />
+        <Bone className="h-[clamp(3.2rem,7vw,6.5rem)] w-11/12 rounded-lg" />
+        <div className="max-w-[490px]"><SkeletonLines widths={['w-full', 'w-full', 'w-3/4']} /></div>
+        <div className="flex gap-3"><Bone className="h-12 w-40" /><Bone className="h-12 w-36" /></div>
+        <div className="flex flex-wrap gap-3"><Bone className="h-8 w-72 rounded-full" /><Bone className="h-5 w-80" /></div>
+      </div>
+      <Bone className="mx-auto h-[420px] w-full max-w-[488px] rounded-xl lg:mr-1 lg:ml-auto" />
+    </section>
+    <div className="border-t border-line bg-[#f4efe7]">
+      <div className="mx-auto max-w-site lg:grid lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-[60px] lg:py-12 xl:gap-10 ultrawide:grid-cols-[minmax(0,3.2fr)_minmax(0,1fr)]">
+        <div className="space-y-4 px-5 pt-11 pb-14 sm:px-10 sm:pt-12 sm:pb-16 lg:p-0">
+          <Bone className="h-4 w-36" />
+          <Bone className="h-12 w-72 rounded-lg" />
+          <Bone className="h-4 w-96 max-w-full" />
+          <div className="grid gap-5 pt-3 sm:grid-cols-2 wide:grid-cols-3">
+            {[0, 1, 2].map((i) => <CardSkeleton key={i} />)}
+            <Bone className="min-h-64 rounded-xl wide:col-span-3 wide:min-h-48" />
+          </div>
+        </div>
+        <div className="space-y-6 border-t border-line bg-[#f9f2e8] px-5 py-9 sm:px-10 lg:rounded-xl lg:border lg:px-6 lg:py-6">
+          <Bone className="h-4 w-32" />
+          <Bone className="h-12 w-56 rounded-lg" />
+          {[0, 1].map((i) => <div key={i} className="flex gap-3">
+            <Bone className="size-12 shrink-0 rounded-lg" />
+            <div className="flex-1 space-y-2.5"><Bone className="h-3 w-24" /><Bone className="h-5 w-3/4" /><Bone className="h-3.5 w-1/2" /><Bone className="h-3.5 w-full" /></div>
+          </div>)}
+          <Bone className="h-12 w-48" />
+          <SkeletonTags count={10} />
+        </div>
+      </div>
+    </div>
+  </LoadingMain>
+}
+
+function ProjectsListSkeleton() {
+  return <LoadingMain className="mx-auto min-h-screen max-w-page px-5 py-8 sm:px-10 sm:py-12">
+    <Bone className="h-5 w-48" />
+    <div className="mt-6 space-y-4 border-b border-line pb-7">
+      <Bone className="h-4 w-36" />
+      <Bone className="h-16 w-80 max-w-full rounded-lg" />
+      <Bone className="h-4 w-[28rem] max-w-full" />
+    </div>
+    <div className="divide-y divide-line border-b border-line">
+      {[0, 1, 2, 3, 4].map((i) => <div key={i} className="grid gap-4 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5">
+        <Bone className="aspect-[360/174] w-full max-w-60" />
+        <div className="space-y-2.5"><Bone className="h-3 w-40" /><Bone className="h-6 w-2/3" /><Bone className="h-3.5 w-full" /><Bone className="h-3.5 w-1/2" /></div>
+        <Bone className="h-5 w-44" />
+      </div>)}
+    </div>
+  </LoadingMain>
+}
+
+function ProjectPageSkeleton() {
+  return <LoadingMain className="mx-auto min-h-screen max-w-page px-5 py-8 sm:px-10 sm:py-12">
+    <div className="flex gap-6 border-b border-line pb-5"><Bone className="h-5 w-28" /><Bone className="h-5 w-28" /></div>
+    <div className="grid items-center gap-6 border-b border-line py-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-10 md:py-11">
+      <div className="space-y-4">
+        <Bone className="h-4 w-56" />
+        <Bone className="h-16 w-4/5 rounded-lg" />
+        <SkeletonLines widths={['w-full', 'w-5/6']} />
+        <SkeletonTags count={5} />
+        <div className="flex gap-3"><Bone className="h-12 w-36" /><Bone className="h-12 w-32" /></div>
+      </div>
+      <div className="overflow-hidden rounded-xl border border-line">
+        <Bone className="aspect-[360/174] rounded-none" />
+        <div className="space-y-2.5 border-t border-line px-4 py-4"><Bone className="h-3 w-40" /><Bone className="h-5 w-1/2" /><Bone className="h-3.5 w-full" /></div>
+      </div>
+    </div>
+    <div className="grid gap-4 py-7 sm:grid-cols-2 sm:gap-5">
+      {[0, 1, 2, 3].map((i) => <div key={i} className="space-y-4 rounded-xl border border-line bg-[#f9f2e8] p-5 sm:p-6">
+        <Bone className="h-8 w-1/2 rounded-lg" />
+        <SkeletonLines widths={['w-full', 'w-full', 'w-3/4']} />
+      </div>)}
+    </div>
+  </LoadingMain>
+}
+
+// The page is ready once its web fonts have loaded (capped so a slow font never blocks content).
+function usePageReady() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    let active = true
+    const finish = () => { if (active) setReady(true) }
+    const timer = window.setTimeout(finish, 2500)
+    Promise.all(['500 1em Newsreader', '400 1em Manrope', '700 1em Manrope', '500 1em "DM Mono"'].map((font) => document.fonts.load(font)))
+      .catch(() => undefined)
+      .then(finish)
+    return () => { active = false; window.clearTimeout(timer) }
+  }, [])
+  return ready
+}
+
 function App() {
+  const ready = usePageReady()
   const [selected, setSelected] = useState<number | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const experienceDialog = useRef<HTMLDialogElement>(null)
@@ -884,8 +1016,8 @@ function App() {
   useEffect(() => {
     // Arriving from another page (e.g. ?#contact): the browser looks for the anchor before React renders it, so scroll once it exists.
     const target = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
-    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' })
-  }, [])
+    if (ready && target) target.scrollIntoView({ behavior: 'instant', block: 'start' })
+  }, [ready])
   useEffect(() => {
     if (selected !== null && !dialog.current?.open) dialog.current?.showModal()
   }, [selected])
@@ -901,7 +1033,9 @@ function App() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
       <SiteHeader home={projectSlug === null && !viewingProjects} onExperience={openExperience} />
-      {projectSlug !== null ? <ProjectPage project={projectPage} /> : viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} onExperience={openExperience} />}
+      {!ready ? (projectSlug !== null ? <ProjectPageSkeleton /> : viewingProjects ? <ProjectsListSkeleton /> : <HomeSkeleton />) : <div className="animate-[page-in_0.35s_ease-out]">
+        {projectSlug !== null ? <ProjectPage project={projectPage} /> : viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} onExperience={openExperience} />}
+      </div>}
       <ExperienceDialog dialogRef={experienceDialog} />
       <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={cancelDialog} onClick={closeOnBackdropClick} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         {activeProject && <>
