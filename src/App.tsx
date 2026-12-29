@@ -540,7 +540,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-line bg-paper">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-10 lg:px-[60px]">
+        <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-10 lg:px-[60px]">
           <a href="#main" className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-[#ffae91]">{'>_'}</span> {name}</a>
           <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between gap-x-3 sm:order-none sm:w-auto sm:gap-7">
             <a href="?view=projects" className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">Projects</a>
@@ -552,11 +552,11 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
       </header>
 
       <main id="main" className="scroll-mt-28 sm:scroll-mt-[69px]">
-        <section aria-labelledby="intro" className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-[minmax(0,1.14fr)_minmax(0,1fr)] lg:gap-12 lg:px-[60px] lg:py-[68px]">
+        <section aria-labelledby="intro" className="mx-auto grid max-w-site items-center gap-10 px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-[minmax(0,1.14fr)_minmax(0,1fr)] lg:gap-12 lg:px-[60px] lg:py-[68px] wide:gap-20 wide:py-24">
           <div>
             <p className="mb-5 font-mono text-sm font-medium tracking-[.14em] text-accent uppercase">Computer Science & AI Student</p>
-            <h1 id="intro" className="font-editorial text-[clamp(3.6rem,7.45vw,7.25rem)] leading-[.86] font-medium tracking-[-.055em]">{name}<span className="text-accent">.</span></h1>
-            <p className="mt-5 max-w-[490px] text-base leading-[1.65] text-muted sm:text-lg">{profile}</p>
+            <h1 id="intro" className="font-editorial text-[clamp(3.6rem,7.45vw,7.25rem)] wide:text-[clamp(7.25rem,6.2vw,10rem)] leading-[.86] font-medium tracking-[-.055em]">{name}<span className="text-accent">.</span></h1>
+            <p className="mt-5 max-w-[490px] text-base leading-[1.65] text-muted sm:text-lg wide:max-w-[600px] wide:text-xl">{profile}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={cvUrl} download={cvFile} className={primary} aria-label="Download CV">Download CV <Icon name="download" /></a>
               <a href="#contact" className={secondary}><Icon name="mail" /> Get in touch</a>
@@ -570,12 +570,12 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
         </section>
 
         <div className="border-t border-line bg-[#f4efe7]">
-          <div className="mx-auto max-w-[1280px] lg:grid lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-[60px] lg:py-12 xl:gap-10">
+          <div className="mx-auto max-w-site lg:grid lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] ultrawide:grid-cols-[minmax(0,3.2fr)_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-[60px] lg:py-12 xl:gap-10">
             <section id="work" aria-labelledby="work-title" className="min-w-0 scroll-mt-28 px-5 pt-11 pb-14 sm:scroll-mt-[85px] sm:px-10 sm:pt-12 sm:pb-16 lg:p-0">
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
             <p className="mt-3 text-base text-muted">EV route planning, a full-stack feedback tool, and a hackathon project.</p>
-            <div className="mt-7 grid gap-5 sm:grid-cols-2">
+            <div className="mt-7 grid gap-5 sm:grid-cols-2 wide:grid-cols-3 ultrawide:grid-cols-4">
               {selectedWork.map((project) => (
                 <article key={project.slug} onClick={openShowcasePreview} className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-paper transition hover:border-[#9d8b80]">
                 {project.placeholder ? <div className="border-b border-line"><PlaceholderArt /></div> : <ProjectCarousel project={project} compact />}
@@ -590,7 +590,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
                 </div>
                 </article>
               ))}
-              <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-6">
+              <a href="?view=projects" className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-xl border border-[#ccad9d] wide:col-span-3 wide:min-h-48 ultrawide:col-span-1 ultrawide:min-h-64 bg-[#f3ded2] p-6 transition hover:border-accent hover:bg-[#f0d5c7] sm:p-8 lg:p-6">
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(#c9a394_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_62%)]" />
                 <span aria-hidden="true" className="absolute top-6 right-6 grid size-12 place-items-center rounded-full border border-[#ccad9d] bg-paper text-accent transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:top-8 sm:right-8 lg:top-6 lg:right-6"><Icon name="up" size={22} /></span>
                 <span className="font-mono text-xs font-medium tracking-wider text-accent">PROJECT ARCHIVE · {archiveCount} PROJECTS</span>
@@ -639,7 +639,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
         </div>
 
         <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28 border-t border-line bg-[#f5dfd2] sm:scroll-mt-[85px]">
-          <div className="mx-auto flex max-w-[1280px] flex-wrap items-end justify-between gap-6 px-5 py-12 sm:px-10 lg:px-[60px]">
+          <div className="mx-auto flex max-w-site flex-wrap items-end justify-between gap-6 px-5 py-12 sm:px-10 lg:px-[60px]">
             <div>
               <p className="font-mono text-sm font-semibold tracking-[.12em] text-accent">03 / CONTACT</p>
               <h2 id="contact-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Let’s talk<span className="text-accent">.</span></h2>
@@ -655,7 +655,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
         </section>
       </main>
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 px-5 py-4 text-sm text-muted sm:px-10 lg:px-[60px]"><span>© {new Date().getFullYear()} {name}</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent">Back to top <Icon name="up" size={16} /></a></div>
+        <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-4 px-5 py-4 text-sm text-muted sm:px-10 lg:px-[60px]"><span>© {new Date().getFullYear()} {name}</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent">Back to top <Icon name="up" size={16} /></a></div>
       </footer>
       <dialog ref={experienceDialog} aria-labelledby="experience-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         <div className="flex items-start justify-between gap-4 border-b border-line bg-[#f9f2e8] px-5 py-5 sm:px-8">
@@ -706,7 +706,7 @@ function PlaceholderArt() {
 
 function ProjectsList({ onProject }: { onProject: (index: number) => void }) {
   return (
-    <main id="main" className="mx-auto min-h-screen max-w-[1120px] px-5 py-8 sm:px-10 sm:py-12">
+    <main id="main" className="mx-auto min-h-screen max-w-page px-5 py-8 sm:px-10 sm:py-12">
       <a href="?#work" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-accent hover:underline"><span aria-hidden="true" className="rotate-180"><Icon name="arrow" size={16} /></span> Back to selected work</a>
       <header className="mt-6 border-b border-line pb-7">
         <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">PROJECT ARCHIVE</p>
@@ -767,7 +767,7 @@ function ProjectPage({ project }: { project?: Project | PlaceholderProject }) {
   const details = project && !project.placeholder ? project : null
   const role = experience.find((item) => item.projectSlug === project?.slug)
   return (
-    <main id="main" className="mx-auto min-h-screen max-w-[1120px] px-5 py-8 sm:px-10 sm:py-12">
+    <main id="main" className="mx-auto min-h-screen max-w-page px-5 py-8 sm:px-10 sm:py-12">
       <nav aria-label="Project navigation" className="flex flex-wrap items-center gap-x-6 border-b border-line pb-3 text-sm font-bold">
         <a href="?view=projects" className="inline-flex min-h-11 items-center gap-2 text-accent hover:underline"><span aria-hidden="true" className="rotate-180"><Icon name="arrow" size={16} /></span> All projects</a>
         <a href="?#work" className="inline-flex min-h-11 items-center gap-2 text-muted hover:underline">Selected work</a>

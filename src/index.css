@@ -1,6 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400..800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
 @import 'tailwindcss';
 
+/* Landscape-aware layout: widen containers and reflow sections on wide screens. */
+@custom-variant wide (@media (min-width: 1440px) and (min-aspect-ratio: 3/2));
+@custom-variant ultrawide (@media (min-width: 1800px) and (min-aspect-ratio: 16/9));
+
+@utility max-w-site {
+  max-width: 1280px;
+  @media (min-width: 1440px) and (min-aspect-ratio: 3/2) {
+    max-width: min(90vw, 1720px);
+  }
+  @media (min-width: 1800px) and (min-aspect-ratio: 16/9) {
+    max-width: min(92vw, 2200px);
+  }
+}
+
+@utility max-w-page {
+  max-width: 1120px;
+  @media (min-width: 1440px) and (min-aspect-ratio: 3/2) {
+    max-width: min(80vw, 1480px);
+  }
+}
+
 @theme {
   --font-sans: 'Manrope', sans-serif;
   --font-mono: 'DM Mono', monospace;
