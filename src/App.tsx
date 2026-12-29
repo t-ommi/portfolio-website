@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { MouseEvent } from 'react'
+import type { MouseEvent, SyntheticEvent } from 'react'
 import natWestLogo from './assets/natwest-group.png'
 import endeavourLogo from './assets/endeavour-rockets.png'
 import cvUrl from './assets/tommy-cheung-cv.pdf'
@@ -502,6 +502,22 @@ function ProjectActions({ project, onView, className = '' }: { project: Project 
   )
 }
 
+// Play the dialog's exit transition before closing it, so content stays mounted while it fades out.
+function closeDialog(dialog: HTMLDialogElement | null) {
+  if (!dialog?.open || dialog.dataset.closing) return
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  dialog.dataset.closing = ''
+  window.setTimeout(() => {
+    delete dialog.dataset.closing
+    dialog.close()
+  }, reduceMotion ? 0 : 220)
+}
+
+function cancelDialog(event: SyntheticEvent<HTMLDialogElement>) {
+  event.preventDefault()
+  closeDialog(event.currentTarget)
+}
+
 function openShowcasePreview(event: MouseEvent<HTMLElement>) {
   if (event.target instanceof Element && event.target.closest('button, a')) return
   if (window.getSelection()?.toString()) return
@@ -657,13 +673,13 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-4 px-5 py-4 text-sm text-muted sm:px-10 lg:px-[60px]"><span>© {new Date().getFullYear()} {name}</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent">Back to top <Icon name="up" size={16} /></a></div>
       </footer>
-      <dialog ref={experienceDialog} aria-labelledby="experience-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+      <dialog ref={experienceDialog} onCancel={cancelDialog} aria-labelledby="experience-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         <div className="flex items-start justify-between gap-4 border-b border-line bg-[#f9f2e8] px-5 py-5 sm:px-8">
           <div>
             <p className="font-mono text-xs font-semibold tracking-wider text-accent">02 / CAREER · WORK AND SOCIETY EXPERIENCE</p>
             <h2 id="experience-dialog-title" className="mt-2 font-editorial text-4xl leading-none tracking-tight sm:text-5xl">Full experience<span className="text-accent">.</span></h2>
           </div>
-          <button type="button" autoFocus onClick={() => experienceDialog.current?.close()} aria-label="Close full experience" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-paper hover:bg-white"><Icon name="close" /></button>
+          <button type="button" autoFocus onClick={() => closeDialog(experienceDialog.current)} aria-label="Close full experience" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-paper hover:bg-white"><Icon name="close" /></button>
         </div>
         <div className="divide-y divide-line">
           {experience.map((role, roleIndex) => (
@@ -862,15 +878,15 @@ function App() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
       {projectSlug !== null ? <ProjectPage project={projectPage} /> : viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} />}
-      <dialog ref={dialog} onClose={() => setSelected(null)} onClick={(event) => {
+      <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={cancelDialog} onClick={(event) => {
         if (event.target !== event.currentTarget) return
         const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect()
-        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) event.currentTarget.close()
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) closeDialog(event.currentTarget)
       }} aria-labelledby="project-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
         {activeProject && <>
           <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7">
             <div><p className="font-mono text-xs font-semibold tracking-wider text-accent">{activeProject.type}</p><h2 id="project-dialog-title" className="mt-1 text-3xl font-extrabold tracking-tight">{activeProject.name}</h2></div>
-            <button type="button" autoFocus onClick={() => dialog.current?.close()} aria-label="Close project details" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line hover:bg-white"><Icon name="close" /></button>
+            <button type="button" autoFocus onClick={() => closeDialog(dialog.current)} aria-label="Close project details" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line hover:bg-white"><Icon name="close" /></button>
           </div>
           <div className="px-5 sm:px-7">{activeDetails ? <ProjectCarousel key={activeDetails.slug} project={activeDetails} /> : <PlaceholderArt />}</div>
           <div className="space-y-4 px-5 py-5 text-sm leading-relaxed text-muted sm:px-7">

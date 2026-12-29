@@ -72,6 +72,11 @@
     transform: none;
   }
 
+  dialog[open][data-closing] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
   @starting-style {
     dialog[open] {
       opacity: 0;
@@ -89,6 +94,10 @@
 
   dialog[open]::backdrop {
     opacity: 1;
+  }
+
+  dialog[open][data-closing]::backdrop {
+    opacity: 0;
   }
 
   @starting-style {
