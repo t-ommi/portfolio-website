@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { MouseEvent, SyntheticEvent } from 'react'
+import type { MouseEvent, RefObject, SyntheticEvent } from 'react'
 import natWestLogo from './assets/natwest-group.png'
 import endeavourLogo from './assets/endeavour-rockets.png'
 import cvUrl from './assets/tommy-cheung-cv.pdf'
@@ -551,21 +551,65 @@ function RelatedProjectLink({ projectSlug }: { projectSlug: string }) {
   )
 }
 
-function Portfolio({ onProject }: { onProject: (index: number) => void }) {
-  const experienceDialog = useRef<HTMLDialogElement>(null)
+function SiteHeader({ home, onExperience }: { home: boolean; onExperience: () => void }) {
+  return (
+    <header className="sticky top-0 z-30 border-b border-line bg-paper">
+      <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-10 lg:px-[60px]">
+        <a href={home ? '#main' : '?'} className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-[#ffae91]">{'>_'}</span> {name}</a>
+        <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between gap-x-3 sm:order-none sm:w-auto sm:gap-7">
+          <a href="?view=projects" aria-current={home ? undefined : 'page'} className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink aria-[current=page]:text-ink">Projects</a>
+          <button type="button" aria-haspopup="dialog" onClick={onExperience} className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-muted transition hover:text-ink">Experience</button>
+          <a href={home ? '#contact' : '?#contact'} className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">Contact</a>
+        </nav>
+        <a href={cvUrl} download={cvFile} className={`${secondary} min-h-11 px-3.5`} aria-label="Download CV">CV <Icon name="download" size={16} /></a>
+      </div>
+    </header>
+  )
+}
+
+function ExperienceDialog({ dialogRef }: { dialogRef: RefObject<HTMLDialogElement | null> }) {
+  return (
+    <dialog ref={dialogRef} onCancel={cancelDialog} aria-labelledby="experience-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
+      <div className="flex items-start justify-between gap-4 border-b border-line bg-[#f9f2e8] px-5 py-5 sm:px-8">
+        <div>
+          <p className="font-mono text-xs font-semibold tracking-wider text-accent">02 / CAREER · WORK AND SOCIETY EXPERIENCE</p>
+          <h2 id="experience-dialog-title" className="mt-2 font-editorial text-4xl leading-none tracking-tight sm:text-5xl">Full experience<span className="text-accent">.</span></h2>
+        </div>
+        <button type="button" autoFocus onClick={() => closeDialog(dialogRef.current)} aria-label="Close full experience" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-paper hover:bg-white"><Icon name="close" /></button>
+      </div>
+      <div className="divide-y divide-line">
+        {experience.map((role, roleIndex) => (
+          <section key={role.company} aria-labelledby={`experience-role-${roleIndex}`} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+            <div className="p-5 pb-2 sm:p-8">
+              <div className="flex items-start gap-3">
+                <ExperienceLogo role={role} />
+                <div className="min-w-0">
+                  <p className="font-mono text-sm text-accent">{role.company} · {role.period}</p>
+                  <h3 id={`experience-role-${roleIndex}`} className="mt-2 font-editorial text-3xl leading-none">{role.title}</h3>
+                </div>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{role.scope}</p>
+              <RelatedProjectLink projectSlug={role.projectSlug} />
+            </div>
+            <div className="p-5 sm:border-l sm:border-line sm:p-8">
+              <h4 className="text-sm font-extrabold">Key contributions</h4>
+              <ol className="mt-3 divide-y divide-line">
+                {role.highlights.map((highlight, index) => <li key={highlight} className="flex items-baseline gap-3 py-3 first:pt-0">
+                  <span aria-hidden="true" className="font-mono text-xs font-medium text-accent">{String(index + 1).padStart(2, '0')}</span>
+                  <p className="text-sm leading-relaxed text-muted">{highlight}</p>
+                </li>)}
+              </ol>
+            </div>
+          </section>
+        ))}
+      </div>
+    </dialog>
+  )
+}
+
+function Portfolio({ onProject, onExperience }: { onProject: (index: number) => void; onExperience: () => void }) {
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line bg-paper">
-        <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-4 px-5 py-2.5 sm:px-10 lg:px-[60px]">
-          <a href="#main" className="inline-flex min-h-12 items-center gap-3 font-semibold tracking-tight"><span className="grid size-8 place-items-center rounded-md bg-ink font-mono text-sm font-bold text-[#ffae91]">{'>_'}</span> {name}</a>
-          <nav aria-label="Main navigation" className="order-3 flex w-full items-center justify-between gap-x-3 sm:order-none sm:w-auto sm:gap-7">
-            <a href="?view=projects" className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">Projects</a>
-            <button type="button" aria-haspopup="dialog" onClick={() => experienceDialog.current?.showModal()} className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-muted transition hover:text-ink">Experience</button>
-            <a href="#contact" className="inline-flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-ink">Contact</a>
-          </nav>
-          <a href={cvUrl} download={cvFile} className={`${secondary} min-h-11 px-3.5`} aria-label="Download CV">CV <Icon name="download" size={16} /></a>
-        </div>
-      </header>
 
       <main id="main" className="scroll-mt-28 sm:scroll-mt-[69px]">
         <section aria-labelledby="intro" className="mx-auto grid max-w-site items-center gap-10 px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-[minmax(0,1.14fr)_minmax(0,1fr)] lg:gap-12 lg:px-[60px] lg:py-[68px] wide:gap-20 wide:py-24">
@@ -646,7 +690,7 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
               </li>)}
             </ol>
             <div className="md:max-lg:pl-6">
-              <button type="button" aria-haspopup="dialog" onClick={() => experienceDialog.current?.showModal()} className={`${secondary} cursor-pointer px-3.5`}>View full experience <Icon name="up" size={16} /></button>
+              <button type="button" aria-haspopup="dialog" onClick={onExperience} className={`${secondary} cursor-pointer px-3.5`}>View full experience <Icon name="up" size={16} /></button>
               <h3 className="mt-5 border-t border-line pt-5 text-sm font-extrabold">Technical skills</h3>
               <ul className="mt-3 flex flex-wrap gap-2">{skills.map((skill) => <li key={skill} className="rounded-md border border-line bg-paper px-2.5 py-1 font-mono text-sm text-muted">{skill}</li>)}</ul>
             </div>
@@ -673,41 +717,6 @@ function Portfolio({ onProject }: { onProject: (index: number) => void }) {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-x-4 px-5 py-4 text-sm text-muted sm:px-10 lg:px-[60px]"><span>© {new Date().getFullYear()} {name}</span><a href="#main" className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent">Back to top <Icon name="up" size={16} /></a></div>
       </footer>
-      <dialog ref={experienceDialog} onCancel={cancelDialog} aria-labelledby="experience-dialog-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-auto rounded-xl border border-line bg-paper text-ink shadow-xl backdrop:bg-ink/65">
-        <div className="flex items-start justify-between gap-4 border-b border-line bg-[#f9f2e8] px-5 py-5 sm:px-8">
-          <div>
-            <p className="font-mono text-xs font-semibold tracking-wider text-accent">02 / CAREER · WORK AND SOCIETY EXPERIENCE</p>
-            <h2 id="experience-dialog-title" className="mt-2 font-editorial text-4xl leading-none tracking-tight sm:text-5xl">Full experience<span className="text-accent">.</span></h2>
-          </div>
-          <button type="button" autoFocus onClick={() => closeDialog(experienceDialog.current)} aria-label="Close full experience" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-paper hover:bg-white"><Icon name="close" /></button>
-        </div>
-        <div className="divide-y divide-line">
-          {experience.map((role, roleIndex) => (
-            <section key={role.company} aria-labelledby={`experience-role-${roleIndex}`} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-              <div className="p-5 pb-2 sm:p-8">
-                <div className="flex items-start gap-3">
-                  <ExperienceLogo role={role} />
-                  <div className="min-w-0">
-                    <p className="font-mono text-sm text-accent">{role.company} · {role.period}</p>
-                    <h3 id={`experience-role-${roleIndex}`} className="mt-2 font-editorial text-3xl leading-none">{role.title}</h3>
-                  </div>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{role.scope}</p>
-                <RelatedProjectLink projectSlug={role.projectSlug} />
-              </div>
-              <div className="p-5 sm:border-l sm:border-line sm:p-8">
-                <h4 className="text-sm font-extrabold">Key contributions</h4>
-                <ol className="mt-3 divide-y divide-line">
-                  {role.highlights.map((highlight, index) => <li key={highlight} className="flex items-baseline gap-3 py-3 first:pt-0">
-                    <span aria-hidden="true" className="font-mono text-xs font-medium text-accent">{String(index + 1).padStart(2, '0')}</span>
-                    <p className="text-sm leading-relaxed text-muted">{highlight}</p>
-                  </li>)}
-                </ol>
-              </div>
-            </section>
-          ))}
-        </div>
-      </dialog>
     </>
   )
 }
@@ -859,6 +868,8 @@ function ProjectPage({ project }: { project?: Project | PlaceholderProject }) {
 function App() {
   const [selected, setSelected] = useState<number | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
+  const experienceDialog = useRef<HTMLDialogElement>(null)
+  const openExperience = () => experienceDialog.current?.showModal()
   const params = new URLSearchParams(window.location.search)
   const viewingProjects = params.get('view') === 'projects'
   const projectSlug = params.get('project')
@@ -877,7 +888,9 @@ function App() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
-      {projectSlug !== null ? <ProjectPage project={projectPage} /> : viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} />}
+      <SiteHeader home={projectSlug === null && !viewingProjects} onExperience={openExperience} />
+      {projectSlug !== null ? <ProjectPage project={projectPage} /> : viewingProjects ? <ProjectsList onProject={setSelected} /> : <Portfolio onProject={setSelected} onExperience={openExperience} />}
+      <ExperienceDialog dialogRef={experienceDialog} />
       <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={cancelDialog} onClick={(event) => {
         if (event.target !== event.currentTarget) return
         const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect()
