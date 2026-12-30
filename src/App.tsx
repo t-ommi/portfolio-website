@@ -781,7 +781,7 @@ function Portfolio({ onProject, onExperience }: { onProject: (index: number) => 
         </section>
 
         <div className="border-t border-line bg-[#f4efe7]">
-          <div className="mx-auto max-w-site lg:grid lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] ultrawide:grid-cols-[minmax(0,3.2fr)_minmax(0,1fr)] lg:items-stretch lg:gap-8 lg:px-[60px] lg:py-12 xl:gap-10">
+          <div className="mx-auto max-w-site lg:grid lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)] ultrawide:grid-cols-[minmax(0,3.2fr)_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-[60px] lg:py-12 xl:gap-10">
             <section id="work" aria-labelledby="work-title" className="flex min-w-0 scroll-mt-28 flex-col px-5 pt-11 pb-14 sm:scroll-mt-[85px] sm:px-10 sm:pt-12 sm:pb-16 lg:p-0">
             <p className="font-mono text-sm font-medium tracking-[.12em] text-accent">01 / PORTFOLIO</p>
             <h2 id="work-title" className="mt-2 font-editorial text-5xl leading-none tracking-tight sm:text-6xl">Selected work<span className="text-accent">.</span></h2>
